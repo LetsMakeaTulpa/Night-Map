@@ -6,10 +6,10 @@
  * public/incidents so the app ships a snapshot it can describe precisely:
  *
  *   calls  — "Law Enforcement Dispatched Calls for Service: Real-Time" (gnap-fj3t).
- *            Dispatched calls that closed in the last 48 hours. This is the
- *            nearest thing to a live public safety feed that exists: it is NOT
- *            live 911, there is no audio, and rows carry a `sensitive_call` flag
- *            that the City uses for redaction.
+ *            Dispatched calls received in the last 48 hours, open and closed.
+ *            This is the nearest thing to a live public safety feed that exists:
+ *            it is NOT live 911, there is no audio, and rows carry a
+ *            `sensitive_call` flag that the City uses for redaction.
  *   311    — "311 Cases" (vw6y-z8j6), the city's service-request log, nightly.
  *
  * What this script refuses to do, and why — every rule below is enforced here,
@@ -127,7 +127,7 @@ const callsRaw = await cached('sfgov-calls-realtime', () =>
     CALLS_ID,
     {
       $select:
-        'cad_number,received_datetime,call_type_final_desc,priority_final,agency,disposition,onview_flag,sensitive_call,intersection_name,analysis_neighborhood,police_district,intersection_point,data_as_of',
+        'cad_number,received_datetime,call_type_final_desc,priority_final,agency,disposition,close_datetime,onview_flag,sensitive_call,intersection_name,analysis_neighborhood,police_district,intersection_point,data_as_of',
       $where: `received_datetime > '${callsSince}'`,
       $order: 'received_datetime DESC',
     },
@@ -167,6 +167,10 @@ for (const row of callsRaw) {
       agency: row.agency || null,
       priority: row.priority_final || null,
       disposition: row.disposition || null,
+      // `close_datetime` is the City's own active-versus-closed field. A blank
+      // value means the call was still open when this snapshot was taken.
+      closedAt: row.close_datetime || null,
+      active: !row.close_datetime,
       seenByOfficer: row.onview_flag === 'Y',
       neighbourhood: row.analysis_neighborhood || null,
       district: row.police_district || null,
@@ -258,7 +262,7 @@ const meta = {
       dataset: CALLS_ID,
       name: 'Law Enforcement Dispatched Calls for Service: Real-Time',
       rows: calls.length,
-      window: `dispatched calls that closed within ${CALLS_WINDOW_HOURS} hours of retrieval`,
+      window: `dispatched calls received within ${CALLS_WINDOW_HOURS} hours of retrieval, open or closed`,
       newest: newestOf(calls),
       oldest: oldestOf(calls),
       lag: describeLag(newestOf(calls), now),

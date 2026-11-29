@@ -6,6 +6,7 @@ const base = {
   call_type_final_desc: 'TRAFFIC COLLISION',
   priority_final: 'B',
   agency: 'Police',
+  close_datetime: '2026-11-14T21:04:00.000',
   onview_flag: 'N',
   sensitive_call: false,
   intersection_name: '14TH ST \\ MISSION ST',
@@ -20,9 +21,17 @@ describe('live dispatched calls', () => {
     expect(result.collection.features).toHaveLength(1);
     const [feature] = result.collection.features;
     expect(feature.properties.kind).toBe('TRAFFIC COLLISION');
+    expect(feature.properties.closedAt).toBe(base.close_datetime);
+    expect(feature.properties.active).toBe(false);
     expect(feature.properties.where).toBe('14TH ST \\ MISSION ST');
     expect(feature.geometry.coordinates[0]).toBeCloseTo(-122.42, 4);
     expect(result.newest).toBe(base.received_datetime);
+  });
+
+  it('marks a call without a close time as active', () => {
+    const result = sanitizeCallRows([{ ...base, close_datetime: undefined }]);
+    expect(result.collection.features[0].properties.closedAt).toBeNull();
+    expect(result.collection.features[0].properties.active).toBe(true);
   });
 
   it('drops City-withheld sensitive calls without counting them as plotted', () => {

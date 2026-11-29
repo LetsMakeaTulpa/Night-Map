@@ -1,4 +1,5 @@
 import { useStore } from '../../state/store';
+import { callStatus } from '../../map/call-filters';
 import type { IncidentFeed, IncidentFeature } from '../../map/incidents';
 import {
   ageInWords,
@@ -27,6 +28,7 @@ export function IncidentCard({ feed, properties, coordinates, onClose }: Inciden
   const summary = feedSummary(feed);
   const rows = describeIncident(feed, properties, coordinates);
   const datasetUrl = `https://data.sf.gov/d/${summary.dataset}`;
+  const status = feed === 'calls' ? callStatus(properties) : null;
 
   return (
     <aside className="incident-card" role="dialog" aria-label="Reported activity" data-testid="incident-card">
@@ -36,6 +38,11 @@ export function IncidentCard({ feed, properties, coordinates, onClose }: Inciden
             {feed === 'calls' ? 'Dispatched call' : '311 request'} · published record
           </p>
           <h3>{properties.kind}</h3>
+          {status && (
+            <span className={`incident-call-status ${status === 'closed' ? 'is-closed' : ''}`}>
+              {status === 'active' ? 'Active at snapshot' : 'Closed'}
+            </span>
+          )}
         </div>
         <button type="button" className="icon-button" onClick={onClose} aria-label="Close reported activity card">
           ×

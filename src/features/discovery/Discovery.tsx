@@ -11,8 +11,13 @@ import {
 } from '../../state/selectors';
 import { searchLocal, type SearchHit } from '../../services/search';
 import { geocodePhoton, GeocodeError } from '../../services/geocoding';
-import { formatDistance, pointInBbox } from '../../domain/geo';
-import { hasOvernightService } from '../../data/transit-service';
+import { formatDistance, haversineMeters, pointInBbox, walkingMinutes } from '../../domain/geo';
+import {
+  formatServiceClock,
+  hasOvernightService,
+  overnightServiceFor,
+  transitServiceMeta,
+} from '../../data/transit-service';
 import { freshCheckCount, isFreshCheck, latestPlaceChecks, SURVEY_CHECK_DAYS } from '../../domain/survey';
 import { formatDate } from '../../domain/status';
 import { EmptyState, EvidencePill, OutsideCoverageTag, PathIcon, useOnline } from '../ui';
@@ -568,7 +573,97 @@ export function FilterBar({ compact = false }: { compact?: boolean }) {
   );
 }
 
+/**
+ * Still running is a stop view, not a place list. It keeps the map's scheduled
+ * overnight stops in the sheet and opens the same stop card as a map click.
+ */
+function StillRunningList() {
+  const { state, actions } = useStore();
+  const stops = useMemo(
+    () =>
+      dataset.data.transit
+        .filter((stop) => hasOvernightService(stop.id))
+        .map((stop) => {
+          const distanceMeters = haversineMeters(state.reference.coordinates, stop.geometry.coordinates);
+          return {
+            stop,
+            service: overnightServiceFor(stop.id),
+            distanceMeters,
+            walkMinutes: walkingMinutes(distanceMeters),
+          };
+        })
+        .sort((a, b) => a.distanceMeters - b.distanceMeters),
+    [state.reference],
+  );
+  const inViewCount = state.viewportBounds
+    ? stops.filter(({ stop }) => pointInBbox(stop.geometry.coordinates, state.viewportBounds!)).length
+    : 0;
+
+  return (
+    <div className="nearby">
+      <div className="nearby-head">
+        <div>
+          <p className="eyebrow">Still running · scheduled night service</p>
+          <h2 data-testid="nearby-stop-count">
+            {stops.length} stops with scheduled night service
+            {state.viewportBounds && stops.length > 0 && (
+              <span className="nearby-view-count">{inViewCount} in view</span>
+            )}
+          </h2>
+          <p className="muted small">
+            Scheduled departures between 22:00 and 05:00 on {transitServiceMeta.serviceDate}. These are timetables,
+            not live arrivals. Sorted by straight-line distance from {state.reference.label}.
+          </p>
+        </div>
+      </div>
+      <FilterBar compact />
+      {stops.length === 0 ? (
+        <EmptyState title="No stop has scheduled night service in this build">
+          That is missing timetable data, not evidence that no bus runs. Clear the quick view to return to places.
+        </EmptyState>
+      ) : (
+        <ul className="nearby-list" data-testid="nearby-stop-list">
+          {stops.map(({ stop, service, distanceMeters, walkMinutes }) => (
+            <li key={stop.id} className="nearby-row">
+              <button type="button" className="nearby-main" onClick={() => actions.selectStop(stop.id)}>
+                <span className="nearby-mark" style={{ background: 'var(--accent)' }} aria-hidden="true">
+                  <PathIcon path="M5 3.5h14v14H5zM5 10h14M9 17.5V20M15 17.5V20M8.5 6.5h.01M15.5 6.5h.01" size={16} />
+                </span>
+                <span className="nearby-body">
+                  <span className="nearby-title">{stop.name}</span>
+                  <span className="nearby-sub">
+                    {[stop.onStreet, stop.atStreet].filter(Boolean).join(' at ') || 'Street location in the Muni inventory'}
+                    {' · '}
+                    {formatDistance(distanceMeters, state.settings.units)} · {walkMinutes} min walk
+                  </span>
+                  <span className="nearby-tags">
+                    {service?.owl && <span className="tag">Owl</span>}
+                    {service?.routes.map((route) => (
+                      <span key={route.route} className="tag transit">{route.route}</span>
+                    ))}
+                    {service && (
+                      <span className="tag">last {formatServiceClock(service.lastDeparture)}</span>
+                    )}
+                  </span>
+                </span>
+              </button>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p className="coverage-foot">
+        Scheduled only: a trip can be late, diverted or cancelled. Night Map cannot see a vehicle or promise an arrival.
+      </p>
+    </div>
+  );
+}
+
 export function NearbyList({ mode = 'nearby' }: { mode?: 'nearby' | 'results' }) {
+  const { state } = useStore();
+  return state.filters.overnightStops ? <StillRunningList /> : <NearbyPlaceList mode={mode} />;
+}
+
+function NearbyPlaceList({ mode = 'nearby' }: { mode?: 'nearby' | 'results' }) {
   const { state, actions } = useStore();
   const views = useMemo(
     () => (mode === 'nearby' ? nearbyViews(state, dataset) : filteredViews(state, dataset)),

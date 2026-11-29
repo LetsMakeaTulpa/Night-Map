@@ -8,7 +8,7 @@ This is a **first slice**, not a citywide directory. It covers a central footpri
 (Downtown, SoMa, Tenderloin, Civic Center, Chinatown, Financial District) and says
 so throughout the interface.
 
-See [ROADMAP.md](ROADMAP.md) for what is done, what is partial, what is not built and
+See [ROADMAP.md](ROADMAP.md) for what is done, what is partial, what is crossed out and
 why, and what comes next.
 
 ## Run locally
@@ -60,7 +60,7 @@ npm run data:incidents # DataSF dispatched calls + 311 cases → public/incident
 npm run data:sfgov     # DataSF SODA rows → scripts/.cache/*
 npm run data:sfgov -- --refresh # bypass cached API responses and fetch fresh City data
 npm run data:build     # normalise, validate and write places/resources/sources
-npm run data:transit-service # SFMTA GTFS → per-stop overnight service, headways and last departure
+npm run data:transit-service # SFMTA GTFS → per-stop overnight service plus trip-level last-connection extract
 npm run data:access    # geocode the hand-checked access records → src/data/access.json
 npm run data:validate:incidents # validate the civic snapshot privacy/geometry boundary
 ```
@@ -102,8 +102,9 @@ simplification or the height rules needs no network.
   POPOS records, and hand-checked access records across medical, mail, phone and
   device services; plus **605 Muni stops**.
 - **Night service, from the timetable rather than a vehicle feed.** Each stop carries the
-  routes, median headway and last departure scheduled between 22:00 and 05:00 on one named
-  service date, plus an owl flag when a route runs past midnight. **524 of 605 stops** have
+  routes, median headway and last departure scheduled between 22:00 and 05:00 on the current
+  San Francisco service date (weekday or weekend, with the feed's calendar exceptions), plus
+  an owl flag when a route runs past midnight. **524 of 605 stops** have
   scheduled service in that window and **282** are owl stops. The **Still running** view
   narrows the stop layer to those stops, and each stop card states the feed dates and that no
   arrival is promised. Scheduled SFMTA GTFS data, reproduced under the SFMTA Transit Data
@@ -132,7 +133,8 @@ simplification or the height rules needs no network.
   1,804 carry a position (1,740 a City parcel point, 64 a labelled block centroid), and the
   other 2,043 are searchable in the table and deliberately not plotted. The default-on
   **Abandoned & vacant buildings** layer plots the 919 located parcels whose records
-  describe a vacant or abandoned condition; the optional **Building registry dossiers**
+  describe a vacant or abandoned condition — 858 at a City point and 61 at a block-level
+  placement; the optional **Building registry dossiers**
   layer plots all 1,804 located dossiers, including demolition, construction and
   code-enforcement records. Each dossier keeps its records, its chronology, its counts and
   a score that lists the records that produced it. See "Building registry" below.
@@ -174,7 +176,9 @@ simplification or the height rules needs no network.
 - **A camera that is not stuck overhead.** Two-finger drag or control-drag tilts and turns
   the map (up to 78°), and on-screen **Tilt up** / **Tilt down** buttons step the angle by 10°
   at a time; the 3D control enables terrain and buildings, and the compass returns to north.
-  Building extrusion collapses to a flat footprint in plan view.
+  Building extrusion collapses to a flat footprint in plan view, and in a tilted view a
+  second facade pass dims the markers and labels a building stands in front of, so nothing
+  floats on a wall.
 - **Satellite imagery, independently switchable.** Esri World Imagery sits beneath Night
   Map's road labels, markers and routes. Aerial capture dates and resolution vary by
   location; the imagery layer requires a network connection.
@@ -184,12 +188,19 @@ simplification or the height rules needs no network.
   incomplete and variable by capture date.
 - **Public-realm maintenance context, not a risk score.** A separate map layer and coarse-area count filter the sanitized 311 snapshot for exact City service categories covering streetlights, street/sidewalk cleaning, public graffiti, litter receptacles, street defects and blocked public ways. A request is not proof of an outage, ongoing defect, danger or neglect; counts never become a safe/unsafe rating.
 - **Reported activity, as snapshots and never as a live feed.** Two real City datasets are
-  plotted on demand; the bundled snapshots hold 470 dispatched calls that had closed within
-  48 hours and 2,492 recent 311 requests. Both are opt-in layers, both are cached on first use rather than installed,
+  plotted on demand; the bundled snapshots hold 484 dispatched calls received within
+  48 hours, open or closed, and 2,811 recent 311 requests. Both are opt-in layers, both are cached on first use rather than installed,
   and the age of the newest record is computed at read time (`newest 9 h ago`) so a stale
   snapshot cannot present itself as current. Dispatched calls pulse slowly behind their dot
   and open an information card; any plotted feature — incident, landmark or stop — can be
   handed to the route planner as a stop.
+- **Late-night food as permits, not promises.** An opt-in **Late-night food (permitted hours)**
+  layer plots mobile food spots whose City permit schedule runs past 22:00 or before 05:00,
+  limited to the mapped extract. Each dot opens a plain card with the vendor, the spot, the
+  permitted days and hours, the permit number and both the snapshot and City update dates; the
+  card and the legend say the City publishes what the permit allows, not whether a truck set up
+  or is trading tonight. It is off by default, has no logo, photo or label, and is one small
+  ground-aligned dot.
 - Installable PWA with a precached shell, bundled records, and offline saved
   places/notes. Routing, address lookup, and live tiles require a network. Terrain
   and building tiles are deliberately *not* installed up front: each one is cached
@@ -292,6 +303,7 @@ of this is per-device: nothing is uploaded, and no second reviewer can see it.
 | [SFMTA GTFS](https://www.sfmta.com/reports/gtfs-transit-data) | Scheduled overnight service per stop (routes, headways, last departure, owl flag), derived for one service date | SFMTA Transit Data License Agreement; derivative notice reproduced in the data and the stop card |
 | [DataSF: Law Enforcement Dispatched Calls for Service: Real-Time](https://data.sf.gov/d/gnap-fj3t) | Dispatched calls, 48-hour window (the City's `sensitive_call` redaction flag is honoured) | PDDL 1.0 |
 | [DataSF: 311 Cases](https://data.sf.gov/d/vw6y-z8j6) | 311 service requests, 7-day window, capped per service type | PDDL 1.0 |
+| [DataSF: Mobile Food Schedule](https://data.sf.gov/d/jjew-r69b) | Permitted days, hours and spots for mobile food vendors, late-night window only | PDDL 1.0 |
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | Streets, parks, rail, coastline | ODbL 1.0 |
 | [OpenStreetMap building footprints](https://www.openstreetmap.org/copyright) | 3D building geometry, `height`, `building:levels`, `min_height` | ODbL 1.0 |
 | [DataSF: DBI Complaints](https://data.sfgov.org/d/gm2e-bten) | Vacancy/dereliction complaints, joined on block/lot | PDDL 1.0 |
@@ -350,8 +362,8 @@ and in the inspector.
   40 m, addresses, intersection names and free text are discarded before publication, and
   categories that describe a person's situation rather than a place are excluded — so these
   layers cannot be used to locate anyone.
-- The app never labels a street or route as "safe", and routing has no crime or
-  lighting scoring.
+- ~~The app never labels a street or route as "safe", and routing has no crime or
+  lighting scoring.~~
 
 ## Known limitations
 
@@ -371,14 +383,15 @@ and in the inspector.
   public contribution remain unbuilt.
 - Basemap and records are a snapshot (`meta.json`); offline use shows that build,
   not live changes.
-- **Reported activity is a published snapshot, not a feed.** The calls layer holds only calls
-  that have already closed, omits every call the City flags sensitive, and places each record
-  at an intersection or block; the 311 layer is published nightly and a case is often already
+- **Reported activity is a published snapshot, not a feed.** The calls layer holds open and
+  closed calls received within 48 hours, omits every call the City flags sensitive, and places
+  each record at an intersection or block; “active” means the snapshot had no close time, not
+  that units are on scene now. The 311 layer is published nightly and a case is often already
   resolved. Night Map removes person-describing categories, drops addresses and free text,
   and keeps about 40 m of position. A missing record is not evidence that nothing happened at
   a place, and no record here names or locates a person.
-- **No camera, kiosk or plate-reader layer; official documents instead.** San Francisco
-publishes a department-by-department inventory of surveillance technologies and **no
+- ~~**No camera, kiosk or plate-reader layer**~~; **official documents instead.** San
+Francisco publishes a department-by-department inventory of surveillance technologies and **no
 register of camera positions**; the transport agency's reports describe systems without
 placing them, and the Police Department has stated it will not create a registry of
 non-City cameras. Night Map could also not verify any City statement about what its street
@@ -391,31 +404,32 @@ kiosks or plate readers. Two useful things requested for this release could not 
 markers for the same reason, which the guide states plainly: Recology's electronic-waste
 drop-off at 501 Tunnel Avenue is in Bayview, *outside this release's footprint*, and no San
 Francisco walk-in LifeLine enrolment address is published anywhere Night Map could verify.
-- **A live police feed is absent; police records are not refused.** The Dispatched
+- ~~**A live police feed is absent**~~; **police records are not refused.** The Dispatched
   Calls layer queries the City's delayed CAD feed while it is open, drops every call the
   City flags sensitive, removes person-describing categories, and snaps each record to
-  about 40 m. What is absent is the raw feed — live 911 audio, live police radio
-  (encrypted since 2021) and live camera streams — because San Francisco publishes no
+  about 40 m. What is absent is the raw feed — ~~live 911 audio, live police radio
+  (encrypted since 2021) and live camera streams~~ — because San Francisco publishes no
   lawful public source for any of them, not because the app avoids police data. The CCTV
   and Radio panels link the official documents and say what each one does and does not
   contain; Night Map plots no camera, kiosk or plate-reader points, because the City
   publishes no register of their positions and inferred dots would be invented.
-  Homeless encampments are deliberately not plotted: the City's 311 log carries over
+  ~~Homeless encampments are deliberately not plotted:~~ the City's 311 log carries over
   a thousand encampment cases a fortnight, and mapping where unhoused people sleep
-  would turn a navigation tool into a targeting tool. **A confirmed vacancy finding is
-  not built.** The map does show a reported-vacancy layer — 919 located parcels whose
+  would turn a navigation tool into a targeting tool. ~~**A confirmed vacancy finding is
+  not built.**~~ The map does show a reported-vacancy layer — 919 located parcels whose
   records describe a vacant or abandoned condition — and `Buildings` derives 3,847
   dossiers from DBI complaints, permits and notices of violation. But San Francisco
   publishes no vacant-building dataset, so every classification is a reading of records
   rather than a finding about occupancy. 2,043 of the 3,847 dossiers have no
   City-published point and are not mapped, the bundled window starts in 2022, and
-  only three rows of each kind travel with a dossier. There is no server-side
-  messaging or geocache system: private messages are self-addressed, location-locked
+  only three rows of each kind travel with a dossier. There is no ~~server-side
+  messaging or geocache system~~: private messages are self-addressed, location-locked
   notes on this device, not messages delivered to another person or moderated by
   anyone else.
-- **Night service is a schedule, not a feed.** It is derived from one GTFS service date
-  (a weekday inside the published feed window), so holiday and weekend service can differ,
-  and a scheduled trip can be late, diverted or cancelled. The card shows the feed dates;
+- **Night service is a schedule, not a feed.** It is derived from the current San Francisco
+  service date, applying the weekday or weekend calendar and any GTFS `calendar_dates`
+  exceptions, so holiday and weekend service follows what the feed publishes for that date.
+  A scheduled trip can still be late, diverted or cancelled. The card shows the feed dates;
   it never shows a live arrival, a vehicle position or a wait time. The SFMTA agreement may
   change or be revoked, which is why the feed date and licence notice travel with the data.
 - Terrain is a coarse model (~7 m per pixel) drawn at **true vertical scale (×1, no

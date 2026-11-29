@@ -8,7 +8,7 @@ the amendment and the README describe the build.
 
 Accepted: expose a narrow subset of City 311 service requests for streetlights, cleaning/debris, public graffiti, litter receptacles, street defects and blocked public ways.
 
-Rejected: the proposed risk score and red/yellow/green safe/unsafe labels. A 311 request is a report, not a verified fault. A streetlight service category does not confirm a lamp is out. Reporting rates, duplicate requests, dataset caps, closure delays, maintenance schedules and population differences make a weighted sum unsuitable as a prediction of danger or neglect.
+Rejected: ~~the proposed risk score and red/yellow/green safe/unsafe labels~~. A 311 request is a report, not a verified fault. A streetlight service category does not confirm a lamp is out. Reporting rates, duplicate requests, dataset caps, closure delays, maintenance schedules and population differences make a weighted sum unsuitable as a prediction of danger or neglect.
 
 Implementation:
 - use exact allowlisted City categories from the sanitized 7-day 311 snapshot;
@@ -18,11 +18,11 @@ Implementation:
 - show a coarse ~250 m cell count and actual request categories;
 - label them as reports, never safety levels or confirmed current conditions.
 
-No map color is to mean “safe”. The maintenance palette is a category cue only.
+~~No map color is to mean “safe”.~~ The maintenance palette is a category cue only.
 
 ## 2. WhisperNet → native-first, opt-in communications design
 
-WhisperNet's peer-to-peer transport is not implemented in the browser/PWA. React Native BLE APIs and Android Wi-Fi Direct are not available through the current MapLibre web application without a separate native transport layer and platform permissions. The app's Messages workspace is a separate feature: self-addressed, location-locked notes on this device, with no peer delivery.
+~~WhisperNet's peer-to-peer transport is not implemented~~ in the browser/PWA. React Native BLE APIs and Android Wi-Fi Direct are not available through the current MapLibre web application without a separate native transport layer and platform permissions. The app's Messages workspace is a separate feature: self-addressed, location-locked notes on this device, with no peer delivery.
 
 The supplied sample is not secure:
 - CryptoJS.AES.encrypt does not implement AES-256-GCM as claimed; the default CryptoJS AES mode is not an authenticated-encryption interface.
@@ -40,7 +40,7 @@ The UI must state that connected peers can retain or forward messages, and canno
 
 Accepted: create building dossiers from public, attributable records and public-facing observations, retaining uncertainty and dates.
 
-Rejected: infer occupancy or abandoned status solely from boarded windows, darkness, faded signs, vegetation or broken glass. None proves vacancy. Street imagery may be old, seasonal, obscured or mislocated. The supplied model file, training data and dependency/API versions are not included, so the sample cannot currently run.
+Rejected: ~~infer occupancy or abandoned status solely from boarded windows, darkness, faded signs, vegetation or broken glass~~. None proves vacancy. Street imagery may be old, seasonal, obscured or mislocated. The supplied model file, training data and dependency/API versions are not included, so the sample cannot currently run.
 
 Record classes, now implemented where a source exists:
 - official commercial-vacancy filings or other explicitly published vacancy declarations
@@ -58,12 +58,12 @@ This list is about inference and intrusion, not about City records: dispatched c
 as published, delayed records, and vacancy/abandonment parcels ship as reported records
 (see the amendment).
 
-- person-level or live encampment location reporting;
-- a predictive danger score from civic complaints;
+- person-level ~~or live encampment location~~ reporting;
+- ~~a predictive danger score from civic complaints;~~
 - unauthorized CCTV patching, private camera access or camera-network exploitation;
 - instructions to enter private or unsecured buildings or to use them as vantage/escape locations.
 
-These are deliberate product and privacy boundaries, not missing implementation details.
+These are deliberate ~~product~~ and privacy boundaries, not missing implementation details.
 
 ## Amendment — 2026-11-23
 
@@ -81,10 +81,10 @@ changed in the build since this review:
 
 What still stands, and why:
 
-- live camera streams and a camera point layer — no lawful public feed or register
+- ~~live camera streams and a camera point layer~~ — no lawful public feed or register
   exists, so positions would be invented;
-- encampment locations — mapping where unhoused people sleep would turn the map
+- ~~encampment locations~~ — mapping where unhoused people sleep would turn the map
   into a targeting tool;
-- occupancy inference from photographs — a boarded window is not a vacancy finding.
+- ~~occupancy inference from photographs~~ — a boarded window is not a vacancy finding.
 
 This amendment records a product decision; it does not change the underlying data.

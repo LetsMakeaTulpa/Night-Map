@@ -41,6 +41,7 @@ async function mapState(page: Page) {
           ? 'coarse'
           : (map?.getLayer('hillshade')?.visibility ?? null),
       buildingsLayer: map?.getLayer('buildings-3d')?.visibility ?? null,
+      hazeLayer: map?.getLayer('buildings-haze')?.visibility ?? null,
       buildingFeatures: map?.querySourceFeatures('buildings').length ?? 0,
       extrusion: JSON.stringify(map?.getPaintProperty('buildings-3d', 'fill-extrusion-height') ?? null),
     };
@@ -97,6 +98,32 @@ test.describe('Scenario J — see the city in three dimensions', () => {
     await expect.poll(async () => (await camera(page)).pitch, { timeout: 15_000 }).toBeGreaterThan(19);
     await page.getByRole('button', { name: 'Tilt down' }).dblclick();
     await expect.poll(async () => (await camera(page)).pitch, { timeout: 15_000 }).toBeLessThan(1);
+  });
+
+  test('the haze pass follows the tilt and the buildings layer, and nothing else', async ({ page }) => {
+    await openMap(page);
+
+    // The buildings layer can be on while the camera is flat; the haze is depth
+    // only, so it must wait for the tilt instead of greying the plan view.
+    await toggleLayer(page, /3D buildings/);
+    await expect.poll(async () => (await mapState(page)).buildingsLayer).toBe('visible');
+    expect((await camera(page)).pitch).toBe(0);
+    expect((await mapState(page)).hazeLayer).toBe('none');
+
+    await page.getByRole('button', { name: '3D view' }).click();
+    await expect.poll(async () => (await camera(page)).pitch).toBeGreaterThan(40);
+    await expect.poll(async () => (await mapState(page)).hazeLayer).toBe('visible');
+
+    // One owner for both visibilities: switching the buildings off takes the
+    // haze with it while the camera is still tilted.
+    await toggleLayer(page, /3D buildings/);
+    await expect.poll(async () => (await mapState(page)).buildingsLayer).toBe('none');
+    expect((await mapState(page)).hazeLayer).toBe('none');
+    expect((await camera(page)).pitch).toBeGreaterThan(40);
+
+    // And it returns with the layer, without a second tilt.
+    await toggleLayer(page, /3D buildings/);
+    await expect.poll(async () => (await mapState(page)).hazeLayer).toBe('visible');
   });
 
   test('each tilt click is one step, the angle stops at its limits, and reset returns top-down', async ({ page }) => {

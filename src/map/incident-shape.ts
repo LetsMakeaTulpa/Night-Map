@@ -14,6 +14,9 @@ export interface IncidentFeature {
     agency?: string | null;
     priority?: string | null;
     disposition?: string | null;
+    /** When the City closed the call; empty means it was open in the snapshot. */
+    closedAt?: string | null;
+    active?: boolean;
     status?: string | null;
     neighbourhood?: string | null;
     district?: string | null;

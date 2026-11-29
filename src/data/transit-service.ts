@@ -4,7 +4,7 @@ import raw from './transit-service.json';
  * Scheduled overnight service derived from the SFMTA GTFS feed.
  *
  * This is a timetable, not a vehicle feed: it says what Muni scheduled between
- * 22:00 and 05:00 on one named service date. It cannot say that a bus is coming,
+ * 22:00 and 05:00 on the current San Francisco service date. It cannot say that a bus is coming,
  * that a stop is safe to wait at, or that service is running normally tonight.
  *
  * Licence: the SFMTA Transit Data License Agreement permits reproduction,

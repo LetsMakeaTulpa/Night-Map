@@ -11,7 +11,20 @@ const ROOT = path.resolve(import.meta.dirname, '..');
 const BBOX = { south: 37.7585, west: -122.4275, north: 37.7975, east: -122.3905 };
 const SPECS = {
   calls: {
-    allowed: new Set(['kind', 'bucket', 'at', 'where', 'agency', 'priority', 'disposition', 'seenByOfficer', 'neighbourhood', 'district']),
+    allowed: new Set([
+      'kind',
+      'bucket',
+      'at',
+      'where',
+      'agency',
+      'priority',
+      'disposition',
+      'closedAt',
+      'active',
+      'seenByOfficer',
+      'neighbourhood',
+      'district',
+    ]),
   },
   cases311: {
     allowed: new Set(['kind', 'subtype', 'bucket', 'at', 'status', 'agency', 'neighbourhood']),
@@ -49,6 +62,13 @@ for (const [feed, spec] of Object.entries(SPECS)) {
     assert(!isExcludedType(properties.kind), `${prefix}: excluded person-sensitive category`);
     if (properties.subtype) assert(!isExcludedType(properties.subtype), `${prefix}: excluded person-sensitive subtype`);
     assert(Number.isFinite(Date.parse(properties.at)), `${prefix}: invalid event timestamp`);
+    if (feed === 'calls') {
+      assert(typeof properties.active === 'boolean', `${prefix}: active flag is missing`);
+      assert(
+        properties.active === !properties.closedAt,
+        `${prefix}: active flag does not match the published close time`,
+      );
+    }
 
     const [longitude, latitude] = feature.geometry?.coordinates ?? [];
     if (Number.isFinite(longitude) && Number.isFinite(latitude)) {

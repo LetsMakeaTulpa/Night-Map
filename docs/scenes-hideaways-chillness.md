@@ -15,7 +15,7 @@ DIY/counterculture enriches these layers where relevant: community-run spaces, z
 
 The zone summary keeps these evidence types separate:
 - **Police incident reports:** longer-term reported-incident context.
-- **Dispatched calls:** short rolling snapshot of closed calls, not live police location.
+- **Dispatched calls:** short rolling snapshot of open and closed calls, not live police location.
 - **311 service requests:** place/service complaint signals, not proof that someone did anything wrong.
 - **Street conditions and closures:** practical access and route context.
 - **Community reports:** dated visitor experiences, never treated as official records.

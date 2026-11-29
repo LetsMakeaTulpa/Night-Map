@@ -9,6 +9,7 @@
  * keep people out of these layers are applied at build time and again at runtime.
  */
 import incidentsMeta from '../data/incidents-meta.json';
+import { callStatus } from './call-filters';
 import type { IncidentCollection, IncidentFeature } from './incident-shape';
 
 export type { IncidentCollection, IncidentFeature } from './incident-shape';
@@ -127,6 +128,15 @@ export function describeIncident(
   if (properties.where) rows.push({ label: 'Location given as', value: properties.where });
   if (properties.agency) rows.push({ label: 'Agency', value: properties.agency });
   if (properties.priority) rows.push({ label: 'Priority', value: properties.priority });
+  if (feed === 'calls') {
+    rows.push({
+      label: 'Call status',
+      value:
+        callStatus(properties) === 'active'
+          ? 'Active at snapshot — no close time published yet'
+          : 'Closed — the City published a close time',
+    });
+  }
   if (properties.disposition) rows.push({ label: 'Disposition', value: properties.disposition.replace(/_/g, ' ').toLowerCase() });
   if (properties.status) rows.push({ label: 'Status', value: properties.status });
   if (properties.neighbourhood) rows.push({ label: 'Neighbourhood', value: properties.neighbourhood });

@@ -12,10 +12,19 @@
  * with the SFMTA terms: the notice travels in the JSON, on the stop card and in
  * the README. No feed content is committed except these derived aggregates.
  *
- * Output: src/data/transit-service.json
- *   - one record per installed Muni stop, for a single named service date;
- *   - routes, departures, median headway and last departure inside the window;
- *   - an `owl` flag when a route is scheduled between 00:00 and 05:00.
+ * Outputs, both for the same named service date and night window:
+ *
+ *   src/data/transit-service.json
+ *     - one record per installed Muni stop;
+ *     - routes, departures, median headway and last departure inside the window;
+ *     - an `owl` flag when a route is scheduled between 00:00 and 05:00.
+ *
+ *   src/data/transit-connections.json
+ *     - the trips themselves, as ordered installed-stop events with arrival and
+ *       departure seconds, so a stop-to-stop last-connection planner can follow
+ *       one vehicle and change at a shared stop;
+ *     - no walking legs and no vehicle positions.
+ *
  * Nothing here is real-time and nothing claims a vehicle will arrive.
  */
 import { createReadStream, existsSync } from 'node:fs';
@@ -23,6 +32,11 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { execFileSync } from 'node:child_process';
 import path from 'node:path';
 import readline from 'node:readline';
+import {
+  activeServiceIdsFor,
+  serviceDateFor,
+  serviceDayFor,
+} from './lib/transit-service.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const CACHE = path.join(ROOT, 'scripts/.cache/gtfs');
@@ -30,6 +44,7 @@ const FEED = path.join(CACHE, 'feed');
 const ZIP = path.join(CACHE, 'muni_gtfs-current.zip');
 const ZIP_URL = 'https://muni-gtfs.apps.sfmta.com/data/muni_gtfs-current.zip';
 const OUTPUT = path.join(ROOT, 'src/data/transit-service.json');
+const OUTPUT_CONNECTIONS = path.join(ROOT, 'src/data/transit-connections.json');
 const WINDOW_START_S = 22 * 3600;
 const WINDOW_END_S = 29 * 3600; // 05:00 on the following calendar day
 const OWL_END_S = 5 * 3600;
@@ -98,15 +113,6 @@ const median = (values) => {
   return sorted.length % 2 ? sorted[mid] : Math.round((sorted[mid - 1] + sorted[mid]) / 2);
 };
 
-function firstWednesday(fromIso) {
-  const date = new Date(`${fromIso}T12:00:00Z`);
-  while (date.getUTCDay() !== 3) date.setUTCDate(date.getUTCDate() + 1);
-  return date;
-}
-
-const isoDate = (date) => date.toISOString().slice(0, 10);
-const gtfsDate = (iso) => iso.replace(/-/g, '');
-
 async function main() {
   await ensureFeed();
 
@@ -122,29 +128,10 @@ async function main() {
   const feedEnd = calendar.map((row) => row.end_date).sort().at(-1);
   const feedStartIso = `${feedStart.slice(0, 4)}-${feedStart.slice(4, 6)}-${feedStart.slice(6, 8)}`;
   const feedEndIso = `${feedEnd.slice(0, 4)}-${feedEnd.slice(4, 6)}-${feedEnd.slice(6, 8)}`;
-  const todayIso = isoDate(new Date());
-  const startDate = todayIso > feedStartIso ? todayIso : feedStartIso;
-  const serviceDate = firstWednesday(startDate);
-  const serviceIso = isoDate(serviceDate);
-  if (serviceIso > feedEndIso) {
-    throw new Error(`No Wednesday inside the feed window (${feedStartIso} – ${feedEndIso}).`);
-  }
-  const serviceStamp = gtfsDate(serviceIso);
-
-  const dayKey = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'][
-    serviceDate.getUTCDay()
-  ];
-  const activeServices = new Set();
-  for (const row of calendar) {
-    if (row[dayKey] === '1' && row.start_date <= serviceStamp && serviceStamp <= row.end_date) {
-      activeServices.add(row.service_id);
-    }
-  }
-  for (const row of exceptions) {
-    if (row.date !== serviceStamp) continue;
-    if (row.exception_type === '1') activeServices.add(row.service_id);
-    if (row.exception_type === '2') activeServices.delete(row.service_id);
-  }
+  const serviceIso = serviceDateFor(new Date(), feedStartIso, feedEndIso);
+  const dayName = serviceDayFor(serviceIso);
+  const dayKey = dayName.toLowerCase();
+  const activeServices = activeServiceIdsFor(calendar, exceptions, serviceIso);
   if (activeServices.size === 0) throw new Error(`No active service on ${serviceIso}.`);
 
   const activeTrips = new Map();
@@ -153,8 +140,45 @@ async function main() {
   }
   const routeName = new Map(routes.map((route) => [route.route_id, route.route_short_name || route.route_long_name]));
 
+  const gtfsById = new Map(gtfsStops.map((stop) => [stop.stop_id, stop]));
+  const gtfsByName = new Map();
+  for (const stop of gtfsStops) {
+    const key = stop.stop_name.trim().toLowerCase();
+    if (!gtfsByName.has(key)) gtfsByName.set(key, []);
+    gtfsByName.get(key).push(stop);
+  }
+
+  /** The installed stop's GTFS counterpart, and how it was matched. */
+  const resolveInstalledStop = (stop) => {
+    const byId = stop.stopId ? gtfsById.get(String(stop.stopId)) : undefined;
+    if (byId) return { gtfs: byId, via: 'id' };
+    const candidates = gtfsByName.get(stop.name.trim().toLowerCase()) ?? [];
+    if (candidates.length === 1) return { gtfs: candidates[0], via: 'name' };
+    if (candidates.length > 1) {
+      const [lon, lat] = stop.geometry.coordinates;
+      const nearest = candidates
+        .map((candidate) => ({
+          candidate,
+          distance: Math.hypot(Number(candidate.stop_lon) - lon, Number(candidate.stop_lat) - lat),
+        }))
+        .sort((a, b) => a.distance - b.distance)[0].candidate;
+      return { gtfs: nearest, via: 'name' };
+    }
+    return { gtfs: undefined, via: null };
+  };
+
+  // A GTFS platform maps to one installed stop. Building the reverse map here
+  // keeps the connection extract in the installed inventory's terms.
+  const gtfsToInstalled = new Map();
+  installedStops.forEach((stop, index) => {
+    const { gtfs } = resolveInstalledStop(stop);
+    if (gtfs && !gtfsToInstalled.has(gtfs.stop_id)) gtfsToInstalled.set(gtfs.stop_id, index);
+  });
+
   // stop_id → route_id → departure seconds inside the night window
   const byStop = new Map();
+  // trip_id → installed-stop events in sequence order, for the connection file
+  const tripEvents = new Map();
   const stream = createReadStream(path.join(FEED, 'stop_times.txt'), 'utf8');
   const lines = readline.createInterface({ input: stream, crlfDelay: Infinity });
   let header = null;
@@ -176,14 +200,13 @@ async function main() {
     let times = routesAtStop.get(route);
     if (!times) routesAtStop.set(route, (times = []));
     times.push(departure);
-  }
 
-  const gtfsById = new Map(gtfsStops.map((stop) => [stop.stop_id, stop]));
-  const gtfsByName = new Map();
-  for (const stop of gtfsStops) {
-    const key = stop.stop_name.trim().toLowerCase();
-    if (!gtfsByName.has(key)) gtfsByName.set(key, []);
-    gtfsByName.get(key).push(stop);
+    const installedIndex = gtfsToInstalled.get(row.stop_id);
+    const arrival = seconds(row.arrival_time || row.departure_time);
+    if (installedIndex === undefined || !Number.isFinite(arrival)) continue;
+    let events = tripEvents.get(row.trip_id);
+    if (!events) tripEvents.set(row.trip_id, (events = []));
+    events.push({ sequence: Number(row.stop_sequence) || 0, stop: installedIndex, arrival, departure });
   }
 
   const output = {};
@@ -195,24 +218,9 @@ async function main() {
   let owlStops = 0;
 
   for (const stop of installedStops) {
-    let gtfs = stop.stopId ? gtfsById.get(String(stop.stopId)) : undefined;
-    if (gtfs) matchedById += 1;
-    else {
-      const candidates = gtfsByName.get(stop.name.trim().toLowerCase()) ?? [];
-      if (candidates.length === 1) {
-        gtfs = candidates[0];
-        matchedByName += 1;
-      } else if (candidates.length > 1) {
-        const [lon, lat] = stop.geometry.coordinates;
-        gtfs = candidates
-          .map((candidate) => ({
-            candidate,
-            distance: Math.hypot(Number(candidate.stop_lon) - lon, Number(candidate.stop_lat) - lat),
-          }))
-          .sort((a, b) => a.distance - b.distance)[0].candidate;
-        matchedByName += 1;
-      }
-    }
+    const { gtfs, via } = resolveInstalledStop(stop);
+    if (via === 'id') matchedById += 1;
+    else if (via === 'name') matchedByName += 1;
     if (!gtfs) {
       unmatched += 1;
       unmatchedStopIds.push(stop.id);
@@ -264,7 +272,7 @@ async function main() {
       feedStartDate: feedStartIso,
       feedEndDate: feedEndIso,
       serviceDate: serviceIso,
-      serviceDay: 'Wednesday',
+      serviceDay: dayName,
       window: '22:00–05:00 the following morning',
       license: 'SFMTA Transit Data License Agreement',
       licenseUrl: 'https://www.sfmta.com/reports/gtfs-transit-data',
@@ -286,11 +294,60 @@ async function main() {
 
   await writeFile(OUTPUT, `${JSON.stringify(document)}\n`);
   const size = (await readFile(OUTPUT)).byteLength;
+
+  const connectionTrips = [];
+  const usedStops = new Set();
+  let stopEvents = 0;
+  for (const [tripId, events] of tripEvents) {
+    events.sort((a, b) => a.sequence - b.sequence);
+    if (events.length < 2) continue;
+    for (const event of events) usedStops.add(event.stop);
+    stopEvents += events.length;
+    connectionTrips.push({
+      route: String(routeName.get(activeTrips.get(tripId)) ?? ''),
+      stops: events.map((event) => [event.stop, event.arrival, event.departure]),
+    });
+  }
+  connectionTrips.sort(
+    (a, b) => a.route.localeCompare(b.route, 'en', { numeric: true }) || a.stops[0][2] - b.stops[0][2],
+  );
+  const connections = {
+    meta: {
+      generatedAt: new Date().toISOString(),
+      sourceName: 'SFMTA GTFS (Muni scheduled service)',
+      sourceUrl: 'https://www.sfmta.com/reports/gtfs-transit-data',
+      feedUrl: ZIP_URL,
+      feedStartDate: feedStartIso,
+      feedEndDate: feedEndIso,
+      serviceDate: serviceIso,
+      serviceDay: dayName,
+      window: '22:00–05:00 the following morning',
+      notice: NOTICE,
+      counts: {
+        trips: connectionTrips.length,
+        stopEvents,
+        stops: usedStops.size,
+        routes: new Set(connectionTrips.map((trip) => trip.route)).size,
+      },
+    },
+    // Index order for every trip's stop events. The loader resolves these by id,
+    // so a later transit.json refresh cannot silently move a stop.
+    stopIds: installedStops.map((stop) => stop.id),
+    trips: connectionTrips,
+  };
+  await writeFile(OUTPUT_CONNECTIONS, `${JSON.stringify(connections)}\n`);
+  const connectionSize = (await readFile(OUTPUT_CONNECTIONS)).byteLength;
+
   console.log(
     `wrote ${path.relative(ROOT, OUTPUT)} (${(size / 1024).toFixed(1)} kB) — ` +
       `${withService}/${installedStops.length} stops with service in the window, ` +
       `${owlStops} owl stops, ${matchedById} matched by id, ${matchedByName} by name, ${unmatched} unmatched; ` +
       `service date ${serviceIso} (${dayKey}).`,
+  );
+  console.log(
+    `wrote ${path.relative(ROOT, OUTPUT_CONNECTIONS)} (${(connectionSize / 1024).toFixed(1)} kB) — ` +
+      `${connectionTrips.length} trips, ${stopEvents} stop events, ${usedStops.size} stops, ` +
+      `${connections.meta.counts.routes} routes.`,
   );
 }
 

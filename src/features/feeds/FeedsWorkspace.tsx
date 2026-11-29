@@ -47,7 +47,7 @@ const CONTENT: Record<FeedKind, FeedContent> = {
     ],
     insteadTitle: 'What you can use instead',
     instead:
-      'The City does publish records of what was dispatched and reported, and Night Map plots those honestly as snapshots rather than as a feed: calls that have already closed, 311 requests published nightly. Neither is live, neither has audio or narrative, and the sensitive calls the City withholds are absent.',
+      'The City does publish records of what was dispatched and reported, and Night Map plots those honestly as snapshots rather than as a feed: calls still open and calls already closed, plus 311 requests published nightly. None of it is live 911, none has audio or narrative, and the sensitive calls the City withholds are absent.',
     layerIds: ['calls-recent', 'cases-311'],
     layerBlurb: 'Turn on the two published snapshot layers and return to the map.',
   },
@@ -59,14 +59,14 @@ const CONTENT: Record<FeedKind, FeedContent> = {
     why: [
       'San Francisco Police Department radio has been encrypted since 2021. That is the whole reason a scanner feed does not exist: the traffic is not in the clear, so there is nothing to receive.',
       'No public source publishes live incident audio for the city either, and Night Map has no lawful public stream to embed.',
-      'What is published instead is a record of calls for service, and even that is partial by design: the City releases only calls that have already closed, withholds every call it flags sensitive, and publishes no audio, no narrative and no caller detail.',
+      'What is published instead is a record of calls for service, and even that is partial by design: the City publishes open and closed calls with a ten-minute delay, withholds every call it flags sensitive, and publishes no audio, no narrative and no caller detail.',
     ],
     checkedTitle: 'The nearest thing that is published',
     checked: [
       {
         label: 'Law Enforcement Dispatched Calls for Service: Real-Time',
         url: 'https://data.sf.gov/d/gnap-fj3t',
-        note: 'Closed calls only, sensitive calls withheld, positions given as an intersection or block.',
+        note: 'Open and closed calls, sensitive calls withheld, positions given as an intersection or block.',
       },
       {
         label: '311 Cases',
@@ -76,7 +76,7 @@ const CONTENT: Record<FeedKind, FeedContent> = {
     ],
     insteadTitle: 'What you can use instead',
     instead:
-      'The dispatched-call snapshot is the closest published substitute. It is a record, not a live feed: a call that is happening now is absent from it, and a dot on the map means a call was logged near a block, never that anything is happening there at the moment you look.',
+      'The dispatched-call snapshot is the closest published substitute. It is a record, not a live feed: an active call was open when the snapshot was taken, not proof that units are there now, and a dot on the map means a call was logged near a block, never that anything is happening there at the moment you look.',
     layerIds: ['calls-recent'],
     layerBlurb: 'Turn on the dispatched-call snapshot and return to the map.',
   },

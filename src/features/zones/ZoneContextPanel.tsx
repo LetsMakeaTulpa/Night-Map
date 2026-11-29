@@ -146,7 +146,7 @@ export function ZoneContextPanel({ coordinates }: Props) {
               <strong>Dispatched calls</strong>
               <span>{ageInWords(callsMeta.newest)}</span>
             </div>
-            <p>{callsMeta.window}. The feed includes closed calls only.</p>
+            <p>{callsMeta.window}. Active calls have no published close time; closed calls do.</p>
             <a href={`https://data.sf.gov/d/${callsMeta.dataset}`} target="_blank" rel="noreferrer noopener">
               Open City dataset · {callsMeta.rows.toLocaleString()} rows in this snapshot
             </a>

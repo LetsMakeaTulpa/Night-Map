@@ -60,6 +60,24 @@ test('quick views show match counts and an empty view offers a fit to matches', 
   expect(zoomAfter).not.toBeCloseTo(zoomBefore, 1);
 });
 
+test('Still running gives the Nearby sheet its own scheduled-stop list', async ({ page }, testInfo) => {
+  await openMap(page);
+  await openNearby(page, testInfo.project.name);
+
+  await page.getByTestId('quick-view-still-running').click();
+  const list = page.getByTestId('nearby-stop-list');
+  await expect(list).toBeVisible();
+  await expect(page.getByTestId('nearby-stop-count')).toContainText('524 stops');
+  await expect(page.getByText('Nothing passes these conditions')).toHaveCount(0);
+
+  // The sheet rows are the same stops as the map, and open the scheduled card.
+  const firstStop = list.locator('li').first();
+  await expect(firstStop.locator('.nearby-title')).not.toBeEmpty();
+  await firstStop.getByRole('button').click();
+  await expect(page.getByTestId('stop-card')).toBeVisible();
+  await expect(page.getByTestId('stop-scheduled')).toContainText('Not live');
+});
+
 test('Still running narrows the stop layer and a stop opens scheduled service', async ({ page }, testInfo) => {
   test.skip(isMobileProject(testInfo.project.name), 'the sheet covers the stop layer on a phone');
   await openMap(page);

@@ -5,7 +5,7 @@ import { useStore } from '../../state/store';
 import { filteredViews, historyViews } from '../../state/selectors';
 import { PlaceInspector, CompareTray } from '../place/PlaceInspector';
 import { NearbyList, SearchBar } from '../discovery/Discovery';
-import { RoutePanel } from '../routing/RoutePanel';
+import { RoutesWorkspace } from '../routing/RoutesWorkspace';
 import { FieldnotesWorkspace } from '../fieldnotes/FieldnotesWorkspace';
 import { MessagesWorkspace } from '../messages/MessagesWorkspace';
 import { BuildingsWorkspace } from '../buildings/BuildingsWorkspace';
@@ -195,7 +195,7 @@ export function AppShell() {
       case 'radio':
         return <FeedsWorkspace kind="radio" />;
       case 'routes':
-        return <RoutePanel />;
+        return <RoutesWorkspace />;
       case 'messages':
         return <MessagesWorkspace />;
       case 'fieldnotes':
@@ -239,6 +239,21 @@ export function AppShell() {
               <circle cx="16" cy="16" r="3.2" />
             </svg>
           </span>
+          <button
+            type="button"
+            className={`rail-button ${searchOpen ? 'is-active' : ''}`}
+            aria-label="Search"
+            aria-expanded={searchOpen}
+            title="Search places, streets and Muni stops"
+            onClick={() => {
+              setSearchOpen((open) => !open);
+              setLayersOpen(false);
+              setSettingsOpen(false);
+            }}
+          >
+            <PathIcon path="M10.5 4.3a6.2 6.2 0 1 0 0 12.4a6.2 6.2 0 0 0 0-12.4ZM15 15l5 5" size={22} />
+            <span>Search</span>
+          </button>
           {WORKSPACES.map((workspace) => (
             <button
               key={workspace.id}
@@ -260,6 +275,7 @@ export function AppShell() {
               {workspace.id === 'review' && openReportCount > 0 && <span className="nav-badge">{openReportCount}</span>}
             </button>
           ))}
+          <span className="rail-divider" aria-hidden="true" />
           {FEED_TABS.map((tab) => (
             <button
               key={tab.id}
@@ -280,6 +296,22 @@ export function AppShell() {
               <span>{tab.label}</span>
             </button>
           ))}
+          <span className="rail-divider" aria-hidden="true" />
+          <button
+            type="button"
+            className={`rail-button ${settingsOpen ? 'is-active' : ''}`}
+            aria-label="Settings and privacy"
+            aria-expanded={settingsOpen}
+            title="Settings and privacy"
+            onClick={() => {
+              setSettingsOpen((open) => !open);
+              setLayersOpen(false);
+              setSearchOpen(false);
+            }}
+          >
+            <PathIcon path="M12 8.8a3.2 3.2 0 1 0 0 6.4a3.2 3.2 0 0 0 0-6.4ZM12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1" size={22} />
+            <span>Settings</span>
+          </button>
           <span
             className={`rail-status ${online ? 'is-online' : 'is-offline'}`}
             role="img"
@@ -328,56 +360,6 @@ export function AppShell() {
             </div>
           </section>
         )}
-
-        <nav className="bottom-bar" aria-label="Map tools">
-          <button
-            type="button"
-            className={state.workspace === 'map' && !selectedPlace && !state.selectedBuildingId ? 'is-active' : ''}
-            onClick={() => {
-              actions.selectPlace(null);
-              actions.selectBuilding(null);
-              actions.setWorkspace('map');
-              setDesktopPanelOpen(false);
-              setSearchOpen(false);
-              setLayersOpen(false);
-              setSettingsOpen(false);
-            }}
-          >
-            <PathIcon path="M12 3.5 20 12l-8 8.5L4 12z" size={19} />
-            <span>Map</span>
-          </button>
-          <button
-            type="button"
-            className={searchOpen ? 'is-active' : ''}
-            aria-expanded={searchOpen}
-            onClick={() => { setSearchOpen((open) => !open); setLayersOpen(false); setSettingsOpen(false); }}
-          >
-            <PathIcon path="M10.5 4.3a6.2 6.2 0 1 0 0 12.4a6.2 6.2 0 0 0 0-12.4ZM15 15l5 5" size={19} />
-            <span>Search</span>
-          </button>
-          <button type="button" onClick={() => setPaletteOpen(true)} aria-label="Command palette" title="Command palette (⌘K)">
-            <PathIcon path="M4 5h16v14H4zM7.5 10l2 2-2 2M12.5 14.5h4" size={19} />
-            <span>Command</span>
-          </button>
-          <button
-            type="button"
-            className={layersOpen ? 'is-active' : ''}
-            aria-expanded={layersOpen}
-            onClick={() => { setLayersOpen((open) => !open); setSettingsOpen(false); setSearchOpen(false); }}
-          >
-            <PathIcon path="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5" size={19} />
-            <span>Layers</span>
-          </button>
-          <button
-            type="button"
-            className={settingsOpen ? 'is-active' : ''}
-            aria-expanded={settingsOpen}
-            onClick={() => { setSettingsOpen((open) => !open); setLayersOpen(false); setSearchOpen(false); }}
-          >
-            <PathIcon path="M12 8.8a3.2 3.2 0 1 0 0 6.4a3.2 3.2 0 0 0 0-6.4ZM12 2.8v3M12 18.2v3M2.8 12h3M18.2 12h3M5.5 5.5l2.1 2.1M16.4 16.4l2.1 2.1M18.5 5.5l-2.1 2.1M7.6 16.4l-2.1 2.1" size={19} />
-            <span>Settings</span>
-          </button>
-        </nav>
 
         {searchOpen && <div className="mobile-search desktop-search" role="dialog" aria-label="Night Map search panel">
           <div className="mobile-search-head"><SearchBar autoFocus onNavigate={() => setSearchOpen(false)} />

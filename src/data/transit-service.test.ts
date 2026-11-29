@@ -56,6 +56,13 @@ describe('overnight Muni service', () => {
     expect(transitServiceMeta.serviceDate <= transitServiceMeta.feedEndDate).toBe(true);
   });
 
+  it('labels the actual service weekday, not a fixed sample', () => {
+    const weekday = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][
+      new Date(`${transitServiceMeta.serviceDate}T12:00:00Z`).getUTCDay()
+    ];
+    expect(transitServiceMeta.serviceDay).toBe(weekday);
+  });
+
   it('describes scheduled data only', () => {
     const text = JSON.stringify(transitServiceMeta).toLowerCase();
     expect(text).not.toContain('real-time');

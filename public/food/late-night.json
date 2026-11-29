@@ -1,0 +1,485 @@
+{
+ "meta": {
+  "generatedAt": "2026-11-26T03:53:51.258Z",
+  "generatedBy": "node scripts/fetch-food-schedule.mjs",
+  "sourceName": "Mobile Food Schedule",
+  "datasetId": "jjew-r69b",
+  "parentDataset": "Mobile Food Facility Permit",
+  "parentDatasetId": "rqzj-sfat",
+  "sourceUrl": "https://data.sf.gov/d/jjew-r69b",
+  "attribution": "San Francisco Public Works",
+  "license": "Open Data Commons Public Domain Dedication and License",
+  "licenseUrl": "http://opendatacommons.org/licenses/pddl/1.0/",
+  "sourceUpdatedAt": "2026-11-18T00:20:27.000Z",
+  "retrievedAt": "2026-11-26T03:53:51.258Z",
+  "footprint": {
+   "name": "Downtown · SoMa · Tenderloin",
+   "bbox": [
+    -122.4275,
+    37.7585,
+    -122.3905,
+    37.7975
+   ],
+   "note": "The late-night layer covers only the mapped extract. A vendor outside it is absent, not closed."
+  },
+  "lateNightWindow": "22:00–05:00",
+  "windowRule": "A permitted schedule window is kept when it ends after 22:00 or starts before 05:00. \"24:00\" is read as midnight at the end of that permit day.",
+  "counts": {
+   "sourceRows": 1969,
+   "rowsInFootprint": 875,
+   "lateNightRows": 97,
+   "venues": 16,
+   "vendors": 9
+  },
+  "note": "Permitted hours, not live openings. The City publishes the schedule a permit allows at a spot; it does not confirm the vendor set up, is trading, or still holds a current permit."
+ },
+ "venues": [
+  {
+   "id": "mff:1926778:25MFF-00042",
+   "vendor": "Bay Area Mobile Catering, Inc. dba. Taqueria Angelica's",
+   "address": "1501 FOLSOM ST",
+   "locationNote": null,
+   "food": "Tacos, burritos, soda & juice",
+   "permit": "25MFF-00042",
+   "coordinates": [
+    -122.41398931736619,
+    37.77181402235702
+   ],
+   "hours": [
+    {
+     "days": [
+      "Sat",
+      "Sun"
+     ],
+     "start": "00:00",
+     "end": "03:00"
+    },
+    {
+     "days": [
+      "Fri",
+      "Sat"
+     ],
+     "start": "21:00",
+     "end": "24:00"
+    }
+   ]
+  },
+  {
+   "id": "mff:1826842:24MFF-00045",
+   "vendor": "Eva's Catering",
+   "address": "530 05TH ST",
+   "locationNote": "Set-up at 538 5th St: 4:00am-5:00am",
+   "food": "Cold Truck: Burrito, Corn Dog, Salads, Sandwiches, Quesadilla, Tacos, Fried Rice, Cow Mein, Chinese Rice, Noodle Plates, Soup, Bacon, Eggs, Ham, Avacado, Sausages, Beverages",
+   "permit": "24MFF-00045",
+   "coordinates": [
+    -122.39978143362231,
+    37.777309134967915
+   ],
+   "hours": [
+    {
+     "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri"
+     ],
+     "start": "04:00",
+     "end": "05:00"
+    }
+   ]
+  },
+  {
+   "id": "mff:1163405:17MFF-0190",
+   "vendor": "Julie's Hot Dogs",
+   "address": "2365 MISSION ST",
+   "locationNote": "Truck & hitched trailer occupying two parking spaces on the east side of Mission St., approximately 150 ft north of 20th St.",
+   "food": "Hot dogs, Bacon wrapped hot dogs, soda, water, sports drinks, energy drinks, chips",
+   "permit": "17MFF-0190",
+   "coordinates": [
+    -122.41903826392594,
+    37.75920750490897
+   ],
+   "hours": [
+    {
+     "days": [
+      "Fri",
+      "Sat",
+      "Sun"
+     ],
+     "start": "00:00",
+     "end": "03:00"
+    },
+    {
+     "days": [
+      "Thu",
+      "Fri",
+      "Sat"
+     ],
+     "start": "22:00",
+     "end": "24:00"
+    }
+   ]
+  },
+  {
+   "id": "mff:1010174:15MFF-0007",
+   "vendor": "Julie's Hot Dogs",
+   "address": "2386 MISSION ST",
+   "locationNote": "Truck & Trailer located at 2386 Mission Street located in the first two spaces.",
+   "food": "Hot dogs, bacon-wrapped hot dogs, chicken burgers, energy drinks, water and various other drinks.",
+   "permit": "15MFF-0007",
+   "coordinates": [
+    -122.41914385641955,
+    37.758860958628745
+   ],
+   "hours": [
+    {
+     "days": [
+      "Tue",
+      "Wed",
+      "Thu"
+     ],
+     "start": "00:00",
+     "end": "03:00"
+    },
+    {
+     "days": [
+      "Mon",
+      "Tue",
+      "Wed"
+     ],
+     "start": "12:00",
+     "end": "24:00"
+    }
+   ]
+  },
+  {
+   "id": "mff:1728067:23MFF-00008",
+   "vendor": "Leo's Hot Dogs",
+   "address": "2301 MISSION ST",
+   "locationNote": "Set-up at 2305 Mission St",
+   "food": "Hot dogs and related toppings, non alcoholic beverages",
+   "permit": "23MFF-00008",
+   "coordinates": [
+    -122.41913245488043,
+    37.76019142093128
+   ],
+   "hours": [
+    {
+     "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+     ],
+     "start": "18:00",
+     "end": "24:00"
+    }
+   ]
+  },
+  {
+   "id": "mff:1657803:22MFF-00039",
+   "vendor": "San Francisco Carts & Concessions, Inc. DBA Stanley's Steamers Hot Dogs",
+   "address": "100 GEARY ST",
+   "locationNote": "Northwest Corner of Grant & Geary St, on Geary",
+   "food": "Hot dogs, condiments, soft pretzels, soft drinks, coffee, cold beverages, pastries, bakery goods, cookies, ice cream, candy, soups, churros, chestnuts, nuts, fresh fruit, fruit juices, desserts, potato chips and popcorn.",
+   "permit": "22MFF-00039",
+   "coordinates": [
+    -122.40509883486095,
+    37.787813788166275
+   ],
+   "hours": [
+    {
+     "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+     ],
+     "start": "06:00",
+     "end": "24:00"
+    }
+   ]
+  },
+  {
+   "id": "mff:1657804:22MFF-00040",
+   "vendor": "San Francisco Carts & Concessions, Inc. DBA Stanley's Steamers Hot Dogs",
+   "address": "233 GEARY ST",
+   "locationNote": "Fronting 229 Geary St at Stockton St",
+   "food": "Hot dogs, condiments, soft pretzels, soft drinks, coffee, cold beverages, pastries, bakery goods, cookies, ice cream, candy, soups, churros, chestnuts, nuts, fresh fruit, fruit juices, desserts, potato chips and popcorn.",
+   "permit": "22MFF-00040",
+   "coordinates": [
+    -122.40713042001204,
+    37.78744344147299
+   ],
+   "hours": [
+    {
+     "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+     ],
+     "start": "06:00",
+     "end": "24:00"
+    }
+   ]
+  },
+  {
+   "id": "mff:1657809:22MFF-00042",
+   "vendor": "San Francisco Carts & Concessions, Inc. DBA Stanley's Steamers Hot Dogs",
+   "address": "251 GEARY ST",
+   "locationNote": "Geary St, in front of Macy's",
+   "food": "Hot dogs, condiments, soft pretzels, soft drinks, coffee, cold beverages, pastries, bakery goods, cookies, ice cream, candy, soups, churros, chestnuts, nuts, fresh fruit, fruit juices, desserts, potato chips and popcorn.",
+   "permit": "22MFF-00042",
+   "coordinates": [
+    -122.40741302567949,
+    37.787407398506105
+   ],
+   "hours": [
+    {
+     "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+     ],
+     "start": "06:00",
+     "end": "24:00"
+    }
+   ]
+  },
+  {
+   "id": "mff:1265569:19MFF-00001",
+   "vendor": "San Francisco Carts & Concessions, Inc. DBA Stanley's Steamers Hot Dogs",
+   "address": "331 POWELL ST",
+   "locationNote": null,
+   "food": "American Food: Hot dogs, pretzels, ice cream, salads, beverages, sandwiches, soup, coffee, pastries,etc.",
+   "permit": "19MFF-00001",
+   "coordinates": [
+    -122.40835073721055,
+    37.7876479381666
+   ],
+   "hours": [
+    {
+     "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+     ],
+     "start": "06:00",
+     "end": "24:00"
+    }
+   ]
+  },
+  {
+   "id": "mff:1657805:22MFF-00041",
+   "vendor": "San Francisco Carts & Concessions, Inc. DBA Stanley's Steamers Hot Dogs",
+   "address": "345 STOCKTON ST",
+   "locationNote": "Northwest Corner of Post & Stockton Streets, on Post",
+   "food": "Hot dogs, condiments, soft pretzels, soft drinks, coffee, cold beverages, pastries, bakery goods, cookies, ice cream, candy, soups, churros, chestnuts, nuts, fresh fruit, fruit juices, desserts, potato chips and popcorn.",
+   "permit": "22MFF-00041",
+   "coordinates": [
+    -122.40692327692834,
+    37.78892523048781
+   ],
+   "hours": [
+    {
+     "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+     ],
+     "start": "06:00",
+     "end": "24:00"
+    }
+   ]
+  },
+  {
+   "id": "mff:1925309:25MFF-00029",
+   "vendor": "San Francisco's Hometown Creamery",
+   "address": "340 POST ST",
+   "locationNote": "On the north side of Post St, in the metered space fronting both 340 Post St and 350 Post St, approximately 165 feet west of the Post St and Stockton St intersection.",
+   "food": "Ice Cream, Waffle Cones",
+   "permit": "25MFF-00029",
+   "coordinates": [
+    -122.40745649886253,
+    37.78846837365839
+   ],
+   "hours": [
+    {
+     "days": [
+      "Tue",
+      "Wed",
+      "Thu"
+     ],
+     "start": "18:00",
+     "end": "23:00"
+    }
+   ]
+  },
+  {
+   "id": "mff:1925582:25MFF-00030",
+   "vendor": "Street Meet",
+   "address": "100 LARKIN ST",
+   "locationNote": "Truck located on Larkin Street in the first parking space approximately 24 feet south of the Larkin Street and Fulton Street intersection.",
+   "food": "Burritos, Tacos, Quesadillas, Tortas, Carne Asada Fries and various drinks",
+   "permit": "25MFF-00030",
+   "coordinates": [
+    -122.41651765297493,
+    37.77869435998732
+   ],
+   "hours": [
+    {
+     "days": [
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+     ],
+     "start": "00:00",
+     "end": "02:00"
+    },
+    {
+     "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+     ],
+     "start": "18:00",
+     "end": "24:00"
+    }
+   ]
+  },
+  {
+   "id": "mff:1925581:25MFF-00030",
+   "vendor": "Street Meet",
+   "address": "30 GROVE ST",
+   "locationNote": "Truck located on Grove Street approximately 25 feet east of the Grove Street and Larkin Street intersection.",
+   "food": "Burritos, Tacos, Quesadillas, Tortas, Carne Asada Fries and various drinks",
+   "permit": "25MFF-00030",
+   "coordinates": [
+    -122.41579112825372,
+    37.77881346822908
+   ],
+   "hours": [
+    {
+     "days": [
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat",
+      "Sun"
+     ],
+     "start": "00:00",
+     "end": "02:00"
+    },
+    {
+     "days": [
+      "Mon",
+      "Tue",
+      "Wed",
+      "Thu",
+      "Fri",
+      "Sat"
+     ],
+     "start": "18:00",
+     "end": "24:00"
+    }
+   ]
+  },
+  {
+   "id": "mff:1658366:22MFF-00056",
+   "vendor": "Treats by the Bay LLC",
+   "address": "1 MONTGOMERY ST",
+   "locationNote": "On the north side of Post Street, in the first and second metered spaces beyond the red zone immediately west of the NW corner of the Post St and Montgomery St intersection",
+   "food": "Sandwich, Donuts, Coffee, Soft Serve Ice Cream, Drinks",
+   "permit": "22MFF-00056",
+   "coordinates": [
+    -122.40207154934198,
+    37.789121900046254
+   ],
+   "hours": [
+    {
+     "days": [
+      "Tue",
+      "Wed",
+      "Thu"
+     ],
+     "start": "06:00",
+     "end": "23:00"
+    }
+   ]
+  },
+  {
+   "id": "mff:1658364:22MFF-00055",
+   "vendor": "Treats by the Bay LLC",
+   "address": "120 ELLIS ST",
+   "locationNote": "On the north side of Ellis Street, in the second metered space approximately 43 feet west of Powell Street.",
+   "food": "Prepackaged Kettlecorn",
+   "permit": "22MFF-00055",
+   "coordinates": [
+    -122.40820691815482,
+    37.785502222397305
+   ],
+   "hours": [
+    {
+     "days": [
+      "Thu",
+      "Fri",
+      "Sat"
+     ],
+     "start": "18:00",
+     "end": "23:00"
+    }
+   ]
+  },
+  {
+   "id": "mff:1535607:21MFF-00076",
+   "vendor": "Wu Wei LLC dba MoBowl",
+   "address": "370 DRUMM ST",
+   "locationNote": "Set-up at 10 Washington St: 10:00am-11:00pm",
+   "food": "Various types of meat, veggie, and seafood bowls.",
+   "permit": "21MFF-00076",
+   "coordinates": [
+    -122.39701521207073,
+    37.79698446843701
+   ],
+   "hours": [
+    {
+     "days": [
+      "Sun"
+     ],
+     "start": "10:00",
+     "end": "23:00"
+    }
+   ]
+  }
+ ]
+}

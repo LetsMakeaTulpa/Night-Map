@@ -775,6 +775,27 @@ body.is-resizing {
   stroke-linecap: round;
 }
 
+/* The map-control rail uses the same icon-above-label button as the workspace
+   rail, so the two sides of the frame read as a matched pair. */
+.map-control-label {
+  display: block;
+  max-width: 100%;
+  overflow: hidden;
+  font-size: 9.5px;
+  line-height: 1.15;
+  letter-spacing: 0.02em;
+  text-align: center;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.map-control-glyph {
+  display: block;
+  height: 22px;
+  font-size: 20px;
+  line-height: 22px;
+}
+
 .map-control.is-active {
   color: var(--accent);
   border-color: rgba(224, 164, 88, 0.5);
@@ -958,6 +979,22 @@ body.is-resizing {
   margin: 0 3px;
   border-radius: 50%;
   border: 1.5px solid #8aa3b8;
+}
+
+.legend-call {
+  width: 9px;
+  height: 9px;
+  margin: 0 3px;
+  border-radius: 50%;
+  border-color: #150a0a;
+  background: #d64f45;
+  box-shadow: 0 0 6px rgba(255, 111, 90, 0.65);
+}
+
+.legend-call.is-closed {
+  background: #8a6256;
+  box-shadow: none;
+  opacity: 0.68;
 }
 
 .legend-abandoned {
@@ -2050,62 +2087,6 @@ body.is-resizing {
   bottom: 96px;
 }
 
-.bottom-bar {
-  position: absolute;
-  bottom: 12px;
-  left: 50%;
-  transform: translateX(-50%);
-  z-index: 9;
-  display: flex;
-  align-items: stretch;
-  gap: 2px;
-  max-width: calc(100vw - 24px);
-  padding: 6px;
-  overflow-x: auto;
-  border: var(--border-w) solid var(--line);
-  border-radius: 15px;
-  background: rgba(11, 19, 16, 0.96);
-  backdrop-filter: blur(12px);
-  box-shadow: var(--shadow);
-}
-
-.bottom-bar button {
-  position: relative;
-  display: grid;
-  justify-items: center;
-  gap: 4px;
-  min-width: 76px;
-  padding: 9px 10px;
-  border: none;
-  border-radius: 10px;
-  background: none;
-  color: var(--muted);
-  font-size: 11px;
-  letter-spacing: 0.02em;
-  white-space: nowrap;
-}
-
-.bottom-bar button:hover {
-  color: var(--text);
-  background: var(--panel-2);
-}
-
-.bottom-bar button.is-active {
-  color: var(--accent);
-  background: var(--accent-soft);
-}
-
-.bottom-bar .nav-badge {
-  position: absolute;
-  top: 2px;
-  right: 6px;
-}
-
-.bottom-bar .path-icon {
-  width: 23px;
-  height: 23px;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .float-panel.panel-left,
   .float-panel.panel-right,
@@ -2374,12 +2355,13 @@ body.is-resizing {
 }
 
 .rail-button {
-  width: 46px;
-  min-height: 44px;
+  position: relative;
+  width: 48px;
+  min-height: 48px;
   display: grid;
   place-items: center;
-  gap: 1px;
-  padding: 5px 2px;
+  gap: 2px;
+  padding: 4px 2px;
   border: none;
   border-radius: 10px;
   background: none;
@@ -2433,6 +2415,15 @@ body.is-resizing {
 .rail-status.is-online .rail-status-dot {
   background: var(--green);
   box-shadow: 0 0 0 3px rgba(127, 184, 155, 0.14);
+}
+
+.rail-divider {
+  display: block;
+  flex: none;
+  width: 100%;
+  height: 0;
+  margin: 2px 0;
+  border-top: var(--border-w-soft) solid var(--line-soft);
 }
 
 .float-search-card {
@@ -2770,6 +2761,94 @@ body.is-resizing {
   accent-color: var(--accent);
 }
 
+.call-controls {
+  display: grid;
+  gap: 7px;
+  margin-left: 39px;
+  padding: 8px 0 2px;
+  border-top: var(--border-w-soft) solid var(--line-soft);
+}
+
+.call-control {
+  display: grid;
+  grid-template-columns: 82px minmax(0, 1fr);
+  align-items: center;
+  gap: 8px;
+  font-size: 10.5px;
+  color: var(--muted);
+}
+
+.call-control select {
+  min-width: 0;
+  padding: 4px 6px;
+  border: var(--border-w-soft) solid var(--line);
+  border-radius: 6px;
+  background: var(--panel-2);
+  color: var(--text);
+  font: inherit;
+}
+
+.call-window-options {
+  display: flex;
+  gap: 3px;
+}
+
+.call-window-option {
+  padding: 3px 6px;
+  border: var(--border-w-soft) solid var(--line);
+  border-radius: 999px;
+  background: var(--panel-2);
+  color: var(--muted);
+  font: inherit;
+  cursor: pointer;
+}
+
+.call-window-option.is-active {
+  border-color: rgba(224, 164, 88, 0.55);
+  background: rgba(224, 164, 88, 0.16);
+  color: var(--accent);
+}
+
+.call-window-option:focus-visible,
+.call-control select:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.call-status-key {
+  display: flex;
+  gap: 12px;
+  font-size: 10px;
+  color: var(--muted);
+}
+
+.call-status-key > span {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.call-key-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d64f45;
+  box-shadow: 0 0 5px rgba(255, 111, 90, 0.55);
+}
+
+.call-key-dot.is-closed {
+  background: #8a6256;
+  box-shadow: none;
+  opacity: 0.68;
+}
+
+.call-controls-note {
+  margin: 0;
+  font-size: 10px;
+  line-height: 1.45;
+  color: var(--faint);
+}
+
 .saved-views {
   display: grid;
   gap: 5px;
@@ -2940,13 +3019,9 @@ body.is-resizing {
 }
 
 @media (max-width: 1180px) {
-  .app-desktop .rail-button span {
+  .app-desktop .rail-button span,
+  .app-desktop .map-control-label {
     display: none;
-  }
-
-  .app-desktop .rail-button {
-    width: 38px;
-    min-height: 38px;
   }
 }
 
@@ -3947,6 +4022,18 @@ body.is-resizing {
   height: 18px;
 }
 
+/* The phone cluster keeps its 36 px squares: the rail labels are a desktop
+   affordance and would not fit here. */
+.app-mobile .map-control-label {
+  display: none;
+}
+
+.app-mobile .map-control-glyph {
+  height: 18px;
+  font-size: 17px;
+  line-height: 18px;
+}
+
 .app-mobile .map-control-group {
   flex: none;
   flex-direction: column;
@@ -4365,8 +4452,7 @@ body.is-resizing {
 .legend,
 .mini-map-widget,
 .float-panel,
-.side-rail,
-.bottom-bar {
+.side-rail {
   backdrop-filter: none;
 }
 
@@ -4743,21 +4829,90 @@ body.is-resizing {
   }
 }
 
-/* Desktop chrome: workspaces occupy the left rail, map controls stay on the
-   right edge, and the map-tools bar sits above the bottom edge. */
+/* Desktop chrome: two mirrored rails. Workspaces and the global tools sit on
+   the left, camera and overlay controls on the right, and both use the same
+   card, button, icon and label metrics so the frame is symmetrical. */
 .app-desktop .map-controls {
   left: auto;
   right: 12px;
+  bottom: auto;
+  align-items: stretch;
+  gap: 3px;
+  max-height: calc(100vh - 96px);
+  padding: 5px;
+  overflow-y: auto;
+  border: var(--border-w) solid var(--line);
+  border-radius: 14px;
+  background: rgba(11, 19, 16, 0.92);
+  box-shadow: var(--shadow);
+  scrollbar-width: none;
+}
+
+.app-desktop .map-controls::-webkit-scrollbar {
+  display: none;
+}
+
+.app-desktop .map-controls .map-control-group {
+  gap: 3px;
+}
+
+.app-desktop .map-controls .map-control {
+  width: 48px;
+  min-height: 48px;
+  height: auto;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  padding: 4px 2px;
+  border: none;
+  border-radius: 10px;
+  background: none;
+  color: var(--muted);
+  box-shadow: none;
+  backdrop-filter: none;
+}
+
+.app-desktop .map-controls .map-control:hover {
+  border-color: transparent;
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.app-desktop .map-controls .map-control.is-active {
+  border-color: transparent;
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+/* The round compass becomes a rail button like its neighbours. */
+.app-desktop .map-controls .map-control.compass {
+  border-radius: 10px;
+}
+
+.app-desktop .map-stage.has-minimap .map-controls {
+  max-height: calc(100vh - 168px);
 }
 
 .app-desktop .side-rail {
-  max-height: calc(100vh - 104px);
+  max-height: calc(100vh - 24px);
   overflow-y: auto;
   scrollbar-width: none;
 }
 
 .app-desktop .side-rail::-webkit-scrollbar {
   display: none;
+}
+
+/* Narrow desktops drop both rails' labels; this must follow the full-size
+   button rule above so the two sides step down together. */
+@media (max-width: 1180px) {
+  .app-desktop .rail-button,
+  .app-desktop .map-controls .map-control {
+    width: 44px;
+    min-height: 44px;
+  }
 }
 
 /* --------------------------------------------------- reported activity card */
@@ -4798,6 +4953,67 @@ body.is-resizing {
 .incident-card h3 {
   margin: 2px 0 0;
   font-size: 16px;
+}
+
+.incident-call-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 1px 7px;
+  border: var(--border-w-soft) solid rgba(255, 111, 90, 0.5);
+  border-radius: 999px;
+  color: #ffb1a4;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.incident-call-status::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff6f5a;
+}
+
+.incident-call-status.is-closed {
+  border-color: var(--line);
+  color: var(--muted);
+}
+
+.incident-call-status.is-closed::before {
+  background: var(--muted);
+}
+
+/* ------------------------------------------------- late-night food permits */
+
+.food-permit-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-top: 4px;
+  padding: 1px 7px;
+  border: var(--border-w-soft) solid rgba(230, 199, 156, 0.45);
+  border-radius: 999px;
+  color: #e6c79c;
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.food-location-note {
+  display: block;
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.food-card-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: 11.5px;
+  line-height: 1.45;
 }
 
 .incident-rows {
@@ -4876,41 +5092,12 @@ body.is-resizing {
   }
 }
 
-/* Centred on the whole window, the map-tools bar slides under the open detail
-   panel below about 1290px. Centre it on the map the reader can actually see. */
-.app-desktop.has-inspector:not(.has-panel) .bottom-bar {
-  left: calc(50% - 186px);
-}
-
-.app-desktop.has-panel.has-inspector .bottom-bar {
-  left: calc(50% + 6px);
-}
-
-/* With both panels open the middle of the map is only ~380px at this width,
-   so the bar steps its padding down rather than sitting on a panel edge. */
-@media (max-width: 1300px) {
-  .app-desktop.has-panel.has-inspector .bottom-bar button {
-    min-width: 68px;
-    padding: 9px 6px;
-  }
-}
-
 /* Short desktop windows cannot fit the full column under the overview map.
    The full-size column needs about 850px of window height to clear the
    map-tools bar, so it steps down sooner than the old 760px breakpoint.
    The overview gets a shorter frame to match rather than being crowded.
    These live at the end of the file so they beat the later map chrome rules. */
 @media (max-height: 860px) {
-  .app-desktop .map-control {
-    width: 40px;
-    height: 40px;
-  }
-
-  .app-desktop .map-control svg {
-    width: 19px;
-    height: 19px;
-  }
-
   .app-desktop .mini-map-canvas {
     height: 88px;
   }
@@ -4925,17 +5112,28 @@ body.is-resizing {
   }
 }
 
-/* The enlarged rail is 576px tall with labels. Very short windows cannot hold
-   it without an invisible scroll, so it drops to icons only, as it already
-   does on narrow desktops. */
-@media (max-height: 680px) {
-  .app-desktop .rail-button span {
+/* The labelled rails need roughly 710px of height. Short windows cannot hold
+   them without a hidden scroll, so both drop to icons together, as they
+   already do on narrow desktops. */
+@media (max-height: 740px) {
+  .app-desktop .rail-button span,
+  .app-desktop .map-control-label {
     display: none;
   }
 
-  .app-desktop .rail-button {
+  .app-desktop .rail-button,
+  .app-desktop .map-controls .map-control {
     width: 40px;
     min-height: 38px;
+  }
+
+  .app-desktop .rail-mark {
+    width: 40px;
+  }
+
+  .app-desktop .map-controls .map-control svg {
+    width: 22px;
+    height: 22px;
   }
 
   .app-desktop .side-rail {
@@ -4953,12 +5151,169 @@ body.is-resizing {
 
   .app-desktop .map-stage.has-minimap .map-controls {
     top: 84px;
+    max-height: calc(100vh - 96px);
   }
 
   .app-desktop .map-controls,
   .app-desktop .map-control-group {
     gap: 2px;
   }
+}
+
+/* ------------------------------------------- last scheduled connection */
+
+.routes-workspace {
+  display: grid;
+}
+
+.route-modes {
+  display: flex;
+  gap: 3px;
+  margin-bottom: 12px;
+  padding: 3px;
+  border: var(--border-w-soft) solid var(--line);
+  border-radius: 10px;
+  background: var(--ink-2);
+}
+
+.route-modes button {
+  flex: 1;
+  padding: 7px 8px;
+  border: none;
+  border-radius: 7px;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+}
+
+.route-modes button.is-active {
+  background: var(--panel-2);
+  color: var(--text);
+}
+
+.connection-form {
+  display: grid;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.connection-stop-chosen {
+  display: grid;
+  gap: 2px;
+  justify-items: start;
+  padding: 8px 10px;
+  border: var(--border-w-soft) solid var(--line);
+  border-radius: 9px;
+  background: var(--ink-2);
+}
+
+.connection-stop-chosen strong {
+  font-size: 13px;
+}
+
+.connection-results-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.connection-results-head h3 {
+  margin-top: 2px;
+}
+
+.connection-latest-time {
+  margin: 0 0 10px;
+  font-size: 17px;
+  font-variant-numeric: tabular-nums;
+}
+
+.connection-latest-time span {
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.connection-options {
+  display: grid;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.connection-option {
+  display: grid;
+  gap: 6px;
+  padding: 10px 12px;
+  border: var(--border-w-soft) solid var(--line);
+  border-radius: 10px;
+  background: var(--ink-2);
+}
+
+.connection-option.is-latest {
+  border-color: rgba(224, 164, 88, 0.5);
+}
+
+.connection-option header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.connection-latest {
+  color: var(--accent);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.connection-option-times {
+  margin: 0;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+.connection-legs {
+  display: grid;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.connection-legs li {
+  display: grid;
+  gap: 1px;
+  padding: 6px 0;
+  border-top: var(--border-w-soft) solid var(--line-soft);
+  font-size: 12px;
+}
+
+.connection-legs li:first-child {
+  border-top: none;
+  padding-top: 0;
+}
+
+.connection-legs strong {
+  color: var(--text);
+}
+
+.connection-empty {
+  display: grid;
+  gap: 4px;
+}
+
+.connection-limits {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding-left: 16px;
+  color: var(--text-2);
+  font-size: 11.5px;
+  line-height: 1.45;
 }
 
 /* ------------------------------------------------------- Muni stop card */

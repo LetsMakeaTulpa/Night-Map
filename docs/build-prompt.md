@@ -7,6 +7,9 @@ keeps published records, schedules and estimates visibly distinct from facts.
 
 ---
 
+The product's feel and ambition — the survival-tool, community-intelligence and underground-guide framing, the semantic colour system and the five destinations — is in
+[product-direction.md](product-direction.md). It reframes presentation; the Data rules below still govern every claim. The full 15-system ambition, with what is buildable now, what needs a server and what is refused, is in [feature-blueprint.md](feature-blueprint.md).
+
 ## Role
 
 You are building **Night Map**, a mobile-first progressive web app that helps someone find
@@ -100,9 +103,13 @@ in `scripts/.cache` so re-runs after rule changes need no network.
   keeps City-published coordinates, free-text hours, entrance notes and amenities, and marks
   availability unknown until field-verified.
 - `npm run data:transit-service` — SFMTA GTFS → `src/data/transit-service.json`: per-stop
-  routes, departure counts, median headway and last departure between 22:00 and 05:00 on one
-  named service date, plus an owl flag. Keeps GTFS night-clock times (e.g. `28:32`) and the
-  SFMTA derivative notice in the file.
+  routes, departure counts, median headway and last departure between 22:00 and 05:00 on the
+  current San Francisco service date (weekday or weekend, with calendar exceptions), plus an owl
+  flag. Keeps GTFS night-clock times (e.g. `28:32`) and the
+  SFMTA derivative notice in the file. The same pass also writes
+  `src/data/transit-connections.json`, a compact trip-level extract (route, ordered stops,
+  arrival and departure times) that powers the last-connection planner's direct and one-change
+  search, with stop indices resolving through its embedded `stopIds` array.
 - `npm run data:access` — geocode hand-checked access records through Nominatim and write
   `src/data/access.json` **with the query and matched OSM object** beside each coordinate.
   Refuse records outside the footprint, sources absent from the registry, or friction lines
@@ -125,7 +132,8 @@ per press (a single `TILT_STEP` constant drives buttons and tooltips), rapid pre
 advance a full step, the 3D toggle enables terrain and buildings at 55°, the compass returns
 north, and a "Flat & north" chip resets pitch and bearing together. A goal in flight is eased
 and hard-cancelled by `dragstart`, so a gesture never fights a timer. Building extrusion
-collapses to flat footprints in plan view.
+collapses to flat footprints in plan view, and in a tilted view a second facade pass
+dims the markers and labels a building stands in front of.
 
 **Coverage aperture.** Build the visible aperture as a polygon from the map corners, then
 subtract the sheet, dock, control column and toplines; fall back to a horizon-aware
@@ -167,13 +175,20 @@ dossier. A **Reported vacant / derelict** filter groups the two reported-vacancy
 vacancy parcels, and the optional **Building registry dossiers** layer plots all 1,804 located
 dossiers, filtered by the workspace selection. A classification is never a confirmed vacancy.
 Maintenance context filters sanitized 311 categories to coarse areas and counts. Reported
-activity plots opt-in dispatched calls (closed within 48 h) and 311 requests with a slow pulse,
+activity plots opt-in dispatched calls (received within 48 h, open or closed) and 311 requests with a slow pulse,
 age chip and information card.
 
 **Night service.** SFMTA GTFS gives each installed stop its scheduled routes, median headway,
-last departure and owl flag for one named weekday between 22:00 and 05:00. Stop cards show
+last departure and owl flag for the current San Francisco service date (weekday or weekend, with
+calendar exceptions) between 22:00 and 05:00. Stop cards show
 the routes, the feed dates and that the times are scheduled, not live; the **Still running**
 quick view narrows the stop layer to stops with service in that window.
+
+**Late-night food.** An opt-in map layer plots mobile food vendors whose City permit schedule
+overlaps 22:00–05:00, at the spot the permit names. The card carries the vendor, the permitted
+days and hours, the permit number, the snapshot date and the City's last update date, and says
+plainly that permit hours are not live opening hours. The layer is deliberately plain: small
+ground-aligned dots, no logo, photograph or permanent label.
 
 **Saved views.** A view stores layers, filters, pitch and bearing (`CameraPose`) plus map
 position. Saving strips the camera into a store request (`cameraRestore`) that the map applies

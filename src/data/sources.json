@@ -644,5 +644,31 @@
   "coverage": "Notice items inside the Night Map footprint, filed since 2005, used as the independent second record beside a complaint",
   "limitations": "A notice states what an inspector required; it is not proof that a condition persists or that a building is empty. Item text is written by inspectors, so wording and detail vary and some rows carry no item text.",
   "importMethod": "Socrata SODA API (nbtm-fbw5), filtered with within_box, cached and aggregated by scripts/fetch-building-registry.mjs"
+ },
+ {
+  "id": "src:sfgov-mobile-food-schedule",
+  "name": "Mobile Food Schedule",
+  "url": "https://data.sf.gov/d/jjew-r69b",
+  "provider": "San Francisco Public Works (via DataSF)",
+  "sourceType": "open_data",
+  "license": "Open Data Commons Public Domain Dedication and License (PDDL)",
+  "licenseUrl": "https://opendatacommons.org/licenses/pddl/1-0/",
+  "retrievedAt": "2026-11-26",
+  "updateCadence": "Updated as permits and their schedules change; the published file carries its own update date",
+  "fields": [
+   "applicant",
+   "location",
+   "locationdesc",
+   "optionaltext",
+   "permit",
+   "dayofweekstr",
+   "start24",
+   "end24",
+   "latitude",
+   "longitude"
+  ],
+  "coverage": "Permit schedule rows inside the Night Map core footprint whose permitted hours overlap 22:00-05:00",
+  "limitations": "A schedule states the days and hours a permit allows a vendor to trade at a spot. It is not a live opening, a confirmation the vendor set up, a health inspection result or proof the permit is still current. Coordinates are the permitted spot, not a moving vehicle.",
+  "importMethod": "Socrata SODA API (jjew-r69b, the schedule child of Mobile Food Facility Permit rqzj-sfat), filtered, grouped by permitted spot and written by scripts/fetch-food-schedule.mjs"
  }
 ]

@@ -1,4 +1,4 @@
-import type { StyleSpecification } from 'maplibre-gl';
+import type { ExpressionSpecification, StyleSpecification } from 'maplibre-gl';
 import green from '../data/basemap/green.json';
 import water from '../data/basemap/water.json';
 import coastline from '../data/basemap/coastline.json';
@@ -8,6 +8,7 @@ import landmarks from '../data/basemap/landmarks.json';
 import terrainMeta from '../data/terrain-meta.json';
 import meta from '../data/meta.json';
 import { PUBLIC_REALM_MAINTENANCE_KINDS } from '../domain/public-realm-maintenance';
+import { BUILDINGS_MIN_ZOOM } from './buildings';
 
 /** The elevation extract's own bounds, so a request is never made for a tile we do not ship. */
 const TERRAIN_BBOX = terrainMeta.bbox as [number, number, number, number];
@@ -28,6 +29,34 @@ const HILLSHADE_PAINT = {
   'hillshade-highlight-color': '#415158',
   'hillshade-accent-color': '#101A1F',
 };
+
+/**
+ * The facades over every marker, label and route pass, so whatever a building
+ * covers is dimmed by the building instead of floating on its face. MapLibre
+ * has no symbol
+ * occlusion test against extruded geometry, so the only way to get that is to
+ * paint the same geometry again, after the markers and labels. It shares the
+ * buildings layer's paint, so the building itself barely changes. MapView owns
+ * its visibility: it is shown only while the buildings are extruded.
+ */
+export const BUILDINGS_HAZE_LAYER_ID = 'buildings-haze';
+
+/** The facades' depth tint, shared so the haze pass cannot drift from the layer. */
+const BUILDING_FACADE_COLOR: ExpressionSpecification = [
+  'interpolate',
+  ['linear'],
+  ['get', 'h'],
+  3,
+  '#141F25',
+  18,
+  '#1D2C33',
+  60,
+  '#28404A',
+  150,
+  '#365563',
+  330,
+  '#446B7B',
+];
 
 export const THEME = {
   land: '#0D1317',
@@ -238,6 +267,7 @@ export function buildStyle(): StyleSpecification {
       cases311: { type: 'geojson', data: empty },
       buildingRegistry: { type: 'geojson', data: empty },
       abandonedBuildings: { type: 'geojson', data: empty },
+      lateNightFood: { type: 'geojson', data: empty },
     },
     layers: [
       { id: 'bg', type: 'background', paint: { 'background-color': THEME.land } },
@@ -433,27 +463,14 @@ export function buildStyle(): StyleSpecification {
         id: 'buildings-3d',
         type: 'fill-extrusion',
         source: 'buildings',
-        minzoom: 14.6,
+        minzoom: BUILDINGS_MIN_ZOOM,
         paint: {
-          'fill-extrusion-color': [
-            'interpolate',
-            ['linear'],
-            ['get', 'h'],
-            3,
-            '#141F25',
-            18,
-            '#1D2C33',
-            60,
-            '#28404A',
-            150,
-            '#365563',
-            330,
-            '#446B7B',
-          ],
+          // Daytime: opaque, grey-as-fog so the towers sit under satellite. Night:
+          // the same expression keeps the facade colour for the sunlit view.
+          'fill-extrusion-color': ['case', ['>', ['get', 'h'], 60], BUILDING_FACADE_COLOR, '#C7C1B6'],
           'fill-extrusion-height': ['get', 'h'],
           'fill-extrusion-base': ['get', 'b'],
-          'fill-extrusion-opacity': 0.9,
-          'fill-extrusion-vertical-gradient': true,
+          'fill-extrusion-opacity': 1,
         },
       },
       {
@@ -622,6 +639,7 @@ export function buildStyle(): StyleSpecification {
         type: 'circle',
         source: 'callsRecent',
         minzoom: 11.8,
+        filter: ['==', ['get', 'active'], true],
         paint: {
           'circle-radius': ['interpolate', ['linear'], ['zoom'], 12, 10, 16, 15, 18, 19],
           'circle-color': 'rgba(0,0,0,0)',
@@ -649,8 +667,8 @@ export function buildStyle(): StyleSpecification {
             '#D64F45',
           ],
           'circle-stroke-color': '#150A0A',
-          'circle-stroke-width': 1.3,
-          'circle-opacity': 0.92,
+          'circle-stroke-width': ['case', ['==', ['get', 'active'], true], 1.7, 1],
+          'circle-opacity': ['case', ['==', ['get', 'active'], true], 0.98, 0.58],
         },
       },
       {
@@ -742,6 +760,22 @@ export function buildStyle(): StyleSpecification {
         },
       },
       {
+        // Deliberately plain: a small ground-aligned dot, no glow, logo or
+        // label. The permit snapshot is context, not a storefront advert.
+        id: 'late-night-food',
+        type: 'circle',
+        source: 'lateNightFood',
+        minzoom: 12.5,
+        paint: {
+          'circle-radius': ['interpolate', ['linear'], ['zoom'], 12.5, 2.4, 15, 3.4, 18, 4.6],
+          'circle-color': '#E6C79C',
+          'circle-stroke-color': '#1B1409',
+          'circle-stroke-width': 0.9,
+          'circle-opacity': 0.82,
+          'circle-pitch-alignment': 'map',
+        },
+      },
+      {
         id: 'building-registry-labels',
         type: 'symbol',
         source: 'buildingRegistry',
@@ -758,31 +792,6 @@ export function buildStyle(): StyleSpecification {
           'text-color': '#D8C7A6',
           'text-halo-color': THEME.halo,
           'text-halo-width': 1.3,
-        },
-      },
-      {
-        id: 'route-casing',
-        type: 'line',
-        source: 'route',
-        layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': '#08100F', 'line-width': 9, 'line-opacity': 0.85 },
-      },
-      {
-        id: 'route-line',
-        type: 'line',
-        source: 'route',
-        layout: { 'line-cap': 'round', 'line-join': 'round' },
-        paint: { 'line-color': THEME.route, 'line-width': 4 },
-      },
-      {
-        id: 'route-stops',
-        type: 'circle',
-        source: 'routeStops',
-        paint: {
-          'circle-radius': 5.5,
-          'circle-color': '#0D1317',
-          'circle-stroke-color': THEME.route,
-          'circle-stroke-width': 2,
         },
       },
       {
@@ -939,6 +948,57 @@ export function buildStyle(): StyleSpecification {
           'text-color': '#F0C674',
           'text-halo-color': THEME.halo,
           'text-halo-width': 1.5,
+        },
+      },
+      {
+        // Re-painting the facades over the marker and label passes dims
+        // whatever a building covers and leaves the open street alone: the pass
+        // is depth-tested against the same extrusions, so it can only paint
+        // where a facade already is. Its paint is the buildings layer's, apart
+        // from the 0.78 that sets the haze strength. Judged by eye over the
+        // Financial District at 58° pitch: 0.45 let markers read straight
+        // through the facades, 0.62 still left ghosts, and 0.78 settles them
+        // without touching the buildings' own tone, so it reads as depth rather
+        // than as a second city. Only the tilt switch decides whether it is on.
+        id: BUILDINGS_HAZE_LAYER_ID,
+        type: 'fill-extrusion',
+        source: 'buildings',
+        minzoom: BUILDINGS_MIN_ZOOM,
+        layout: { visibility: 'none' },
+        paint: {
+          'fill-extrusion-color': BUILDING_FACADE_COLOR,
+          'fill-extrusion-height': ['get', 'h'],
+          'fill-extrusion-base': ['get', 'b'],
+          'fill-extrusion-opacity': 0.78,
+        },
+      },
+      {
+        // A route is the user's own line rather than map furniture, so the
+        // three route passes are drawn after the haze: a tower can hide a street
+        // label, but never the way out. Everything below still dims behind the
+        // facades, which is what the haze is for.
+        id: 'route-casing',
+        type: 'line',
+        source: 'route',
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': '#08100F', 'line-width': 9, 'line-opacity': 0.85 },
+      },
+      {
+        id: 'route-line',
+        type: 'line',
+        source: 'route',
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: { 'line-color': THEME.route, 'line-width': 4 },
+      },
+      {
+        id: 'route-stops',
+        type: 'circle',
+        source: 'routeStops',
+        paint: {
+          'circle-radius': 5.5,
+          'circle-color': '#0D1317',
+          'circle-stroke-color': THEME.route,
+          'circle-stroke-width': 2,
         },
       },
     ],

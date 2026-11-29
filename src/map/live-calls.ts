@@ -56,6 +56,7 @@ interface RawCallRow {
   priority_final?: string;
   agency?: string;
   disposition?: string;
+  close_datetime?: string;
   onview_flag?: string;
   sensitive_call?: boolean | string;
   intersection_name?: string;
@@ -129,6 +130,8 @@ export function sanitizeCallRows(rows: RawCallRow[]): LiveCallsResult {
         agency: row.agency || null,
         priority: row.priority_final || null,
         disposition: row.disposition || null,
+        closedAt: row.close_datetime || null,
+        active: !row.close_datetime,
         seenByOfficer: row.onview_flag === 'Y',
         neighbourhood: row.analysis_neighborhood || null,
         district: row.police_district || null,
@@ -154,7 +157,7 @@ export async function fetchLiveCalls(force = false): Promise<LiveCallsResult> {
     const since = new Date(Date.now() - WINDOW_HOURS * 3600_000).toISOString().slice(0, 19);
     const params = new URLSearchParams({
       $select:
-        'received_datetime,call_type_final_desc,call_type_final,priority_final,agency,disposition,onview_flag,sensitive_call,intersection_name,analysis_neighborhood,police_district,intersection_point',
+        'received_datetime,call_type_final_desc,call_type_final,priority_final,agency,disposition,close_datetime,onview_flag,sensitive_call,intersection_name,analysis_neighborhood,police_district,intersection_point',
       $where: `received_datetime > '${since}'`,
       $order: 'received_datetime DESC',
       $limit: String(MAX_ROWS),

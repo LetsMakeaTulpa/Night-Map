@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { dataset } from '../../data';
 import { LAYERS, LAYER_PRESETS } from '../../map/layers';
+import { CALL_TYPE_OPTIONS, CALL_WINDOW_OPTIONS } from '../../map/call-filters';
 import { useStore } from '../../state/store';
 
 export function LayerDrawer({ onClose }: { onClose: () => void }) {
@@ -92,6 +93,52 @@ export function LayerDrawer({ onClose }: { onClose: () => void }) {
                         </span>
                       </span>
                     </label>
+                    {layer.id === 'calls-recent' && state.layers['calls-recent'] && (
+                      <div className="call-controls">
+                        <label className="call-control">
+                          <span>Call type</span>
+                          <select
+                            value={state.callType}
+                            onChange={(e) => actions.setCallType(e.target.value as typeof state.callType)}
+                            aria-label="Dispatched-call type"
+                          >
+                            {CALL_TYPE_OPTIONS.map((option) => (
+                              <option key={option.id} value={option.id}>
+                                {option.label}
+                              </option>
+                            ))}
+                          </select>
+                        </label>
+                        <div className="call-control">
+                          <span id="call-window-label">Time window</span>
+                          <div className="call-window-options" role="group" aria-labelledby="call-window-label">
+                            {CALL_WINDOW_OPTIONS.map((option) => (
+                              <button
+                                key={option.id}
+                                type="button"
+                                className={`call-window-option ${state.callWindow === option.id ? 'is-active' : ''}`}
+                                aria-pressed={state.callWindow === option.id}
+                                onClick={() => actions.setCallWindow(option.id)}
+                              >
+                                {option.label}
+                              </button>
+                            ))}
+                          </div>
+                        </div>
+                        <div className="call-status-key" aria-label="Call status key">
+                          <span>
+                            <i className="call-key-dot is-active" aria-hidden="true" /> Active
+                          </span>
+                          <span>
+                            <i className="call-key-dot is-closed" aria-hidden="true" /> Closed
+                          </span>
+                        </div>
+                        <p className="call-controls-note">
+                          Active means the City published no close time for the call in this snapshot; it does
+                          not confirm units are still on scene. Sensitive and person-level calls stay excluded.
+                        </p>
+                      </div>
+                    )}
                     {layer.id === 'terrain' && state.layers.terrain && (
                       <label className="opacity-control">
                         <span>Shading strength</span>

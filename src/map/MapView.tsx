@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import maplibregl, { type Map as MapLibreMap, type MapGeoJSONFeature } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { buildStyle, COVERAGE_BBOX, EMPTY_FC } from './style';
+import { BUILDINGS_HAZE_LAYER_ID, buildStyle, COVERAGE_BBOX, EMPTY_FC } from './style';
 import { coverageInAperture, visibleAperture, type ApertureOverlay, type CoverageViewState } from './aperture';
 import { nearestCoveredEdge, outsideCoverageInfo, pointInCoverage, type NearestCoveredEdgeInfo } from './coverage';
 import { FIT_COVERAGE_EVENT, FIT_RECORDS_EVENT } from './viewport-actions';
@@ -34,9 +34,11 @@ import {
   feedSummary,
   incidentCounts,
   loadIncidentFeed,
+  type IncidentCollection,
   type IncidentFeed,
   type IncidentFeature,
 } from './incidents';
+import { callStatusCounts, filterDispatchedCalls } from './call-filters';
 import { IncidentCard } from '../features/incidents/IncidentCard';
 import { StreetLevelViewer } from './StreetLevelViewer';
 import { StopCard } from '../features/transit/StopCard';
@@ -45,6 +47,14 @@ import { useOnline } from '../features/ui';
 import { cachedBuildingRegistry, loadBuildingRegistry } from '../data/building-registry';
 import { buildingFilterLabel, buildingMatchesFilter } from '../domain/buildings';
 import { cachedAbandonedBuildings, loadAbandonedBuildings } from '../data/abandoned-buildings';
+import {
+  cachedLateNightFood,
+  loadLateNightFood,
+  type LateNightFoodFile,
+  type LateNightFoodMeta,
+  type LateNightFoodVenue,
+} from '../data/late-night-food';
+import { LateNightFoodCard } from '../features/food/LateNightFoodCard';
 import type { AbandonedBuildingFile, BuildingRegistry } from '../domain/types';
 
 interface MapViewProps {
@@ -98,6 +108,10 @@ const BASEMAP_FAILURE_TIMEOUT_MS = 8_000;
 const MAP_MIN_ZOOM = 11.4;
 const MAP_MAX_ZOOM = 18.5;
 const MAX_PITCH = 78;
+/** Past this angle the buildings are volumes, so the haze pass earns its frame. */
+const EXTRUDED_MIN_PITCH = 4;
+/** The app opens on a street-facing tilt; a flat plan view is a deliberate reset. */
+const DEFAULT_PITCH = 60;
 const TILT_STEP = 10;
 /** A tilted view only needs the boundary hint once it is this far out. */
 const TILT_EDGE_PITCH = 15;
@@ -212,6 +226,7 @@ const MAP_CONTENT_LAYER_IDS = [
   'maintenance',
   'cases-311',
   'abandoned-buildings',
+  'late-night-food',
   'building-registry',
   'landmarks',
 ] as const;
@@ -271,10 +286,14 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
   const [clock, setClock] = useState(() => Date.now());
   const [legendOpen, setLegendOpen] = useState(false);
   const [coveragePanelOpen, setCoveragePanelOpen] = useState(false);
-  const [camera, setCamera] = useState({ pitch: 0, bearing: 0 });
+  const [camera, setCamera] = useState({ pitch: DEFAULT_PITCH, bearing: 0 });
   const [buildingsState, setBuildingsState] = useState({ loaded: 0, failed: 0 });
   const [registryState, setRegistryState] = useState<{ loaded: number; error: string | null }>({ loaded: 0, error: null });
   const [abandonedState, setAbandonedState] = useState<{ loaded: number; error: string | null }>({ loaded: 0, error: null });
+  const [foodState, setFoodState] = useState<{ loaded: number; error: string | null }>({ loaded: 0, error: null });
+  const [foodCard, setFoodCard] = useState<{ venue: LateNightFoodVenue; meta: LateNightFoodMeta } | null>(null);
+  /** The loaded snapshot, so a click on a dot can find its permit without refetching. */
+  const foodDataRef = useRef<LateNightFoodFile | null>(null);
   const [terrainTilesMissing, setTerrainTilesMissing] = useState(false);
   const [incidentCard, setIncidentCard] = useState<{
     feed: IncidentFeed;
@@ -285,6 +304,7 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
     calls: 0,
     cases311: 0,
   });
+  const [callsFeed, setCallsFeed] = useState<IncidentCollection | null>(null);
   const [incidentIssue, setIncidentIssue] = useState<string | null>(null);
   const [streetLevelOpen, setStreetLevelOpen] = useState(false);
   const [streetLevelCoordinates, setStreetLevelCoordinates] = useState<[number, number]>([-122.4085, 37.7835]);
@@ -1090,7 +1110,28 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
     syncShading();
     map.on('moveend', syncShading);
     map.on('pitchend', syncShading);
-    set([BUILDINGS_LAYER_ID], state.layers['buildings-3d']);
+    // The buildings layer and its haze pass are one thing: the haze exists only
+    // to dim what the facades cover, so it can never outlive the layer and never
+    // appear on a flat footprint. Both visibilities are written here, from the
+    // same two inputs, so no other effect gets a say in either of them.
+    const syncBuildings = () => {
+      const on = Boolean(state.layers['buildings-3d']);
+      const pitch = map.getPitch();
+      // Ramped so the dimming builds as the camera rises out of plan: zero at
+      // 4° (flat), 0.78 at ~15°, full strength after that. Eased by map ticks,
+      // so the horizon seems to lift, never snap.
+      const hazeOpacity = pitch > 15 ? 0.78 : pitch > 4 ? (pitch - 4) / 11 * 0.78 : 0;
+      set([BUILDINGS_LAYER_ID], on);
+      // Satellite imagery is a photograph, not a palette: dimming it would paint
+      // the night colour over aerial detail, so the haze stands down entirely.
+      set([BUILDINGS_HAZE_LAYER_ID], on && !satelliteOn && map.getPitch() > EXTRUDED_MIN_PITCH);
+      if (map.getLayer(BUILDINGS_HAZE_LAYER_ID)) {
+        map.setPaintProperty(BUILDINGS_HAZE_LAYER_ID, 'fill-extrusion-opacity', hazeOpacity);
+      }
+    };
+    syncBuildings();
+    map.on('moveend', syncBuildings);
+    map.on('pitchend', syncBuildings);
     set(['cluster-halo'], state.layers.resources);
     set(['places-symbol', 'cluster-count'], state.layers.resources && basemapReady);
     set(['saved-rings'], state.layers.saved);
@@ -1101,6 +1142,7 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
     set(['maintenance-requests'], Boolean(state.layers.maintenance || state.layers['cases-311']));
     set(['building-registry-dots', 'building-registry-labels'], Boolean(state.layers['building-registry']));
     set(['abandoned-glow', 'abandoned-ring'], Boolean(state.layers['abandoned-buildings']));
+    set(['late-night-food'], Boolean(state.layers['late-night-food']));
 
     if (map.getLayer('landmark-dots')) {
       map.setPaintProperty('landmark-dots', 'circle-opacity', state.layerOpacity.landmarks ?? 0.75);
@@ -1138,6 +1180,8 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
       map.off('dragend', restoreStreetLabels);
       map.off('moveend', syncShading);
       map.off('pitchend', syncShading);
+      map.off('moveend', syncBuildings);
+      map.off('pitchend', syncBuildings);
     };
   }, [state.layers, state.layerOpacity, ready, basemapReady]);
 
@@ -1235,6 +1279,46 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
       cancelled = true;
     };
   }, [abandonedOn, ready]);
+
+  // Late-night mobile food permits. A dated City snapshot, loaded only while
+  // the layer is on; its hours are permit hours, never a live opening.
+  const lateNightFoodOn = Boolean(state.layers['late-night-food']);
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready) return;
+    const source = map.getSource('lateNightFood') as maplibregl.GeoJSONSource | undefined;
+    if (!lateNightFoodOn) {
+      source?.setData(EMPTY_FC);
+      foodDataRef.current = null;
+      setFoodState({ loaded: 0, error: null });
+      setFoodCard(null);
+      return;
+    }
+    let cancelled = false;
+    const apply = (file: LateNightFoodFile) => {
+      if (cancelled) return;
+      foodDataRef.current = file;
+      const features = file.venues.map((venue) => ({
+        type: 'Feature' as const,
+        properties: { id: venue.id, vendor: venue.vendor },
+        geometry: { type: 'Point' as const, coordinates: venue.coordinates },
+      }));
+      source?.setData({ type: 'FeatureCollection', features } as unknown as GeoJSON.FeatureCollection);
+      setFoodState({ loaded: features.length, error: null });
+    };
+    const held = cachedLateNightFood();
+    if (held) apply(held);
+    else {
+      loadLateNightFood()
+        .then(apply)
+        .catch((err: Error) => {
+          if (!cancelled) setFoodState({ loaded: 0, error: err.message });
+        });
+    }
+    return () => {
+      cancelled = true;
+    };
+  }, [lateNightFoodOn, ready]);
 
   // Camera readout: the compass needle and the tilt chip both follow this.
   useEffect(() => {
@@ -1352,13 +1436,15 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
 
   // A plan view gets flat footprints; a tilted view gets real extrusion. The
   // style is touched only once the camera has settled, never while MapLibre is
-  // interpolating it: re-styling mid-move can swallow the move itself.
+  // interpolating it: re-styling mid-move can swallow the move itself. Only the
+  // paint lives here. Visibility, including the haze pass's, belongs to the
+  // layer effect above, so the two can never disagree about what is on screen.
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
     const apply = () => {
       if (!map.getLayer(BUILDINGS_LAYER_ID)) return;
-      const extruded = map.getPitch() > 4;
+      const extruded = map.getPitch() > EXTRUDED_MIN_PITCH;
       map.setPaintProperty(
         BUILDINGS_LAYER_ID,
         'fill-extrusion-height',
@@ -1380,6 +1466,22 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
   const callsOn = Boolean(state.layers['calls-recent']);
   const cases311On = Boolean(state.layers['cases-311']);
   const maintenanceOn = Boolean(state.layers.maintenance);
+  const clockMinute = Math.floor(clock / 60_000);
+  const filteredCalls = useMemo(
+    () =>
+      callsFeed
+        ? filterDispatchedCalls(
+            callsFeed,
+            { type: state.callType, window: state.callWindow },
+            new Date(clockMinute * 60_000),
+          )
+        : null,
+    // The minute clock re-applies a relative window as the snapshot ages.
+    [callsFeed, state.callType, state.callWindow, clockMinute],
+  );
+  const filteredCallCounts = filteredCalls
+    ? callStatusCounts(filteredCalls)
+    : { active: 0, closed: 0 };
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
@@ -1395,7 +1497,10 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
     // on again never flashes an empty map.
     for (const feed of wanted) {
       const held = cachedIncidentFeed(feed);
-      if (held) {
+      if (!held) continue;
+      if (feed === 'calls') {
+        setCallsFeed(held);
+      } else {
         (map.getSource(INCIDENT_SOURCE[feed]) as maplibregl.GeoJSONSource | undefined)?.setData(
           held as unknown as GeoJSON.FeatureCollection,
         );
@@ -1408,9 +1513,13 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
         try {
           const collection = await loadIncidentFeed(feed);
           if (cancelled) return;
-          (map.getSource(INCIDENT_SOURCE[feed]) as maplibregl.GeoJSONSource | undefined)?.setData(
-            collection as unknown as GeoJSON.FeatureCollection,
-          );
+          if (feed === 'calls') {
+            setCallsFeed(collection);
+          } else {
+            (map.getSource(INCIDENT_SOURCE[feed]) as maplibregl.GeoJSONSource | undefined)?.setData(
+              collection as unknown as GeoJSON.FeatureCollection,
+            );
+          }
         } catch (err) {
           if (!cancelled) {
             setIncidentIssue(
@@ -1426,6 +1535,16 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
       cancelled = true;
     };
   }, [callsOn, cases311On, maintenanceOn, ready]);
+
+  // Keep the source to the filtered slice; the full snapshot stays in memory so
+  // changing a control never costs another download.
+  useEffect(() => {
+    const map = mapRef.current;
+    if (!map || !ready || !callsOn || !filteredCalls) return;
+    (map.getSource(INCIDENT_SOURCE.calls) as maplibregl.GeoJSONSource | undefined)?.setData(
+      filteredCalls as unknown as GeoJSON.FeatureCollection,
+    );
+  }, [callsOn, filteredCalls, ready]);
 
   // The alert blink. A steady ring is drawn instead when the reader prefers
   // reduced motion, and the animation pauses while the tab is hidden, so a phone
@@ -1475,9 +1594,16 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
       );
       const incidentLayers = [INCIDENT_LAYER.calls, INCIDENT_LAYER.cases311, 'maintenance-requests'].filter((id) => map.getLayer(id));
       const hits = map.queryRenderedFeatures(event.point, {
-        layers: ['places-symbol', 'stops-dots', 'landmark-dots', 'building-registry-dots', 'msg-halo', 'msg-dot', ...incidentLayers].filter((id) =>
-          map.getLayer(id),
-        ),
+        layers: [
+          'places-symbol',
+          'stops-dots',
+          'landmark-dots',
+          'building-registry-dots',
+          'late-night-food',
+          'msg-halo',
+          'msg-dot',
+          ...incidentLayers,
+        ].filter((id) => map.getLayer(id)),
       });
       // A tap resolves to the dot actually under the finger. Reported activity
       // wins when it is the nearer feature, so a red dot stays tappable where it
@@ -1504,13 +1630,33 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
       const markerHit = placeHit ?? stopHit ?? landmarkHit ?? buildingHit ?? messageHit ?? null;
       const incidentHit = nearestOf(incidentLayers);
 
+      // A permit dot is small and often sits beside a resource marker; the
+      // nearer dot wins, and the card opens only when its snapshot is loaded.
+      const foodHit = nearestOf(['late-night-food']);
+      const foodCompetitor = [markerHit, incidentHit]
+        .filter((hit): hit is MapGeoJSONFeature => Boolean(hit))
+        .reduce<MapGeoJSONFeature | null>(
+          (best, hit) => (!best || distanceToTap(hit) < distanceToTap(best) ? hit : best),
+          null,
+        );
+      if (foodHit && (!foodCompetitor || distanceToTap(foodHit) <= distanceToTap(foodCompetitor))) {
+        const data = foodDataRef.current;
+        const venue = data?.venues.find((entry) => entry.id === String(foodHit.properties?.id ?? ''));
+        if (data && venue) {
+          setFoodCard({ venue, meta: data.meta });
+          setIncidentCard(null);
+          return;
+        }
+      }
+
       if (incidentHit && (!markerHit || distanceToTap(incidentHit) < distanceToTap(markerHit))) {
         const geometry = incidentHit.geometry as GeoJSON.Point;
         setIncidentCard({
           feed: incidentHit.layer.id === INCIDENT_LAYER.calls ? 'calls' : 'cases311',
           properties: incidentHit.properties as unknown as IncidentFeature['properties'],
           coordinates: [geometry.coordinates[0], geometry.coordinates[1]],
-        });
+        }        );
+        setFoodCard(null);
         return;
       }
       if (messageHit) {
@@ -1745,7 +1891,7 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
   const fitTargetCount = views.filter((view) =>
     pointInCoverage(view.place.geometry.coordinates, COVERAGE_BBOX),
   ).length;
-  const is3d = camera.pitch > 4;
+  const is3d = camera.pitch > EXTRUDED_MIN_PITCH;
 
   /**
    * Camera moves that are guaranteed to arrive. An eased move is only as
@@ -2203,7 +2349,7 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
           <span className="map-scale-note" data-testid="registry-status">
             {registryState.error
               ? `Building registry unavailable — ${registryState.error}`
-              : `${registryState.loaded} parcel dossiers with a published point${state.buildingFilter === 'all' ? '' : ` · ${buildingFilterLabel(state.buildingFilter)}`}`}
+              : `${registryState.loaded} parcel dossiers with a mapped position${state.buildingFilter === 'all' ? '' : ` · ${buildingFilterLabel(state.buildingFilter)}`}`}
           </span>
         )}
         {abandonedOn && (
@@ -2213,6 +2359,13 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
               : `${abandonedState.loaded} vacancy/abandonment parcels`}
           </span>
         )}
+        {lateNightFoodOn && (
+          <span className="map-scale-note" data-testid="late-night-food-status">
+            {foodState.error
+              ? `Late-night permits unavailable — ${foodState.error}`
+              : `${foodState.loaded} late-night food permits · permitted hours, not live openings`}
+          </span>
+        )}
         {terrainOn && terrainTilesMissing && (
           <span className="map-scale-note is-warn" data-testid="terrain-status">
             Elevation tiles not cached yet — terrain stays flat until they load
@@ -2220,8 +2373,8 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
         )}
         {callsOn && (
           <span className="map-scale-note is-alert" data-testid="calls-status">
-            {incidentCountsState.calls > 0
-              ? `${incidentCountsState.calls} dispatched calls · published snapshot, newest ${ageInWords(feedSummary('calls').newest)}`
+            {filteredCalls
+              ? `${filteredCalls.features.length} dispatched ${filteredCalls.features.length === 1 ? 'call' : 'calls'} · ${filteredCallCounts.active} active, ${filteredCallCounts.closed} closed · published snapshot, newest ${ageInWords(feedSummary('calls').newest)}`
               : (incidentIssue ?? 'Loading dispatched calls…')}
           </span>
         )}
@@ -2642,15 +2795,27 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
               <span className="legend-shape legend-stop" />
               <span>Muni stop</span>
             </li>
+            {lateNightFoodOn && (
+              <li>
+                <span className="legend-shape" style={{ background: '#E6C79C', borderRadius: '50%' }} />
+                <span>Late-night food permit</span>
+              </li>
+            )}
             <li>
               <span className="legend-shape legend-history" />
               <span>Historic feature</span>
             </li>
             {callsOn && (
-              <li>
-                <span className="legend-shape legend-call" />
-                <span>Reported dispatched call</span>
-              </li>
+              <>
+                <li>
+                  <span className="legend-shape legend-call" />
+                  <span>Dispatched call, active (no close time)</span>
+                </li>
+                <li>
+                  <span className="legend-shape legend-call is-closed" />
+                  <span>Dispatched call, closed</span>
+                </li>
+              </>
             )}
             {(cases311On || maintenanceOn) && (
               <li>
@@ -2671,9 +2836,9 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
               <ul>
                 <li>
                   These are published City reports, not a live feed. Dispatched calls come from the City’s
-                  real-time CAD extract, which only publishes calls that have already closed, treats the City’s
-                  withheld sensitive calls as absent, and places each record at an intersection or block rather
-                  than a door.
+                  real-time CAD extract: an open call has no close time, a closed call carries one, the City’s
+                  withheld sensitive calls are absent, and each record is placed at an intersection or block
+                  rather than a door. Active means open in the snapshot, not proof of units on scene now.
                 </li>
                 <li>
                   311 cases come from the nightly service-request dataset and are often already resolved by the
@@ -2684,6 +2849,26 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
                   Categories that describe a person — encampments, welfare checks, medical and crisis calls, and
                   anything else about someone’s body, housing or state of mind — are removed before the file is
                   written, as are addresses, narratives and notes. Around 40 m of position is all that is kept.
+                </li>
+              </ul>
+            </div>
+          )}
+          {lateNightFoodOn && (
+            <div className="legend-3d" data-testid="legend-late-night-food">
+              <h4>About late-night food permits</h4>
+              <ul>
+                <li>
+                  Each dot is a spot where a mobile food permit allows trading after 22:00 or before 05:00. The
+                  hours come from the permit schedule, not from the vendor and not from a live feed. Nothing here
+                  says a truck set up, is open, or still holds a current permit.
+                </li>
+                <li>
+                  The schedule is San Francisco Public Works’ Mobile Food Schedule, the child of the Mobile Food
+                  Facility Permit dataset. Every card carries this snapshot’s date and the City’s last update date.
+                </li>
+                <li>
+                  Only the mapped downtown · SoMa · Tenderloin extract is covered, so a favourite truck outside it is
+                  absent rather than closed.
                 </li>
               </ul>
             </div>
@@ -2722,6 +2907,14 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
       )}
 
       {selectedStop && <StopCard stop={selectedStop} onClose={() => actions.selectStop(null)} />}
+
+      {foodCard && (
+        <LateNightFoodCard
+          venue={foodCard.venue}
+          meta={foodCard.meta}
+          onClose={() => setFoodCard(null)}
+        />
+      )}
 
       {incidentCard && (
         <IncidentCard

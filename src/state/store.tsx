@@ -63,6 +63,7 @@ import { cameraPoseFromView } from './layerViews';
 import { PresenceError, requirePresence } from '../services/presence';
 import { isFixAccurate, isFixFresh } from '../domain/messages';
 import { LAYERS } from '../map/layers';
+import type { CallTypeFilter, CallWindow } from '../map/call-filters';
 
 export interface UserLocation {
   coordinates: [number, number];
@@ -94,6 +95,8 @@ export interface AppState {
   filters: Filters;
   layers: Record<string, boolean>;
   layerOpacity: Record<string, number>;
+  callType: CallTypeFilter;
+  callWindow: CallWindow;
   layerViews: LayerView[];
   selectedPlaceId: string | null;
   selectedStopId: string | null;
@@ -168,6 +171,8 @@ const initialState: AppState = {
   },
   layers: initialLayers,
   layerOpacity: Object.fromEntries(LAYERS.map((l) => [l.id, l.defaultOpacity ?? 1])),
+  callType: 'all',
+  callWindow: 'today',
   layerViews: [],
   selectedPlaceId: null,
   selectedStopId: null,
@@ -251,6 +256,8 @@ interface StoreValue {
     selectExternal: (value: AppState['selectedExternal']) => void;
     setLayer: (id: string, visible: boolean) => void;
     setLayerOpacity: (id: string, opacity: number) => void;
+    setCallType: (type: CallTypeFilter) => void;
+    setCallWindow: (window: CallWindow) => void;
     applyPreset: (preset: string) => void;
     saveLayerView: (name: string) => Promise<void>;
     applyLayerView: (id: string) => void;
@@ -532,6 +539,8 @@ export function AppProvider({ children }: { children: ReactNode }) {
       setLayer: (id, visible) => setState((s) => ({ ...s, layers: { ...s.layers, [id]: visible } })),
       setLayerOpacity: (id, opacity) =>
         setState((s) => ({ ...s, layerOpacity: { ...s.layerOpacity, [id]: opacity } })),
+      setCallType: (callType) => setState((s) => ({ ...s, callType })),
+      setCallWindow: (callWindow) => setState((s) => ({ ...s, callWindow })),
       applyPreset: (preset) =>
         setState((s) => {
           const presets: Record<string, string[]> = {

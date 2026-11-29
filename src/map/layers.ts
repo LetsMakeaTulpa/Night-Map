@@ -132,9 +132,9 @@ export const LAYERS: (LayerDefinition & { defaultOpacity?: number })[] = [
   },
   {
     id: 'calls-recent',
-    name: 'Dispatched calls (closed, 10-min delay)',
+    name: 'Dispatched calls (active & closed, 10-min delay)',
     description:
-      'Police, fire and other dispatched calls from the City’s CAD extract, refreshed every two minutes while this layer is on. The City delays it ten minutes and withholds sensitive calls; open calls are absent and there is no audio. Falls back to the bundled snapshot offline.',
+      'Police, fire and other dispatched calls from the City’s CAD extract. Active calls have no close time, closed calls do; the City delays the extract ten minutes, withholds sensitive calls and carries no audio. Filter by call type and recent window. Falls back to the bundled snapshot offline.',
     group: 'context',
     sourceIds: ['src:sfgov-calls-realtime'],
     defaultVisible: false,
@@ -164,10 +164,21 @@ export const LAYERS: (LayerDefinition & { defaultOpacity?: number })[] = [
     minZoom: 13.4,
   },
   {
+    id: 'late-night-food',
+    name: 'Late-night food (permitted hours)',
+    description:
+      'Mobile food vendors whose City permit schedule runs past 22:00 or before 05:00, at the spot the permit names. The hours are what the permit allows, not a live opening: nothing here says a truck set up tonight.',
+    group: 'context',
+    sourceIds: ['src:sfgov-mobile-food-schedule'],
+    defaultVisible: false,
+    offline: 'bundled',
+    minZoom: 12.5,
+  },
+  {
     id: 'abandoned-buildings',
     name: 'Abandoned & vacant buildings',
     description:
-      'Parcels with a City complaint or notice describing a vacant, abandoned or derelict condition, marked with a blue glow. Only parcels the City placed on the map are plotted; dossiers with no published point stay in the Buildings table. A marker is a record, not a confirmed empty building.',
+      'Parcels with a City complaint or notice describing a vacant, abandoned or derelict condition, marked with a blue glow. Of 919 with a mapped position, 858 sit at a City point and 61 at a block-level placement; dossiers without a position stay in the Buildings table. A marker is a record, not a confirmed empty building.',
     group: 'context',
     sourceIds: ['src:sfgov-dbi-complaints', 'src:sfgov-dbi-novs'],
     defaultVisible: true,
