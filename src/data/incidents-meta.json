@@ -1,5 +1,5 @@
 {
- "generatedAt": "2026-12-02T14:33:34.778Z",
+ "generatedAt": "2026-12-03T19:00:05.807Z",
  "generatedBy": "node scripts/fetch-incidents.mjs",
  "coordinatePrecisionMetres": 40,
  "droppedFields": [
@@ -48,16 +48,16 @@
    "sourceId": "src:sfgov-calls-realtime",
    "dataset": "gnap-fj3t",
    "name": "Law Enforcement Dispatched Calls for Service: Real-Time",
-   "rows": 509,
+   "rows": 525,
    "window": "dispatched calls that closed within 48 hours of retrieval",
-   "newest": "2026-12-02T05:09:57.000",
-   "oldest": "2026-11-30T14:38:00.000",
+   "newest": "2026-12-03T10:29:08.000",
+   "oldest": "2026-12-01T19:04:21.000",
    "lag": "about 9 hours old",
    "dropped": {
-    "sensitiveCall": 888,
-    "excludedCategory": 490,
-    "noLocation": 3,
-    "outsideFootprint": 805
+    "sensitiveCall": 884,
+    "excludedCategory": 540,
+    "noLocation": 4,
+    "outsideFootprint": 831
    },
    "notLive": "This is not live 911 and carries no audio. It is a published record of dispatched calls, and it is incomplete while calls are open."
   },
@@ -67,14 +67,14 @@
    "sourceId": "src:sfgov-cases311",
    "dataset": "vw6y-z8j6",
    "name": "311 Cases",
-   "rows": 2133,
+   "rows": 2144,
    "window": "311 cases opened in the last 7 days, capped at 400 per service type",
-   "newest": "2026-12-01T23:55:47.000",
-   "oldest": "2026-11-25T14:34:59.000",
-   "lag": "about 15 hours old",
+   "newest": "2026-12-02T23:31:53.000",
+   "oldest": "2026-11-26T19:02:12.000",
+   "lag": "about 19 hours old",
    "dropped": {
-    "excludedCategory": 656,
-    "outsideFootprint": 805
+    "excludedCategory": 688,
+    "outsideFootprint": 831
    },
    "notLive": "The dataset is published nightly; a request may already be resolved or scheduled."
   }
