@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1600" height="1000" viewBox="0 0 1600 1000" role="img" aria-labelledby="title desc">
+<title id="title">Night Map desktop Explore mockup</title><desc id="desc">A dark nocturnal desktop interface with navigation rail, night map, resource markers, search, and practical details panel.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#08131e"/><stop offset="1" stop-color="#101a20"/></linearGradient>
+ <linearGradient id="street" x2="0" y2="1"><stop stop-color="#202b31"/><stop offset="1" stop-color="#111a20"/></linearGradient>
+ <radialGradient id="lamp"><stop stop-color="#d9a45e" stop-opacity=".36"/><stop offset="1" stop-color="#d9a45e" stop-opacity="0"/></radialGradient>
+ <filter id="glow"><feGaussianBlur stdDeviation="18"/></filter>
+</defs>
+<rect width="1600" height="1000" fill="#0b1217"/>
+<rect x="0" y="0" width="76" height="1000" fill="#101a20"/><path d="M75 0V1000" stroke="#34434a"/>
+<path d="M24 35 52 63 24 91 -4 63Z" fill="none" stroke="#d9a45e" stroke-width="2"/><circle cx="24" cy="63" r="5" fill="#d9a45e"/>
+<g fill="none" stroke="#91a4a7" stroke-width="2"><rect x="19" y="145" width="30" height="30" rx="8"/><path d="M25 160h18M34 151v18"/><rect x="19" y="207" width="30" height="30" rx="8"/><path d="M25 217h18M25 226h12"/><path d="M20 285h28v26H20zM25 280h18"/><path d="M20 350h28M24 344v32M44 344v32"/></g>
+<rect x="12" y="128" width="52" height="58" rx="12" fill="#29373d" opacity=".65"/>
+<text x="38" y="430" fill="#819195" font-family="Arial" font-size="12" text-anchor="middle">MORE</text>
+<rect x="76" width="1524" height="72" fill="#111c22"/><path d="M76 72H1600" stroke="#34434a"/>
+<text x="106" y="31" fill="#e7eceb" font-family="Arial" font-size="20" font-weight="700">NIGHT MAP</text><text x="106" y="51" fill="#82918f" font-family="Arial" font-size="11" letter-spacing="2">SAN FRANCISCO · ALWAYS AFTER DARK</text>
+<rect x="430" y="16" width="570" height="42" rx="10" fill="#202b30" stroke="#40515a"/><circle cx="455" cy="37" r="7" fill="none" stroke="#b2bfbe" stroke-width="2"/><path d="m460 42 6 6" stroke="#b2bfbe" stroke-width="2"/><text x="480" y="42" fill="#b2bfbe" font-family="Arial" font-size="14">Find a place, service, or address</text>
+<rect x="1410" y="18" width="78" height="36" rx="18" fill="#18272a" stroke="#36514e"/><circle cx="1428" cy="36" r="4" fill="#65c9c0"/><text x="1440" y="40" fill="#b2bfbe" font-family="Arial" font-size="12">ONLINE</text>
+<rect x="1488" y="72" width="0" height="0" fill="none"/>
+<!-- map -->
+<rect x="76" y="72" width="1030" height="928" fill="url(#sky)"/>
+<path d="M76 72H1106V1000H76Z" fill="url(#sky)"/>
+<!-- urban blocks -->
+<g fill="#17252c" stroke="#314149" stroke-width="2">
+<path d="M110 110H340V300H110Z"/><path d="M370 110H580V300H370Z"/><path d="M610 110H820V300H610Z"/><path d="M850 110H1080V300H850Z"/>
+<path d="M110 335H340V535H110Z"/><path d="M370 335H580V535H370Z"/><path d="M610 335H820V535H610Z"/><path d="M850 335H1080V535H850Z"/>
+<path d="M110 570H340V770H110Z"/><path d="M370 570H580V770H370Z"/><path d="M610 570H820V770H610Z"/><path d="M850 570H1080V770H850Z"/>
+<path d="M110 805H340V970H110Z"/><path d="M370 805H580V970H370Z"/><path d="M610 805H820V970H610Z"/><path d="M850 805H1080V970H850Z"/>
+</g>
+<!-- roads -->
+<g fill="none" stroke="#263840" stroke-width="28"><path d="M355 72V1000M595 72V1000M835 72V1000M76 317H1106M76 552H1106M76 787H1106"/></g>
+<g fill="none" stroke="#51616a" stroke-width="1.5" opacity=".7"><path d="M355 72V1000M595 72V1000M835 72V1000M76 317H1106M76 552H1106M76 787H1106"/></g>
+<!-- lamp pools -->
+<g><circle cx="355" cy="317" r="120" fill="url(#lamp)"/><circle cx="595" cy="552" r="120" fill="url(#lamp)"/><circle cx="835" cy="317" r="110" fill="url(#lamp)"/></g>
+<!-- labels -->
+<g fill="#91a2a7" font-family="Arial" font-size="12" letter-spacing="1"><text x="355" y="304" text-anchor="middle">MASON ST</text><text x="595" y="539" text-anchor="middle">TAYLOR ST</text><text x="600" y="340" text-anchor="middle">GEARY ST</text><text x="600" y="775" text-anchor="middle">O'FARRELL ST</text></g>
+<!-- map pins -->
+<g font-family="Arial" font-weight="700" text-anchor="middle">
+<circle cx="260" cy="410" r="19" fill="#123b39" stroke="#65c9c0" stroke-width="2"/><text x="260" y="416" fill="#8be0d5" font-size="17">W</text>
+<circle cx="715" cy="670" r="19" fill="#123b39" stroke="#65c9c0" stroke-width="2"/><text x="715" y="676" fill="#8be0d5" font-size="17">+</text>
+<circle cx="920" cy="450" r="19" fill="#30243d" stroke="#a58ad2" stroke-width="2"/><text x="920" y="456" fill="#d4c2ed" font-size="17">•</text>
+<circle cx="485" cy="870" r="19" fill="#3b2e1e" stroke="#d9a45e" stroke-width="2"/><text x="485" y="876" fill="#f2c681" font-size="17">!</text>
+</g>
+<rect x="130" y="102" width="210" height="38" rx="9" fill="#182126" stroke="#34434a"/><text x="148" y="126" fill="#dce5e3" font-family="Arial" font-size="13">NEARBY · 4 FILTERS</text>
+<rect x="130" y="153" width="74" height="31" rx="15" fill="#173936" stroke="#397b73"/><text x="167" y="173" fill="#9be2d8" text-anchor="middle" font-family="Arial" font-size="12">Water</text>
+<rect x="212" y="153" width="74" height="31" rx="15" fill="#202b30" stroke="#43525a"/><text x="249" y="173" fill="#c5d0ce" text-anchor="middle" font-family="Arial" font-size="12">Food</text>
+<rect x="294" y="153" width="92" height="31" rx="15" fill="#202b30" stroke="#43525a"/><text x="340" y="173" fill="#c5d0ce" text-anchor="middle" font-family="Arial" font-size="12">Bathrooms</text>
+<rect x="965" y="115" width="56" height="56" rx="15" fill="#182126" stroke="#43525a"/><text x="993" y="149" text-anchor="middle" fill="#e7eceb" font-family="Arial" font-size="21">⌖</text>
+<rect x="965" y="182" width="56" height="56" rx="15" fill="#182126" stroke="#43525a"/><text x="993" y="216" text-anchor="middle" fill="#e7eceb" font-family="Arial" font-size="21">3D</text>
+<rect x="965" y="249" width="56" height="56" rx="15" fill="#182126" stroke="#43525a"/><text x="993" y="283" text-anchor="middle" fill="#e7eceb" font-family="Arial" font-size="21">☷</text>
+<!-- right detail panel -->
+<rect x="1106" y="72" width="494" height="928" fill="#121d23"/><path d="M1106 72V1000" stroke="#34434a"/>
+<text x="1140" y="119" fill="#82918f" font-family="Arial" font-size="11" letter-spacing="2">EXPLORE · PLACE DETAILS</text>
+<text x="1140" y="164" fill="#e7eceb" font-family="Arial" font-size="29" font-weight="700">A useful stop nearby</text>
+<text x="1140" y="192" fill="#b2bfbe" font-family="Arial" font-size="14">Practical information, not atmosphere pretending to be data.</text>
+<rect x="1140" y="224" width="426" height="132" rx="13" fill="#1c2a30" stroke="#34434a"/>
+<circle cx="1180" cy="270" r="22" fill="#153c39" stroke="#65c9c0"/><text x="1180" y="277" fill="#a3e4dc" text-anchor="middle" font-family="Arial" font-size="20">W</text>
+<text x="1217" y="260" fill="#e7eceb" font-family="Arial" font-size="18" font-weight="700">Drinking water</text><text x="1217" y="284" fill="#b2bfbe" font-family="Arial" font-size="13">Public resource · 0.2 mi</text><text x="1217" y="321" fill="#d9a45e" font-family="Arial" font-size="12">HOURS NOT CONFIRMED</text>
+<text x="1140" y="399" fill="#e7eceb" font-family="Arial" font-size="17" font-weight="700">Information quality</text>
+<rect x="1140" y="420" width="426" height="74" rx="10" fill="#18252b"/><text x="1160" y="450" fill="#b2bfbe" font-family="Arial" font-size="13">Last checked</text><text x="1545" y="450" text-anchor="end" fill="#e7eceb" font-family="Arial" font-size="13">Not recorded</text><text x="1160" y="477" fill="#82918f" font-family="Arial" font-size="12">Availability is not confirmed by this listing.</text>
+<text x="1140" y="546" fill="#e7eceb" font-family="Arial" font-size="17" font-weight="700">Street context</text>
+<rect x="1140" y="567" width="426" height="100" rx="10" fill="#18252b" stroke="#34434a"/><text x="1160" y="598" fill="#b2bfbe" font-family="Arial" font-size="13">Explore this location at human eye level.</text><rect x="1160" y="616" width="180" height="34" rx="8" fill="#293b3d" stroke="#65c9c0"/><text x="1250" y="638" text-anchor="middle" fill="#b7ece5" font-family="Arial" font-size="13">Open street view →</text>
+<text x="1140" y="731" fill="#82918f" font-family="Arial" font-size="12">MODE</text><rect x="1140" y="748" width="426" height="48" rx="10" fill="#202b30"/><text x="1160" y="778" fill="#e7eceb" font-family="Arial" font-size="14">MAP</text><text x="1300" y="778" fill="#b2bfbe" font-family="Arial" font-size="14">STREET IMAGERY</text>
+<text x="1140" y="938" fill="#82918f" font-family="Arial" font-size="12">ALWAYS NIGHT · REAL DATA · OPTIONAL IMMERSION</text>
+</svg>
