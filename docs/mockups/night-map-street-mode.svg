@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="900" viewBox="0 0 1440 900" role="img" aria-labelledby="title desc">
+<title id="title">Night Map first-person street mode concept</title><desc id="desc">A pedestrian-height reconstructed San Francisco street at night with practical navigation overlays, location details and a clear return to map control.</desc>
+<defs><linearGradient id="nightSky" x2="0" y2="1"><stop stop-color="#07101c"/><stop offset=".55" stop-color="#182631"/><stop offset="1" stop-color="#29343a"/></linearGradient><linearGradient id="road" x2="0" y2="1"><stop stop-color="#343e43"/><stop offset="1" stop-color="#11191f"/></linearGradient><radialGradient id="streetlamp"><stop stop-color="#e5b36f" stop-opacity=".75"/><stop offset=".3" stop-color="#d99b54" stop-opacity=".25"/><stop offset="1" stop-color="#d99b54" stop-opacity="0"/></radialGradient></defs>
+<rect width="1440" height="900" fill="url(#nightSky)"/>
+<!-- buildings -->
+<path d="M0 170 240 90 500 180V555H0Z" fill="#1a242b" stroke="#36454c" stroke-width="3"/><path d="M940 170 1170 90 1440 150V560H940Z" fill="#18232a" stroke="#36454c" stroke-width="3"/>
+<path d="M0 260 240 190 500 260M0 355 240 290 500 355M940 255 1170 185 1440 235M940 350 1170 285 1440 325" stroke="#43525a" stroke-width="4" fill="none"/>
+<!-- windows -->
+<g fill="#d7a66b" opacity=".78"><path d="M70 220h48v70H70zM165 190h48v70h-48zM285 225h48v70h-48zM70 325h48v70H70zM165 295h48v70h-48zM285 330h48v70h-48zM1040 210h48v70h-48zM1140 175h48v70h-48zM1270 200h48v70h-48zM1040 315h48v70h-48zM1140 280h48v70h-48zM1270 305h48v70h-48z"/></g>
+<g fill="#0c171e" stroke="#52616a" stroke-width="2"><path d="M390 250h80v300h-80zM970 250h80v300h-80z"/></g>
+<!-- pavement / street perspective -->
+<path d="M0 520 500 480 940 480 1440 520V900H0Z" fill="url(#road)"/><path d="M0 545 500 510 940 510 1440 545" stroke="#66747a" stroke-width="4" fill="none"/><path d="M0 590 520 530 920 530 1440 590" stroke="#293b43" stroke-width="3" fill="none"/>
+<path d="M510 480 0 900M930 480 1440 900" stroke="#59656a" stroke-width="4" fill="none"/>
+<path d="M700 560 690 620M680 700 660 790" stroke="#b4a17f" stroke-width="5" stroke-dasharray="22 28" opacity=".5"/>
+<!-- warm lamp pool -->
+<ellipse cx="720" cy="520" rx="390" ry="260" fill="url(#streetlamp)"/>
+<path d="M720 70v260" stroke="#2a3031" stroke-width="10"/><path d="M720 70h70l20 15" stroke="#2a3031" stroke-width="10" fill="none"/><circle cx="810" cy="90" r="13" fill="#f0c47e"/><circle cx="810" cy="90" r="110" fill="url(#streetlamp)"/>
+<!-- nav line -->
+<path d="M720 890 720 730 740 650 710 570" fill="none" stroke="#65c9c0" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 12"/><path d="m696 580 14-25 14 25" fill="none" stroke="#65c9c0" stroke-width="5"/>
+<!-- header -->
+<rect x="24" y="22" width="1392" height="66" rx="14" fill="#101a20" fill-opacity=".94" stroke="#40515a"/><text x="52" y="51" fill="#e7eceb" font-family="Arial" font-size="19" font-weight="700">NIGHT MAP</text><text x="52" y="70" fill="#82918f" font-family="Arial" font-size="10" letter-spacing="2">STREET MODE · RECONSTRUCTED VIEW</text><rect x="1178" y="37" width="208" height="38" rx="9" fill="#203538" stroke="#65c9c0"/><text x="1282" y="61" fill="#b6e7e0" text-anchor="middle" font-family="Arial" font-size="13">← RETURN TO MAP</text>
+<!-- practical overlay left -->
+<rect x="24" y="120" width="310" height="204" rx="14" fill="#111d23" fill-opacity=".96" stroke="#40515a"/><text x="48" y="155" fill="#82918f" font-family="Arial" font-size="11" letter-spacing="1.8">NEXT ON YOUR ROUTE</text><text x="48" y="191" fill="#e7eceb" font-family="Arial" font-size="22" font-weight="700">Geary Street</text><text x="48" y="220" fill="#b2bfbe" font-family="Arial" font-size="14">Continue ahead · 180 ft</text><path d="M48 248H308" stroke="#34434a"/><circle cx="61" cy="279" r="9" fill="#173c39" stroke="#65c9c0"/><text x="83" y="284" fill="#c9d6d4" font-family="Arial" font-size="13">Water resource · 0.2 mi</text>
+<!-- place card -->
+<rect x="1090" y="120" width="326" height="190" rx="14" fill="#111d23" fill-opacity=".96" stroke="#40515a"/><text x="1116" y="154" fill="#82918f" font-family="Arial" font-size="11" letter-spacing="1.6">SELECTED BUILDING</text><text x="1116" y="188" fill="#e7eceb" font-family="Arial" font-size="20" font-weight="700">Building dossier</text><text x="1116" y="217" fill="#b2bfbe" font-family="Arial" font-size="13">Status: Reported vacancy</text><text x="1116" y="244" fill="#d9a45e" font-family="Arial" font-size="12">SOURCE STATUS · NOT VERIFIED</text><rect x="1116" y="262" width="270" height="31" rx="7" fill="#253a3c" stroke="#65c9c0"/><text x="1251" y="283" fill="#c4e8e2" font-family="Arial" font-size="12" text-anchor="middle">Open full record</text>
+<!-- footer -->
+<rect x="24" y="820" width="1392" height="56" rx="12" fill="#101a20" fill-opacity=".94" stroke="#40515a"/><text x="48" y="854" fill="#b2bfbe" font-family="Arial" font-size="13">WASD / arrows to move</text><text x="340" y="854" fill="#b2bfbe" font-family="Arial" font-size="13">Drag to look</text><text x="620" y="854" fill="#b2bfbe" font-family="Arial" font-size="13">GPS OFF</text><text x="810" y="854" fill="#82918f" font-family="Arial" font-size="13">Approximate reconstruction · not a live camera view</text>
+</svg>
