@@ -421,3 +421,17 @@ The product is **always night**. This is a permanent visual identity, not a day/
 The immersive experience is secondary to the tool. It must never obstruct quick access to food, water, bathrooms, medical care, routes, messages, or other practical tasks. The conventional map remains the fast default and the authoritative navigation surface.
 
 See [NIGHT-MODE-IMMERSIVE-STREET.md](NIGHT-MODE-IMMERSIVE-STREET.md) for the product rules, existing capability inventory, street-mode interaction model, technical architecture, staged implementation, and acceptance tests.
+
+## 12. Night-first visual references and coding handoff
+
+The permanent-night and immersive street direction is now expanded in the following companion files:
+
+- [Night mode and immersive street specification](NIGHT-MODE-IMMERSIVE-STREET.md)
+- [Detailed coding-agent implementation handoff](IMPLEMENTATION-HANDOFF-NIGHT-FIRST.md)
+- [Desktop Explore mockup](mockups/night-map-desktop.svg)
+- [Mobile Explore mockup](mockups/night-map-mobile.svg)
+- [First-person street mode mockup](mockups/night-map-street-mode.svg)
+
+Important repository correction: the existing MapLibre style is already named `Night Map — nocturne` and uses a dark basemap palette. The redesign must harmonize the application shell and workspaces with this existing map, not rebuild the basemap or replace MapLibre. The existing Mapillary viewer currently searches for one nearby image; sequence-aware navigation must be verified against the actual API/SDK before implementation.
+
+The SVGs are directional mockups, not screenshots or claims of implemented functionality. The coding handoff defines the required baseline audit, staged implementation, preservation rules, concrete examples, and test gates.
