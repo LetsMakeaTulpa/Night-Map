@@ -298,3 +298,18 @@ The direction is implemented correctly when:
 ---
 
 **Product principle:** Night Map is a tool and guide first, entertainment second. The city is always night; the information is always honest; immersion is always optional.
+
+## 11. Repository-specific implementation correction and handoff
+
+The current repository already has a MapLibre style named `Night Map — nocturne`, a dark semantic map palette, terrain and building layers, Mapillary coverage tiles, and a MapillaryJS viewer. The viewer currently searches for one image within 80 metres of the supplied coordinate and mounts the SDK. It is not yet a complete sequence-aware pedestrian navigation system. The implementation must inspect the exact installed API/SDK version before adding sequence queries or navigation methods.
+
+The global application CSS also already uses dark tokens, but its token names and values are not identical to the earlier design palette. Reconcile the existing tokens and map theme deliberately; do not create two competing palettes or perform blind global replacements.
+
+See [IMPLEMENTATION-HANDOFF-NIGHT-FIRST.md](IMPLEMENTATION-HANDOFF-NIGHT-FIRST.md) for the detailed coding-agent prompt, phased code instructions, desktop/mobile/street mockups, examples, preservation requirements, and acceptance tests.
+
+Mockups:
+- [Desktop Explore](mockups/night-map-desktop.svg)
+- [Mobile Explore](mockups/night-map-mobile.svg)
+- [First-person street mode](mockups/night-map-street-mode.svg)
+
+These are proposed visual references, not screenshots of a working implementation.
