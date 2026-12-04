@@ -413,3 +413,11 @@ The redesign is ready for review when:
 ---
 
 **Implementation rule:** change presentation and navigation in small, reviewable increments. The existing map, data, and offline foundations are assets to protect—not disposable scaffolding.
+
+## 12. Night-first visual and immersive street experience
+
+The product is **always night**. This is a permanent visual identity, not a day/night toggle and not a claim about actual local time or operating conditions. All map styles, 3D scenes, interface surfaces, previews, and empty states must belong to the same nocturnal visual system. Operational data (hours, closures, transit, resource availability, observation timestamps) must remain factual and must never be altered to fit the atmosphere.
+
+The immersive experience is secondary to the tool. It must never obstruct quick access to food, water, bathrooms, medical care, routes, messages, or other practical tasks. The conventional map remains the fast default and the authoritative navigation surface.
+
+See [NIGHT-MODE-IMMERSIVE-STREET.md](NIGHT-MODE-IMMERSIVE-STREET.md) for the product rules, existing capability inventory, street-mode interaction model, technical architecture, staged implementation, and acceptance tests.
