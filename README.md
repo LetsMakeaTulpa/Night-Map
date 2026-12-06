@@ -13,7 +13,7 @@ refused, and what comes next.
 
 ## Run locally
 
-Requires Node 20+ and npm.
+Requires Node.js 22+ and npm.
 
 ```bash
 npm ci
