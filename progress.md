@@ -1,4 +1,10 @@
-# Progress
+# Progress — 2026-12-06
 
-- Started a bounded implementation pass for passages/POPOS and related urban discovery, building on the existing app.
-- Prior checks from the previous request: TypeScript typecheck and 89 Vitest tests passed; this turn will re-run relevant verification after edits.
+- Audited both Night Map repositories and confirmed `Night-Map` is the substantial application repository; `Night_Map` remains a separate minimal placeholder.
+- Inspected the source tree, package manifest/lockfile, Vite configuration, roadmap, README and GitHub Actions workflows.
+- Confirmed repeated CI/nightly failures were caused by `npm ci` rejecting a package manifest/lockfile mismatch for an unused Vite component-tagger dependency.
+- Created branch `codex/night-map-ci-repair-2026-12-06`.
+- Removed the unused tagger from `package.json` and Vite config; aligned workflows to Node 22; made CI run on pushes to all branches; aligned the browser theme color and boot screen to the existing forest-green palette; removed the generated dev-server PID file and added it to `.gitignore`.
+- Added [docs/VIBECODER_HANDOFF.md](docs/VIBECODER_HANDOFF.md) with the agreed product direction, architecture constraints, photo provenance requirements, first-person mode, building-intelligence safeguards, community/backend requirements and implementation order.
+- Updated README, roadmap, findings and task plan to reflect the actual current state.
+- **Pending:** verify the branch through GitHub Actions. No local test runner was available in this GitHub-only editing pass; do not claim the build is fixed until Actions confirms it.
