@@ -2,7 +2,6 @@ name: Night Map CI
 
 on:
   push:
-    branches: [main, improve/quick-discovery-presets, feature/scenes-hideaways-chillness]
   pull_request:
   workflow_dispatch:
 
@@ -17,14 +16,14 @@ jobs:
   validate:
     name: Typecheck, tests and production build
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - name: Check out source
         uses: actions/checkout@v4
       - name: Set up Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: 20
+          node-version: 22
           cache: npm
       - name: Install locked dependencies
         run: npm ci
