@@ -1,4 +1,5 @@
 node_modules/
+.dev-server.pid
 dist/
 test-results/
 playwright-report/
