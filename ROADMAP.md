@@ -2,7 +2,7 @@
 
 Status of the central-San Francisco vertical slice, grouped by outcome. **Done**
 means implemented and verified in this working tree; it does not mean the current
-build has been deployed. Last reviewed **2026-11-17**.
+build has been deployed. Last reviewed **2026-12-06**.
 
 Sources: the project requirements, the working tree, and
 [the README](README.md#known-limitations).
@@ -65,10 +65,11 @@ Sources: the project requirements, the working tree, and
 - [x] **Responsive corrections.** The 992 px viewport now gets the desktop shell,
   the minimap fills its frame and shows the whole city, and the mobile sheet has
   contained scrolling instead of covering the map.
-- [x] **Verification.** Typecheck, 165 unit tests across 26 files, and the
-  production build pass in the working tree. The Playwright suite contains 47
-  tests across 7 specs (desktop, mobile, coverage, 3D, incidents, offline and
-  verification).
+- [x] **Verification coverage exists.** The project has TypeScript typechecking,
+  165 unit tests across 26 files, a production build, and 47 Playwright tests
+  across 7 specs (desktop, mobile, coverage, 3D, incidents, offline and
+  verification). The last recorded local pass is historical; clean CI must be
+  re-established after the dependency repair below.
 
 ## Partial
 
