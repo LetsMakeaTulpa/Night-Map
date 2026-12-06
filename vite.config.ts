@@ -13,7 +13,7 @@ const allowedHosts = (process.env.__VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS ?? '')
   .filter(Boolean);
 
 export default defineConfig({
-  plugins: [dyadComponentTagger(), 
+  plugins: [
     react(),
     {
       // Never let the SPA fallback answer a missing glyph range with HTML: the
