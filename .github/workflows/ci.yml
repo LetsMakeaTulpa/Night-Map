@@ -2,7 +2,6 @@ name: Night Map CI
 
 on:
   push:
-    branches: [main, improve/quick-discovery-presets, feature/scenes-hideaways-chillness]
   pull_request:
   workflow_dispatch:
 
