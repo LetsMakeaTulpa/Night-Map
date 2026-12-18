@@ -427,6 +427,13 @@ export function PlaceInspector({ placeId, onClose, onComposeNote }: Props) {
 
         {tab === 'overview' && (
           <div className="stack">
+            {!privateObservation && (
+              <BuildingPhoto
+                address={place.address ?? place.name}
+                coordinates={place.geometry.coordinates}
+                testId="place-photo"
+              />
+            )}
             {privateMessage && messageLocked ? (
               <p className="notice is-error">
                 Locked private message. Move within {MESSAGE_UNLOCK_RADIUS_M} m of its location and use a fresh GPS fix
