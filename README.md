@@ -13,7 +13,7 @@ refused, and what comes next.
 
 ## Run locally
 
-Requires Node 20+ and npm.
+Requires Node.js 22+ and npm.
 
 ```bash
 npm ci
@@ -35,7 +35,7 @@ exercise offline behavior.
 ```bash
 npm test             # 165 unit tests across 26 files (hours, status, verification, cost/friction and disclosure rules, terrain/building and incident rules, building-registry rules, routing, selectors, presence/messages, data)
 npx playwright install chromium
-npx playwright test  # 47 tests across 7 specs (desktop + mobile)
+npm run test:e2e    # 47 tests across 7 specs (desktop + mobile)
 ```
 
 The offline scenario runs against a real service worker and is skipped unless a
