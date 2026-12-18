@@ -50,7 +50,9 @@ export function SearchBar({ autoFocus = false, onNavigate }: { autoFocus?: boole
       onNavigate?.();
     } else {
       actions.selectExternal({ label: hit.title, detail: hit.subtitle, coordinates: hit.coordinates });
-      actions.notify(`${hit.title} — map moved. No resource record is attached to this label.`);
+      actions.setSheet('peek');
+      onNavigate?.();
+      actions.notify(`${hit.title} — map moved. This lookup has no verified resource record.`);
     }
   };
 
