@@ -2,7 +2,6 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 import fs from 'node:fs';
 import path from 'node:path';
-import dyadComponentTagger from '@dyad-sh/react-vite-component-tagger';
 
 // The dev server must be reachable from the preview proxy, and the proxy
 // hostname is supplied per process through __VITE_ADDITIONAL_SERVER_ALLOWED_HOSTS.
