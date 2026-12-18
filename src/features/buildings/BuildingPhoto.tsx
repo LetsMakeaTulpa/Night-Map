@@ -62,7 +62,7 @@ export function BuildingPhoto({
     : null;
 
   return (
-    <figure className="dossier-photo" data-testid="building-photo" aria-label={`Photo near ${address}`}>
+    <figure className="dossier-photo" data-testid={testId} aria-label={`Photo near ${address}`}>
       <div className="dossier-photo-frame">
         {status === 'ready' && current ? (
           <>
@@ -96,7 +96,7 @@ export function BuildingPhoto({
             </strong>
             <span>
               {status === 'unlocated'
-                ? 'This parcel has no City-published point, so no street-level photo can be located.'
+                ? 'This location has no usable coordinates, so nearby street-level imagery cannot be searched.'
                 : status === 'error'
                   ? error
                   : `KartaView has no public photo within ${KARTAVIEW_RADIUS_METRES} m. Coverage is crowd-sourced and incomplete.`}
@@ -121,7 +121,7 @@ export function BuildingPhoto({
 
       {status === 'ready' && current && (
         <figcaption>
-          <span className="dossier-photo-label">Nearest public photo</span>
+          <span className="dossier-photo-label">Nearest public street-level image</span>
           <span>{captured ? `Captured ${captured}` : 'Capture date unknown'}</span>
           <span>
             {formatDistance(current.distanceMeters, state.settings.units)} away · may show a neighbouring
