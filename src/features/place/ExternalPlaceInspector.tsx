@@ -1,5 +1,6 @@
 import { BuildingPhoto } from '../buildings/BuildingPhoto';
 import { useStore } from '../../state/store';
+import { MetaRow } from '../ui';
 import type { ComposeTarget } from '../fieldnotes/FieldnoteComposer';
 
 export interface ExternalLocation {
@@ -25,7 +26,7 @@ export function ExternalPlaceInspector({
     <article className="inspector external-place" aria-label="Selected location details">
       <header className="inspector-head">
         <div className="inspector-title">
-          <div className="category-mark" aria-hidden="true">⌖</div>
+          <span className="hit-kind hit-street" aria-hidden="true">MAP</span>
           <div>
             <p className="eyebrow">Address / map lookup</p>
             <h2>{location.label}</h2>
@@ -77,14 +78,8 @@ export function ExternalPlaceInspector({
       </p>
 
       <dl className="meta-table">
-        <div className="meta-row">
-          <dt>Coordinates</dt>
-          <dd>{latitude.toFixed(5)}, {longitude.toFixed(5)}</dd>
-        </div>
-        <div className="meta-row">
-          <dt>Evidence</dt>
-          <dd>Geographic lookup only; no service verification attached.</dd>
-        </div>
+        <MetaRow label="Coordinates">{latitude.toFixed(5)}, {longitude.toFixed(5)}</MetaRow>
+        <MetaRow label="Evidence">Geographic lookup only; no service verification attached.</MetaRow>
       </dl>
 
       <div className="secondary-actions">
