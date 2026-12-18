@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react';
 import { ZoneContextPanel } from '../zones/ZoneContextPanel';
+import { BuildingPhoto } from '../buildings/BuildingPhoto';
 import type { CategoryId, CorrectionReport, FrictionEntry, Observation, ReportIssue } from '../../domain/types';
 import { dataset } from '../../data';
 import { useStore } from '../../state/store';
