@@ -9,7 +9,8 @@ This is a **first slice**, not a citywide directory. It covers a central footpri
 so throughout the interface.
 
 See [ROADMAP.md](ROADMAP.md) for what is done, what is partial, what is deliberately
-refused, and what comes next.
+refused, and what comes next. The release gates and remaining work are tracked in
+[docs/RELEASE_PLAN.md](docs/RELEASE_PLAN.md).
 
 ## Run locally
 
