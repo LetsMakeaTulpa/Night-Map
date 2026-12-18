@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { isMobileProject, openFieldnotes, searchAndOpen } from './helpers';
+import { isMobileProject, openFieldnotes, openSearch, searchAndOpen } from './helpers';
 
 async function openNearby(page: Page, projectName: string) {
   if (isMobileProject(projectName)) {
@@ -43,6 +43,25 @@ test.describe('Scenario A — find a real, source-backed resource', () => {
       'https://www.glide.org/programs/daily-free-meals/',
     );
     await expect(inspector.getByText(/facts paraphrased|paraphrased/i).first()).toBeVisible();
+  });
+});
+
+
+test.describe('Scenario A2 — inspect a street or address outside the resource index', () => {
+  test('a street lookup opens a location dossier with imagery and honest evidence limits', async ({ page }) => {
+    await page.goto('/');
+    const input = await openSearch(page);
+    await input.fill('Geary Street');
+    const hit = page.locator('.search-hit').filter({ has: page.locator('.hit-kind.hit-street') }).filter({ hasText: 'Geary Street' }).first();
+    await expect(hit).toBeVisible();
+    await hit.click();
+
+    const dossier = page.locator('.external-place');
+    await expect(dossier).toBeVisible();
+    await expect(dossier.getByRole('heading', { name: 'Geary Street' })).toBeVisible();
+    await expect(dossier.getByText('Not a verified resource record')).toBeVisible();
+    await expect(dossier.getByTestId('external-place-photo')).toBeVisible();
+    await expect(dossier.getByRole('link', { name: 'Open in OpenStreetMap' })).toHaveAttribute('href', /openstreetmap\.org/);
   });
 });
 
