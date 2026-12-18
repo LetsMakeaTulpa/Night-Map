@@ -35,6 +35,7 @@ test.describe('Scenario A — find a real, source-backed resource', () => {
     await expect(inspector.getByText('330 Ellis Street')).toBeVisible();
     await expect(inspector.getByText('Checked against provider page').first()).toBeVisible();
     await expect(inspector.getByText('No eligibility requirements stated')).toBeVisible();
+    await expect(inspector.getByTestId('place-photo')).toBeVisible();
 
     await inspector.getByRole('tab', { name: /Sources/ }).click();
     await expect(inspector.getByRole('link', { name: /GLIDE Daily Free Meals/ })).toHaveAttribute(
