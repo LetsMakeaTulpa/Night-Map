@@ -2,7 +2,7 @@
 
 Status of the central-San Francisco vertical slice, grouped by outcome. **Done**
 means implemented and verified in this working tree; it does not mean the current
-build has been deployed. Last reviewed **2026-11-17**.
+build has been deployed. Last reviewed **2026-12-18**.
 
 Sources: the project requirements, the working tree, and
 [the README](README.md#known-limitations).
@@ -56,7 +56,10 @@ Sources: the project requirements, the working tree, and
   plain-language privacy and limits tab.
 - [x] **Routing, search and offline shell.** Walking routes with failure fallback,
   explicit-request address lookup, saved views, and a precached PWA shell.
-- [x] **Nightly data pipeline.** `npm run data:refresh` refreshes SF open data,
+- [ ] **Nightly data pipeline.** `npm run data:refresh` and the scheduled workflow
+  are implemented, but the current `main` workflow is failing at dependency
+  installation. The release branch contains the Node 22 and lockfile repair.
+- [x] **Nightly data refresh design.** `npm run data:refresh` refreshes SF open data,
   rebuilds the bundled dataset, and updates incident snapshots. The scheduled
   workflow runs the light path nightly and the full path, including the building
   registry, on Sundays.
@@ -65,13 +68,22 @@ Sources: the project requirements, the working tree, and
 - [x] **Responsive corrections.** The 992 px viewport now gets the desktop shell,
   the minimap fills its frame and shows the whole city, and the mobile sheet has
   contained scrolling instead of covering the map.
-- [x] **Verification.** Typecheck, 165 unit tests across 26 files, and the
-  production build pass in the working tree. The Playwright suite contains 47
-  tests across 7 specs (desktop, mobile, coverage, 3D, incidents, offline and
-  verification).
+- [x] **Verification coverage exists.** The project has typechecking, 165 unit
+  tests across 26 files, a production build, and 47 Playwright tests across 7
+  specs. The previous local pass is historical; the current release branch is
+  adding the browser suite to CI and must pass it before merge.
 
 ## Partial
 
+- [ ] **Universal place photography is in progress.** Public place dossiers now
+  have a nearby KartaView photo card on the release branch. Coverage depends on
+  the crowd-sourced imagery available at each coordinate; an empty result is
+  shown honestly. Additional licensed image sources and a coverage audit remain.
+- [ ] **Clean automation is currently broken on main.** The nightly workflow
+  fails at `npm ci`: `package.json` declares an unused component-tagger absent
+  from the lockfile, and the dependency tree requires Node 22 while workflows
+  use Node 20. The release branch removes the stale plugin, standardizes Node 22
+  and adds the Playwright suite to CI; do not mark this complete until Actions passes.
 - [ ] **Automatic publishing is not live yet.** The Cloudflare Pages deploy step
   exists, but the Pages project and repository secrets have not been configured,
   and the workflow has not been run. Until then it uploads an artifact only.
@@ -137,6 +149,11 @@ These are deliberate exclusions, not backlog items.
 
 ## Next
 
+- [ ] **Land the release branch after CI.** Verify clean install, civic validation,
+  typecheck, unit tests, production build and desktop/mobile Playwright tests.
+- [ ] **Expand imagery sources and audit coverage.** KartaView is a nearby-street
+  imagery source, not guaranteed exact property photography.
+- [ ] **Publish a preview.** Configure Cloudflare Pages and run a deployed smoke test.
 - [ ] **Finish the Pages setup.** Create the Direct Upload project, add
   `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then run the workflow
   manually and confirm the production URL serves the new build.
