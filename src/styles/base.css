@@ -13,8 +13,10 @@
   --text-2: #b9c3c4;
   --muted: #8b9a9f;
   --faint: #6b7a80;
-  --accent: #e0a458;
-  --accent-soft: rgba(224, 164, 88, 0.13);
+  --accent: #8fc9a8;
+  --accent-soft: rgba(143, 201, 168, 0.14);
+  --warning: #e0a458;
+  --warning-soft: rgba(224, 164, 88, 0.13);
   --route: #7fd1c1;
   --green: #7fb89b;
   --danger: #d98b7a;
@@ -102,7 +104,7 @@ li {
 }
 
 ::selection {
-  background: rgba(224, 164, 88, 0.3);
+  background: rgba(143, 201, 168, 0.28);
 }
 
 .muted {
@@ -3989,7 +3991,7 @@ body.is-resizing {
   padding: 13px 14px; margin: 12px 0; border: 1px solid var(--line);
   border-radius: 12px; background: rgba(100, 112, 124, .1);
 }
-.message-gps-card.is-ready { border-color: rgba(224, 164, 88, .42); background: rgba(224, 164, 88, .08); }
+.message-gps-card.is-ready { border-color: rgba(143, 201, 168, .42); background: rgba(143, 201, 168, .08); }
 .message-gps-card p { margin: 4px 0 0; }
 .message-gps-card .button-row { justify-content: flex-end; flex-wrap: wrap; }
 .message-gps-note {
@@ -4000,7 +4002,7 @@ body.is-resizing {
 .message-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
 .message-card { padding: 13px 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--ink-1); }
 .message-card.is-locked { opacity: .82; border-style: dashed; }
-.message-card.is-nearby { border-color: rgba(224, 164, 88, .5); background: rgba(224, 164, 88, .06); }
+.message-card.is-nearby { border-color: rgba(143, 201, 168, .5); background: rgba(143, 201, 168, .06); }
 .message-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 8px; }
 .message-state { font-size: 10px; letter-spacing: .12em; text-transform: uppercase; font-weight: 600; }
 .message-state.is-nearby { color: #F0C674; }
