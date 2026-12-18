@@ -303,11 +303,8 @@ export function AppShell() {
             <div className="float-panel-body">{workspaceContent()}</div>
           </section>
         )}
-
         {state.selectedExternal && !selectedPlace && (
           <section className="float-panel panel-right" aria-label="Selected location details">
-            <header><div><span className="eyebrow">Map lookup</span><h2>{state.selectedExternal.label}</h2></div>
-              <button type="button" className="icon-button" onClick={() => { actions.selectExternal(null); actions.setSheet('collapsed'); }} aria-label="Close details">×</button></header>
             <div className="float-panel-body">
               <ExternalPlaceInspector
                 location={state.selectedExternal}
