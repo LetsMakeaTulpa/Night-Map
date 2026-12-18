@@ -123,8 +123,7 @@ export function BuildingPhoto({
           <span className="dossier-photo-label">Nearest public street-level image</span>
           <span>{captured ? `Captured ${captured}` : 'Capture date unknown'}</span>
           <span>
-            {formatDistance(current.distanceMeters, state.settings.units)} away · may show a neighbouring
-            building
+            {formatDistance(current.distanceMeters, state.settings.units)} away · may show a nearby frontage, not the selected place
           </span>
           <span className="dossier-photo-credit">
             ©{' '}
