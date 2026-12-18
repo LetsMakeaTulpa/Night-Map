@@ -11,12 +11,9 @@ import { useStore } from '../../state/store';
 type Status = 'unlocated' | 'loading' | 'ready' | 'empty' | 'error';
 
 /**
- * A building photo beside the dossier header.
- *
- * The registry carries no realtor or listing photography. This uses KartaView's
- * public street-level imagery instead: it is the actual block, but it may show a
- * neighbouring building and may be older than the current streetscape. The
- * caption says so rather than implying a listing photo.
+ * Nearby public street-level imagery for a place or building dossier.
+ * KartaView imagery is geotagged but may show a nearby frontage rather than the
+ * selected place itself; the caption preserves that distinction and attribution.
  */
 export function BuildingPhoto({
   address,
