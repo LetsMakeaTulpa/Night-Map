@@ -21,9 +21,11 @@ type Status = 'unlocated' | 'loading' | 'ready' | 'empty' | 'error';
 export function BuildingPhoto({
   address,
   coordinates,
+  testId = 'building-photo',
 }: {
   address: string;
   coordinates: [number, number] | null;
+  testId?: string;
 }) {
   const { state } = useStore();
   const [photos, setPhotos] = useState<KartaViewPhoto[]>([]);
