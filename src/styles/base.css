@@ -1016,7 +1016,7 @@ body.is-resizing {
   content: '';
   position: absolute;
   inset: -11px;
-  border: 1px solid rgba(224, 164, 88, 0.38);
+  border: 1px solid rgba(143, 201, 168, 0.38);
   border-radius: 50%;
   animation: gps-lock-pulse 2.4s ease-out infinite;
 }
