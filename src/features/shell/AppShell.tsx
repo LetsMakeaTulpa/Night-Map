@@ -4,6 +4,7 @@ import { dataset } from '../../data';
 import { useStore } from '../../state/store';
 import { filteredViews, historyViews } from '../../state/selectors';
 import { PlaceInspector, CompareTray } from '../place/PlaceInspector';
+import { ExternalPlaceInspector } from '../place/ExternalPlaceInspector';
 import { NearbyList, SearchBar } from '../discovery/Discovery';
 import { RoutePanel } from '../routing/RoutePanel';
 import { FieldnotesWorkspace } from '../fieldnotes/FieldnotesWorkspace';
@@ -228,7 +229,7 @@ export function AppShell() {
     return (
       <div
         className={`app app-desktop ${state.workspace !== 'map' && desktopPanelOpen ? 'has-panel' : ''} ${
-          selectedPlace || state.selectedBuildingId ? 'has-inspector' : ''
+          selectedPlace || state.selectedExternal || state.selectedBuildingId ? 'has-inspector' : ''
         } ${layersOpen || settingsOpen || searchOpen ? 'has-flyout' : ''}`}
       >
         <aside className="side-rail" aria-label="Workspaces">
