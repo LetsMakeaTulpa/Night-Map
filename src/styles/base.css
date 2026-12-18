@@ -244,7 +244,7 @@ li {
 }
 
 .connection.is-offline {
-  color: var(--accent);
+  color: var(--warning);
   border-color: rgba(224, 164, 88, 0.35);
 }
 
@@ -270,7 +270,7 @@ kbd {
 }
 
 .offline-bar strong {
-  color: var(--accent);
+  color: var(--warning);
   text-transform: uppercase;
   font-size: 10.5px;
   letter-spacing: 0.12em;
@@ -655,11 +655,11 @@ body.is-resizing {
 
 .map-scale-note.is-3d {
   color: var(--accent);
-  border-color: rgba(224, 164, 88, 0.45);
+  border-color: rgba(143, 201, 168, 0.45);
 }
 
 .map-scale-note.is-limited {
-  color: var(--accent);
+  color: var(--warning);
   border-color: rgba(224, 164, 88, 0.38);
 }
 
@@ -739,8 +739,8 @@ body.is-resizing {
 
 .map-control.is-active {
   color: var(--accent);
-  border-color: rgba(224, 164, 88, 0.5);
-  background: rgba(38, 28, 16, 0.94);
+  border-color: rgba(143, 201, 168, 0.5);
+  background: rgba(17, 34, 25, 0.96);
 }
 
 .map-control.compass svg {
@@ -1008,8 +1008,8 @@ body.is-resizing {
 .user-location-dot.is-locked {
   background: var(--accent);
   box-shadow:
-    0 0 0 6px rgba(224, 164, 88, 0.22),
-    0 0 0 13px rgba(224, 164, 88, 0.08);
+    0 0 0 6px rgba(143, 201, 168, 0.22),
+    0 0 0 13px rgba(143, 201, 168, 0.08);
 }
 
 .user-location-dot.is-locked::after {
@@ -1027,7 +1027,7 @@ body.is-resizing {
 }
 
 .map-recenter.is-active {
-  border-color: rgba(224, 164, 88, 0.55);
+  border-color: rgba(143, 201, 168, 0.55);
   color: var(--accent);
 }
 
@@ -3467,7 +3467,7 @@ body.is-resizing {
 }
 
 .condition.is-active {
-  border-color: rgba(224, 164, 88, 0.4);
+  border-color: rgba(143, 201, 168, 0.4);
   background: var(--accent-soft);
   color: var(--text);
 }
@@ -3528,7 +3528,7 @@ body.is-resizing {
 }
 
 .nearby-row.is-selected {
-  border-color: rgba(224, 164, 88, 0.55);
+  border-color: rgba(143, 201, 168, 0.55);
   background: var(--accent-soft);
 }
 
@@ -3665,7 +3665,7 @@ body.is-resizing {
 }
 
 .tag.free {
-  border-color: rgba(224, 164, 88, 0.4);
+  border-color: rgba(143, 201, 168, 0.4);
   color: var(--accent);
 }
 
@@ -3878,7 +3878,7 @@ body.is-resizing {
 
 .evidence-pill.tone-official {
   border-color: rgba(224, 164, 88, 0.35);
-  color: var(--accent);
+  color: var(--warning);
 }
 
 .evidence-pill.tone-verified {
@@ -4213,7 +4213,7 @@ body.is-resizing {
 }
 
 .search-input:focus-within {
-  border-color: rgba(224, 164, 88, 0.55);
+  border-color: rgba(143, 201, 168, 0.55);
 }
 
 .search-icon {
