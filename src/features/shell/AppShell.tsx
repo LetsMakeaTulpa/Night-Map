@@ -304,6 +304,22 @@ export function AppShell() {
           </section>
         )}
 
+        {state.selectedExternal && !selectedPlace && (
+          <section className="float-panel panel-right" aria-label="Selected location details">
+            <header><div><span className="eyebrow">Map lookup</span><h2>{state.selectedExternal.label}</h2></div>
+              <button type="button" className="icon-button" onClick={() => { actions.selectExternal(null); actions.setSheet('collapsed'); }} aria-label="Close details">×</button></header>
+            <div className="float-panel-body">
+              <ExternalPlaceInspector
+                location={state.selectedExternal}
+                onClose={() => { actions.selectExternal(null); actions.setSheet('collapsed'); }}
+                onComposeNote={setComposeTarget}
+              />
+            </div>
+          </section>
+        )}
+
+
+
         {selectedPlace && (
           <section className="float-panel panel-right" aria-label="Selected place details">
             <header><div><span className="eyebrow">Selected record</span><h2>{selectedPlace.name}</h2></div>
@@ -493,7 +509,14 @@ export function AppShell() {
               <span>{selectedPlace.address}</span>
             </div>
           )}
-          {state.sheet === 'collapsed' && !selectedPlace && (
+          {state.sheet === 'collapsed' && state.selectedExternal && !selectedPlace && (
+            <div className="sheet-collapsed-title">
+              <strong>{state.selectedExternal.label}</strong>
+              <span>{state.selectedExternal.detail}</span>
+            </div>
+          )}
+
+          {state.sheet === 'collapsed' && !selectedPlace && !state.selectedExternal && (
             <div className="sheet-collapsed-title">
               <strong>Nearby</strong>
               <span>{views.length} places pass the current filters</span>
@@ -501,7 +524,16 @@ export function AppShell() {
           )}
         </div>
         <div className="sheet-scroll">
-          {state.workspace === 'buildings' && state.selectedBuildingId ? (
+          {state.selectedExternal && !selectedPlace && (state.workspace === 'map' || state.workspace === 'nearby') ? (
+            <ExternalPlaceInspector
+              location={state.selectedExternal}
+              onClose={() => {
+                actions.selectExternal(null);
+                actions.setSheet('collapsed');
+              }}
+              onComposeNote={setComposeTarget}
+            />
+          ) : state.workspace === 'buildings' && state.selectedBuildingId ? (
             <BuildingDossier
               dossierId={state.selectedBuildingId}
               onBack={() => actions.selectBuilding(null)}
