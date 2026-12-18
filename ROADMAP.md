@@ -16,8 +16,7 @@ Sources: the project requirements, the working tree, and
   permits and notices of violation. 1,804 have a City-published point; 2,043 stay
   searchable in the table and are deliberately not plotted. Classifications
   describe records, never occupancy.
-- [x] **Nocturnal basemap, terrain and 3D.** Dark vector basemap with a very dark
-  blue ocean, 35 elevation tiles, and 13,975 extruded footprints. Terrain is drawn
+- [x] **Nocturnal basemap, terrain and 3D.** Dark vector basemap with a near-black forest-green land/water palette, 35 elevation tiles, and 13,975 extruded footprints. Terrain is drawn
   at true vertical scale (×1, no exaggeration), and the estimated-height split is
   stated in the UI.
 - [x] **Desktop and mobile shells.** Full-bleed map, left side rail, floating
@@ -75,15 +74,18 @@ Sources: the project requirements, the working tree, and
 
 ## Partial
 
-- [ ] **Universal place photography is in progress.** Public place dossiers now
-  have a nearby KartaView photo card on the release branch. Coverage depends on
-  the crowd-sourced imagery available at each coordinate; an empty result is
-  shown honestly. Additional licensed image sources and a coverage audit remain.
+- [ ] **Universal place and address dossiers are in progress.** Public place
+  dossiers now have a nearby KartaView photo card on the release branch. External
+  street/address search results now open a separate map-lookup dossier with a
+  route action, private note action, coordinates and nearby imagery. These are
+  not verified service records. Coverage depends on crowd-sourced imagery at
+  each coordinate; additional licensed image sources and a coverage audit remain.
 - [ ] **Clean automation is currently broken on main.** The nightly workflow
   fails at `npm ci`: `package.json` declares an unused component-tagger absent
   from the lockfile, and the dependency tree requires Node 22 while workflows
-  use Node 20. The release branch removes the stale plugin, standardizes Node 22
-  and adds the Playwright suite to CI; do not mark this complete until Actions passes.
+  use Node 20. The release branch removes the stale plugin, standardizes Node 22,
+  adds Playwright to CI, and is adding an external-location dossier test. Do not
+  mark this complete until the latest Actions run passes.
 - [ ] **Automatic publishing is not live yet.** The Cloudflare Pages deploy step
   exists, but the Pages project and repository secrets have not been configured,
   and the workflow has not been run. Until then it uploads an artifact only.
