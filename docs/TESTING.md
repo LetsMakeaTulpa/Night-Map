@@ -66,9 +66,14 @@ unverified items must not be reported as passed.
 - Local Playwright execution is blocked in this workspace because the Chromium
   binary's system libraries (for example `libglib-2.0.so.0`) are absent and `sudo`
   is disabled. CI installs them with `--with-deps`.
-- The last CI run on the previous commit failed at the end-to-end step. The GitHub
-  reporter is now enabled so failed tests appear as public check annotations; the
-  next run's result must be checked before claiming green.
+- CI passed on `8a24521` in both push and pull_request runs: clean install, civic
+  validation, typecheck, 176 unit tests, production build and Playwright desktop +
+  mobile suite (44 passed, 4 skipped, 0 failed). The GitHub reporter is enabled so
+  any future E2E failure appears as a public check annotation.
+- The earlier E2E failure was Scenario E: the no-POST check counted KartaView's
+  read-only nearby-photos POST, and the mobile edit check could reload before the
+  IndexedDB write finished. The test now waits for the saved note card and asserts
+  that no user-entered text was transmitted.
 - The photo card and external dossier were exercised in a real browser against the
   dev server: both sources returned images, KartaView CDN and Commons images loaded,
   and attribution/date/distance rendered.

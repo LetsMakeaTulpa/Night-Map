@@ -15,7 +15,7 @@
 - [x] Run push validation on all branches.
 - [x] Add Playwright browser install and E2E suite to CI.
 - [x] Add GitHub reporter so E2E failures appear as check annotations.
-- [ ] Pass current branch Actions run (previous run failed at E2E).
+- [x] Pass current branch Actions run (`8a24521`: push and pull_request runs both green).
 
 ## Phase 2 — universal location dossiers
 - [x] Reuse photo card in every public place dossier.

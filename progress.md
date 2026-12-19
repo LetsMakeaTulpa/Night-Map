@@ -29,7 +29,10 @@
 - Added docs: `ARCHITECTURE.md`, `DATA_SOURCES.md`, `SECURITY.md`, `PRIVACY.md`,
   `DEPLOYMENT.md`, `TESTING.md`.
 - Enabled Playwright's `github` reporter in CI so future E2E failures are visible
-  as public check annotations.
+  as public check annotations. It showed the two Scenario E failures on `54826ae`:
+  the no-POST assertion counted KartaView's read-only nearby-photos POST, and the
+  mobile edit check could reload before the IndexedDB write finished. Fixed both in
+  `tests/e2e/acceptance.spec.ts` (commit `8a24521`).
 
 ## Verification actually observed (2026-12-19)
 - `npm run data:validate:incidents` exit 0 (512 calls, 2,785 311 cases validated).
@@ -43,11 +46,11 @@
   resource record", Commons image, capture date, 10 m distance and "geotag at this
   point — not proof the photo shows this exact place".
 - Local Playwright binary cannot launch (missing system libs, no sudo).
-- CI on the new commit: pending at time of commit; check the Actions run and the
-  new GitHub-reporter annotations for the E2E failure.
+- CI on `8a24521`: both push and pull_request runs completed **success** — clean
+  install, civic validation, typecheck, 176 unit tests, production build and
+  Playwright (44 passed, 4 skipped, 0 failed).
 
 ## Still open
-- CI E2E pass on this branch (diagnose from annotations after push).
 - First-person image-to-image navigation.
 - Data-quality report script and feed freshness thresholds.
 - Backend selection and authenticated community features, safe uploads, moderation.

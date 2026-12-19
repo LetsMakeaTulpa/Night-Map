@@ -23,7 +23,7 @@
 - [x] Run CI on pushes to all branches.
 - [x] Add Playwright browser installation and the end-to-end suite to CI.
 - [x] Add Playwright's GitHub reporter in CI so failed tests appear as public check annotations.
-- [ ] Verify the full CI workflow on this release branch (last run failed in the E2E step).
+- [x] Verify the full CI workflow on this release branch: both push and pull_request runs on `8a24521` passed clean install, civic validation, typecheck, 176 unit tests, production build and Playwright (44 passed, 4 skipped, 0 failed).
 - [ ] Verify the nightly data refresh completes through test and production build.
 - [ ] Configure Cloudflare Pages credentials/project and verify a public deployment.
 - [ ] Add a post-deploy smoke test and rollback procedure.

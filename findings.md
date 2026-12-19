@@ -3,11 +3,12 @@
 ## Repository and CI
 - Active repo `LetsMakeaTulpa/Night-Map`; branch `release/ship-readiness-2026-12-18`;
   draft PR #5 is open, mergeable, base `main`.
-- Latest CI run on the previous head (`e8d9498`) failed only at "End-to-end tests".
-  Typecheck, unit tests, production build and Playwright browser install passed.
-  Job logs are not readable without repository admin, so the specific failing spec
-  is not yet known; Playwright's `github` reporter is now enabled to surface it as
-  annotations.
+- CI on `e8d9498` failed at "End-to-end tests". Playwright's `github` reporter was
+  enabled; on `54826ae` it surfaced two Scenario E failures: the no-POST assertion
+  counted KartaView's read-only nearby-photos POST, and the mobile edit check could
+  reload before the IndexedDB write finished. Both were fixed in
+  `tests/e2e/acceptance.spec.ts` (`8a24521`). Both CI runs on `8a24521` (push and
+  pull_request) completed **success**: 44 passed, 4 skipped, 0 failed.
 - Local Chromium cannot start in this workspace: `libglib-2.0.so.0` and other GUI
   libraries are missing and `sudo` is disabled. CI uses `--with-deps`.
 

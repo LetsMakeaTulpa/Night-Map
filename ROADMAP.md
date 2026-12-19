@@ -76,9 +76,11 @@ Sources: the project requirements, the working tree, and
   contained scrolling instead of covering the map.
 - [x] **Verification coverage exists.** The project has typechecking, 176 unit
   tests across 27 files, a production build, and 47 Playwright tests across 7
-  specs. Local typecheck, unit tests and build passed on 2026-12-19; the release
-  branch must still pass the browser suite in CI before merge, and local Chromium
+  specs. Local typecheck, unit tests and build passed on 2026-12-19; local Chromium
   could not launch here because system libraries are missing.
+- [x] **CI is green on the release branch.** Both push and pull_request runs on
+  `8a24521` passed clean install, civic validation, typecheck, 176 unit tests,
+  production build and Playwright (44 passed, 4 skipped, 0 failed).
 
 ## Partial
 
@@ -89,11 +91,6 @@ Sources: the project requirements, the working tree, and
   open a separate map-lookup dossier with route and private-note actions and are
   marked not a verified resource record. Building dossiers are not in the photo
   coverage audit, and there is no manual image-source correction workflow yet.
-- [ ] **Release branch CI is not green yet.** The last run on `e8d9498` passed
-  install, typecheck, unit tests and production build but failed in the E2E
-  step. The workflow now uses Playwright's GitHub reporter so the failing spec
-  appears as a check annotation. Do not mark this complete until the latest
-  Actions run passes.
 - [ ] **Automatic publishing is not live yet.** The Cloudflare Pages deploy step
   exists, but the Pages project and repository secrets have not been configured,
   and the workflow has not been run. Until then it uploads an artifact only.
@@ -159,8 +156,8 @@ These are deliberate exclusions, not backlog items.
 
 ## Next
 
-- [ ] **Land the release branch after CI.** Verify clean install, civic validation,
-  typecheck, unit tests, production build and desktop/mobile Playwright tests.
+- [ ] **Land the release branch.** CI is green on `8a24521`; owner authorization is
+  required before merge or deploy.
 - [ ] **Extend the photo audit and correction tools.** Run the coverage audit with
   `--buildings` for located parcel dossiers, add visual regression and
   broken-image tests, and add a manual image-source correction/removal workflow.
