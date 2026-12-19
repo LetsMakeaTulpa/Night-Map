@@ -22,7 +22,8 @@
 - [x] Standardize CI and data-refresh workflows on Node 22 (the current MapLibre dependency tree requires Node 22).
 - [x] Run CI on pushes to all branches.
 - [x] Add Playwright browser installation and the end-to-end suite to CI.
-- [ ] Verify the full CI workflow on this release branch.
+- [x] Add Playwright's GitHub reporter in CI so failed tests appear as public check annotations.
+- [ ] Verify the full CI workflow on this release branch (last run failed in the E2E step).
 - [ ] Verify the nightly data refresh completes through test and production build.
 - [ ] Configure Cloudflare Pages credentials/project and verify a public deployment.
 - [ ] Add a post-deploy smoke test and rollback procedure.
@@ -42,9 +43,11 @@
 - [x] Existing place inspector with evidence, source, access, hours, status and report context.
 - [x] Add a nearby public street-level photo card to every public place dossier using KartaView coverage.
 - [x] Preserve the photo's capture date, distance, provider attribution and warning that nearby imagery may not depict the exact property.
-- [ ] Expand beyond KartaView with lawful, attributed image sources (e.g. geotagged Wikimedia Commons and official provider media where reuse terms allow).
-- [ ] Add exact-address / exact-POI match confidence and separate exact, nearby and representative imagery.
-- [ ] Build a photo coverage report across all installed places; quantify missing coverage rather than claiming every record has a photograph.
+- [x] Expand beyond KartaView with a second lawful, attributed image source: Wikimedia Commons geosearch (120 m, stated licence required, raster only). Fixed KartaView URLs to use its public CDN proxy.
+- [x] Add match confidence without claiming exact: geotag within 25 m is "geotag at this point" (location match, not verified depiction); farther is "nearby".
+- [x] Build a photo coverage report across all installed places: `npm run data:photo-coverage` audited 181 places (100% any image, 68.5% geotag within 25 m, 0 without imagery, 3,657 images) and wrote `docs/PHOTO_COVERAGE.md` and `docs/photo-coverage.json`.
+- [x] Preserve attribution, licence, capture date, source page, distance and source status per image; one failing source does not hide the other.
+- [ ] Extend the audit to located building dossiers (`--buildings`) and report that separately.
 - [ ] Add manual image-source correction and removal workflow.
 - [ ] Add visual regression and broken-image tests.
 

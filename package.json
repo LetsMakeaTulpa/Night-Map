@@ -23,6 +23,7 @@
     "data:build": "node scripts/build-dataset.mjs",
     "data:access": "node scripts/build-access-records.mjs",
     "data:validate:incidents": "node scripts/validate-incidents.mjs",
+    "data:photo-coverage": "node scripts/audit-photo-coverage.mjs",
     "data:refresh": "node scripts/refresh-data.mjs"
   },
   "dependencies": {

@@ -1,0 +1,74 @@
+# Testing
+
+## Automated checks
+
+```bash
+npm ci
+npm run data:validate:incidents   # civic snapshot privacy/geometry boundary
+npm run typecheck                 # tsc --noEmit
+npm test                          # Vitest unit tests
+npm run build                     # typecheck + Vite bundle + service worker
+npx playwright install chromium
+npm run test:e2e                  # Playwright desktop + mobile (builds and previews dist)
+```
+
+The offline E2E spec requires a built preview (`npm run build`, then
+`npm run preview -- --port 4173`, then
+`BASE_URL=http://127.0.0.1:4173 npx playwright test tests/e2e/offline.spec.ts`).
+
+## Photo coverage audit
+
+```bash
+npm run data:photo-coverage                 # all installed places (181)
+node scripts/audit-photo-coverage.mjs --buildings   # also located building dossiers
+```
+
+Writes `docs/photo-coverage.json` and `docs/PHOTO_COVERAGE.md`. Requires outbound
+network to KartaView and Wikimedia Commons. It measures image existence and
+metadata, not whether a photo is current or shows the exact place.
+
+## Unit coverage added for photography
+
+- `src/services/kartaview.test.ts`: KartaView CDN URL encoding and invalid paths.
+- `src/services/location-photos.test.ts`: match labels (never "exact"), attribution
+  fallbacks, Commons parsing (licence filter, HTML cleanup, dates, SVG exclusion),
+  source merging and partial failure handling.
+
+## Manual acceptance scenarios
+
+These remain the release acceptance list. Automated specs cover parts of them;
+unverified items must not be reported as passed.
+
+- A. Open the app on desktop and mobile.
+- B. Search a known San Francisco street.
+- C. Open an external address/street dossier; confirm it is marked not a verified
+  resource.
+- D. Confirm the dossier separates official records from unverified/community info.
+- E. Confirm photos show attribution, capture date and geographic context.
+- F. Search a resource and inspect its details.
+- G. Toggle map layers and 3D buildings.
+- H. Test geolocation denial and acceptance.
+- I. Save a private fieldnote.
+- J. Test offline behavior.
+- K. Validate uploads (not built yet: no shared upload path).
+- L–M. Account privacy, messaging and reporting across users (not built yet:
+  local only).
+- N. Test assistant answers (XORTRON RICO 4 not integrated yet).
+- O. Small mobile screens.
+- P. Keyboard navigation.
+- Q. Error and empty states.
+
+## Current verification status (2026-12-19)
+
+- `npm run data:validate:incidents` (exit 0), `npm run typecheck` (exit 0),
+  `npm test` (27 files, 176/176 tests, exit 0) and `npm run build` (exit 0) were
+  run locally on this branch after the photography changes.
+- Local Playwright execution is blocked in this workspace because the Chromium
+  binary's system libraries (for example `libglib-2.0.so.0`) are absent and `sudo`
+  is disabled. CI installs them with `--with-deps`.
+- The last CI run on the previous commit failed at the end-to-end step. The GitHub
+  reporter is now enabled so failed tests appear as public check annotations; the
+  next run's result must be checked before claiming green.
+- The photo card and external dossier were exercised in a real browser against the
+  dev server: both sources returned images, KartaView CDN and Commons images loaded,
+  and attribution/date/distance rendered.

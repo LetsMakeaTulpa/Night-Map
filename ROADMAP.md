@@ -2,14 +2,14 @@
 
 Status of the central-San Francisco vertical slice, grouped by outcome. **Done**
 means implemented and verified in this working tree; it does not mean the current
-build has been deployed. Last reviewed **2026-12-18**.
+build has been deployed. Last reviewed **2026-12-19**.
 
 Sources: the project requirements, the working tree, and
 [the README](README.md#known-limitations).
 
 ## Done
 
-- [x] **Grounded public records.** 176 places and 177 resources in the core
+- [x] **Grounded public records.** 181 places and 183 resources in the core
   footprint, plus 605 Muni stops. Prices, payment rules, ID and intake
   requirements carry the page and date they came from.
 - [x] **Building registry.** 3,847 parcel dossiers joined from DBI complaints,
@@ -31,6 +31,13 @@ Sources: the project requirements, the working tree, and
   and undo, backed by pure helpers and tests.
 - [x] **Mapillary street panel.** Nearest-first imagery within 50 m, date,
   distance and heading, panorama embed, attribution, and token setup.
+- [x] **Multi-source dossier photos and coverage audit.** KartaView (100 m, via
+  the public CDN proxy) and Wikimedia Commons (120 m, stated licence required)
+  merge in a source-labelled card with author, licence, capture date, distance and
+  a geotag-at-point vs nearby label. No image is called exact. `npm run
+  data:photo-coverage` measured all 181 installed places on 2026-12-19: 100% with
+  any image within radius, 68.5% with a geotag within 25 m, 0 without imagery;
+  results in `docs/PHOTO_COVERAGE.md`.
 - [x] **Dispatched calls at runtime.** The City CAD feed is queried while the
   layer is open, refreshed every two minutes, filtered for sensitive and
   person-level categories, and snapped to about 40 m.
@@ -67,25 +74,26 @@ Sources: the project requirements, the working tree, and
 - [x] **Responsive corrections.** The 992 px viewport now gets the desktop shell,
   the minimap fills its frame and shows the whole city, and the mobile sheet has
   contained scrolling instead of covering the map.
-- [x] **Verification coverage exists.** The project has typechecking, 165 unit
-  tests across 26 files, a production build, and 47 Playwright tests across 7
-  specs. The previous local pass is historical; the current release branch is
-  adding the browser suite to CI and must pass it before merge.
+- [x] **Verification coverage exists.** The project has typechecking, 176 unit
+  tests across 27 files, a production build, and 47 Playwright tests across 7
+  specs. Local typecheck, unit tests and build passed on 2026-12-19; the release
+  branch must still pass the browser suite in CI before merge, and local Chromium
+  could not launch here because system libraries are missing.
 
 ## Partial
 
 - [ ] **Universal place and address dossiers are in progress.** Public place
-  dossiers now have a nearby KartaView photo card on the release branch. External
-  street/address search results now open a separate map-lookup dossier with a
-  route action, private note action, coordinates and nearby imagery. These are
-  not verified service records. Coverage depends on crowd-sourced imagery at
-  each coordinate; additional licensed image sources and a coverage audit remain.
-- [ ] **Clean automation is currently broken on main.** The nightly workflow
-  fails at `npm ci`: `package.json` declares an unused component-tagger absent
-  from the lockfile, and the dependency tree requires Node 22 while workflows
-  use Node 20. The release branch removes the stale plugin, standardizes Node 22,
-  adds Playwright to CI, and is adding an external-location dossier test. Do not
-  mark this complete until the latest Actions run passes.
+  dossiers, external street/address results and building dossiers share a
+  multi-source photo card (KartaView + Wikimedia Commons) with attribution,
+  capture date, distance and an honest geotag-vs-nearby label. External results
+  open a separate map-lookup dossier with route and private-note actions and are
+  marked not a verified resource record. Building dossiers are not in the photo
+  coverage audit, and there is no manual image-source correction workflow yet.
+- [ ] **Release branch CI is not green yet.** The last run on `e8d9498` passed
+  install, typecheck, unit tests and production build but failed in the E2E
+  step. The workflow now uses Playwright's GitHub reporter so the failing spec
+  appears as a check annotation. Do not mark this complete until the latest
+  Actions run passes.
 - [ ] **Automatic publishing is not live yet.** The Cloudflare Pages deploy step
   exists, but the Pages project and repository secrets have not been configured,
   and the workflow has not been run. Until then it uploads an artifact only.
@@ -153,12 +161,15 @@ These are deliberate exclusions, not backlog items.
 
 - [ ] **Land the release branch after CI.** Verify clean install, civic validation,
   typecheck, unit tests, production build and desktop/mobile Playwright tests.
-- [ ] **Expand imagery sources and audit coverage.** KartaView is a nearby-street
-  imagery source, not guaranteed exact property photography.
+- [ ] **Extend the photo audit and correction tools.** Run the coverage audit with
+  `--buildings` for located parcel dossiers, add visual regression and
+  broken-image tests, and add a manual image-source correction/removal workflow.
+- [ ] **Finish first-person navigation.** The street viewer is a nearby-photo panel;
+  image-to-image movement, route context and a clearly labelled 3D fallback remain.
 - [ ] **Publish a preview.** Configure Cloudflare Pages and run a deployed smoke test.
-- [ ] **Finish the Pages setup.** Create the Direct Upload project, add
-  `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then run the workflow
-  manually and confirm the production URL serves the new build.
+  Create the Direct Upload project, add `CLOUDFLARE_API_TOKEN` and
+  `CLOUDFLARE_ACCOUNT_ID`, then run the workflow manually and confirm the
+  production URL serves the new build.
 - [ ] **Exercise the weekly-to-nightly registry cache.** Run a full refresh, then a
   light one, and verify the nightly deployment still serves `registry.json`
   without rebuilding it.
