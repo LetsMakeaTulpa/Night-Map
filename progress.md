@@ -83,6 +83,10 @@
   note left one card with updated text; at 390 px, searching Geary Street from
   Routes opened the external dossier. Route panel styles were confirmed as computed
   `display: grid` and checked in a screenshot.
+- CI on `ceacb77` passed in both push and pull_request runs: clean install, civic
+  validation, typecheck, 179 unit tests, production build and Playwright (46
+  passed, 4 skipped, 0 failed, 5.6m). The only check annotation was the existing
+  Node 20 actions deprecation warning.
 
 ## Still open
 - First-person image-to-image navigation.

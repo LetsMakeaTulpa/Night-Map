@@ -74,6 +74,9 @@ unverified items must not be reported as passed.
   mobile suite (46 passed, 4 skipped, 0 failed). The earlier `8a24521` runs passed
   with 44 passed and 4 skipped. The GitHub reporter is enabled so any future E2E
   failure appears as a public check annotation.
+- CI on `ceacb77` also passed both push and pull_request runs with 179 unit tests
+  and Playwright 46 passed, 4 skipped, 0 failed (5.6m); the only annotation was the
+  existing Node 20 actions deprecation warning.
 - The earlier E2E failure was Scenario E: the no-POST check counted KartaView's
   read-only nearby-photos POST, and the mobile edit check could reload before the
   IndexedDB write finished. The test now waits for the saved note card and asserts

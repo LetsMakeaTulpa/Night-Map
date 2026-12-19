@@ -36,7 +36,7 @@ exercise offline behavior.
 ```bash
 npm test             # 179 unit tests across 27 files (hours, status, verification, cost/friction and disclosure rules, terrain/building and incident rules, building-registry rules, routing, selectors, presence/messages, photos, data)
 npx playwright install chromium
-npm run test:e2e    # 50 tests across 7 specs (desktop + mobile; latest CI: 46 passed, 4 skipped)
+npm run test:e2e    # 50 tests across 7 specs (desktop + mobile; CI on ceacb77: 46 passed, 4 skipped)
 ```
 
 The offline scenario runs against a real service worker and is skipped unless a
