@@ -1,5 +1,5 @@
 import { expect, test, type Page } from '@playwright/test';
-import { isMobileProject, openFieldnotes, searchAndOpen } from './helpers';
+import { isMobileProject, openFieldnotes, openSearch, searchAndOpen } from './helpers';
 
 async function openNearby(page: Page, projectName: string) {
   if (isMobileProject(projectName)) {
@@ -35,6 +35,7 @@ test.describe('Scenario A — find a real, source-backed resource', () => {
     await expect(inspector.getByText('330 Ellis Street')).toBeVisible();
     await expect(inspector.getByText('Checked against provider page').first()).toBeVisible();
     await expect(inspector.getByText('No eligibility requirements stated')).toBeVisible();
+    await expect(inspector.getByTestId('place-photo')).toBeVisible();
 
     await inspector.getByRole('tab', { name: /Sources/ }).click();
     await expect(inspector.getByRole('link', { name: /GLIDE Daily Free Meals/ })).toHaveAttribute(
@@ -42,6 +43,25 @@ test.describe('Scenario A — find a real, source-backed resource', () => {
       'https://www.glide.org/programs/daily-free-meals/',
     );
     await expect(inspector.getByText(/facts paraphrased|paraphrased/i).first()).toBeVisible();
+  });
+});
+
+
+test.describe('Scenario A2 — inspect a street or address outside the resource index', () => {
+  test('a street lookup opens a location dossier with imagery and honest evidence limits', async ({ page }) => {
+    await page.goto('/');
+    const input = await openSearch(page);
+    await input.fill('Geary Street');
+    const hit = page.locator('.search-hit').filter({ has: page.locator('.hit-kind.hit-street') }).filter({ hasText: 'Geary Street' }).first();
+    await expect(hit).toBeVisible();
+    await hit.click();
+
+    const dossier = page.locator('.external-place');
+    await expect(dossier).toBeVisible();
+    await expect(dossier.getByRole('heading', { name: 'Geary Street' })).toBeVisible();
+    await expect(dossier.getByText('Not a verified resource record')).toBeVisible();
+    await expect(dossier.getByTestId('external-place-photo')).toBeVisible();
+    await expect(dossier.getByRole('link', { name: 'Open in OpenStreetMap' })).toHaveAttribute('href', /openstreetmap\.org/);
   });
 });
 
@@ -136,14 +156,22 @@ test.describe('Scenario E — record and edit a private fieldnote', () => {
     const textarea = page.getByLabel(/What did you see/);
     await textarea.fill(`${noteText} Rechecked later.`);
     await page.getByRole('button', { name: 'Save changes' }).click();
-    await expect(page.getByText(/Rechecked later/).first()).toBeVisible();
+    // Wait for the list card, not the textarea: the edit write must finish
+    // before the reload below, or the reload can interrupt it.
+    await expect(page.locator('.note-card').getByText(/Rechecked later/).first()).toBeVisible();
 
     await page.reload();
     await openFieldnotes(page, testInfo.project.name);
-    await expect(page.getByText(/Rechecked later/).first()).toBeVisible();
+    await expect(page.locator('.note-card').getByText(/Rechecked later/).first()).toBeVisible();
 
-    // Nothing was POSTed anywhere: the note stayed on the device.
-    expect(requests.filter((r) => !r.startsWith('GET'))).toEqual([]);
+    // Nothing user-entered was posted anywhere: the note stayed on the device.
+    // KartaView's nearby-photos search is a read-only metadata lookup that uses
+    // POST, so it is not a write and is excluded here.
+    const writes = requests.filter(
+      (r) => !r.startsWith('GET') && !r.startsWith('POST https://api.kartaview.org/'),
+    );
+    expect(writes).toEqual([]);
+    expect(requests.filter((r) => r.includes(noteText))).toEqual([]);
   });
 });
 

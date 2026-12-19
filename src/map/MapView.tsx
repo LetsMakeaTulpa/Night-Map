@@ -737,7 +737,7 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
     } else {
       source?.setData(EMPTY_FC);
     }
-  }, [selectedPlace, selectedStop, ready]);
+  }, [selectedPlace, selectedStop, state.selectedExternal, ready]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -1277,10 +1277,20 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
-    const key = selectedPlace?.id ?? selectedStop?.id ?? null;
-    if (!key || key === lastFocus.current) return;
+    const externalKey = state.selectedExternal
+      ? `external:${state.selectedExternal.label}:${state.selectedExternal.coordinates.join(',')}`
+      : null;
+    const key = selectedPlace?.id ?? selectedStop?.id ?? externalKey;
+    if (!key) {
+      lastFocus.current = null;
+      return;
+    }
+    if (key === lastFocus.current) return;
     lastFocus.current = key;
-    const coordinates = selectedPlace?.geometry.coordinates ?? selectedStop?.geometry.coordinates;
+    const coordinates =
+      selectedPlace?.geometry.coordinates ??
+      selectedStop?.geometry.coordinates ??
+      state.selectedExternal?.coordinates;
     if (!coordinates) return;
     map.easeTo({
       center: coordinates,
@@ -1288,7 +1298,7 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
       padding: MAP_PADDING(),
       duration: 700,
     });
-  }, [selectedPlace, selectedStop, ready]);
+  }, [selectedPlace, selectedStop, state.selectedExternal, ready]);
 
   // Session-only location dot. Nothing is persisted.
   useEffect(() => {
