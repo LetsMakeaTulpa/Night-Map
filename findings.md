@@ -34,6 +34,31 @@
 - Building dossiers (1,804 located parcels) are not in the audit yet; the script
   supports `--buildings`.
 
+## Ten priority defects (2026-12-19 core-flow audit)
+1. **Fixed — external result did not recenter the map.** `MapView` focus effect
+   omitted `state.selectedExternal` from its dependencies.
+2. **Fixed — `panels.css` never loaded.** Route, zone-context and field-library
+   panels shipped without their layout rules; route panel was fully unstyled.
+3. **Fixed — route alternatives were dead buttons.** Option 2 called `planRoute()`
+   again instead of selecting the alternative.
+4. **Fixed — saved routes could not be reopened.** Saved route rows had only
+   Delete; added Open with restored origin, stops and plan.
+5. **Fixed — “Choose a saved place” under Start added a destination instead.**
+   It now opens a saved-place start picker.
+6. **Fixed — mobile search lost the dossier outside map/nearby workspaces.**
+   Choosing a global search result now switches the phone workspace to `map`.
+7. **Fixed — editing a private note from its dossier created a duplicate.** The
+   edit target now uses the `private:<id>` synthetic place id.
+8. **Fixed — private dossiers exposed dead public actions.** Save, Report, Share,
+   collection, Compare and add-child note are hidden for private observations;
+   `Check before going` is hidden when there is no source URL.
+9. **Fixed — deleting local data left stale records on screen.** The settings
+   flow now reloads after the IndexedDB delete.
+10. **Outstanding — release-wide gaps.** No automated data-quality report or
+    freshness thresholds, no hosted backend/accounts/moderation, no XORTRON RICO 4
+    assistant, no dataset upload path, no configured deployment/smoke test. These
+    remain explicitly unshipped in the release docs.
+
 ## Data and trust
 - Current dataset remains a central-SF slice, not citywide.
 - Building classifications describe City records, not occupancy; no confirmed

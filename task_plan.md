@@ -32,6 +32,10 @@
 ## Phase 3 — ship-quality visual/navigation pass
 - [x] Move UI accent and map palette to near-black/forest green.
 - [x] Add photo source filter chips and attribution metadata to the dossier card.
+- [x] Import the panel stylesheet and style the route planner, including alternatives and saved routes.
+- [x] Wire route alternative selection, saved-route reopen and saved-place origin picker.
+- [x] Fix mobile search dossier opening and external-result map recentering.
+- [x] Fix private-note edit from a dossier and remove dead private-dossier actions.
 - [ ] Complete first-person image-to-image navigation and labelled 3D fallback.
 - [ ] Verify desktop/mobile layout, accessibility, reduced motion, keyboard.
 

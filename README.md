@@ -34,9 +34,9 @@ exercise offline behavior.
 ### Tests
 
 ```bash
-npm test             # 176 unit tests across 27 files (hours, status, verification, cost/friction and disclosure rules, terrain/building and incident rules, building-registry rules, routing, selectors, presence/messages, photos, data)
+npm test             # 179 unit tests across 27 files (hours, status, verification, cost/friction and disclosure rules, terrain/building and incident rules, building-registry rules, routing, selectors, presence/messages, photos, data)
 npx playwright install chromium
-npm run test:e2e    # 47 tests across 7 specs (desktop + mobile)
+npm run test:e2e    # 50 tests across 7 specs (desktop + mobile; latest CI: 46 passed, 4 skipped)
 ```
 
 The offline scenario runs against a real service worker and is skipped unless a
@@ -134,7 +134,8 @@ simplification or the height rules needs no network.
 - Nearby list with walking distance, filters, alternatives, and a source/age chip
   on every row.
 - Walking routes from the FOSSGIS OSRM demo, with multiple stops, reordering,
-  saved routes, and an honest failure state (straight-line distance only).
+  selectable alternatives, reopenable saved routes, a saved-place start picker,
+  and an honest failure state (straight-line distance only).
 - Private field notes with optional photo, drafts, edit/delete, and local-only
   storage in IndexedDB. No publish action exists in this release.
 - **Private, location-locked messages.** Compose only in the Messages workspace —
@@ -424,8 +425,9 @@ enrolment address is published anywhere Night Map could verify.
   extracted, and a height says nothing about entrances, accessibility or ground-floor
   use. On extreme terrain the coarse DEM can also place a footprint a metre or two
   off its true elevation.
-- The production JS bundle is a single ~3.6 MB chunk because MapLibre and the
-  dataset are bundled for offline use. It is cached after first load.
+- The production JS bundle is a single ~2.0 MB chunk (about 473 kB gzip)
+  because MapLibre and the dataset are bundled for offline use. It is cached after
+  first load.
 
 ## Structure
 

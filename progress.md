@@ -50,6 +50,40 @@
   install, civic validation, typecheck, 176 unit tests, production build and
   Playwright (44 passed, 4 skipped, 0 failed).
 
+## Core location and route fixes — 2026-12-19
+- Re-verified baseline: branch `release/ship-readiness-2026-12-18`, PR #5 open,
+  draft, mergeable/clean; CI on `d0cbe59` succeeded with 46 Playwright tests passed
+  and 4 skipped; `npm ci`, `npm run typecheck`, 176 unit tests and `npm run build`
+  passed before changes.
+- Fixed external-search map focus: the focus effect omitted `selectedExternal` from
+  its dependency list, so the map did not move to a selected street/address.
+- Imported `src/styles/panels.css` in `src/main.tsx`. The route, zone-context and
+  field-library panel rules were never loaded. Added route-panel styles for the
+  start choices, stop rows, metrics, alternatives, steps, saved routes and the
+  saved-place picker; fixed the primary button hover colour back to green.
+- Made route alternatives real: added `selectRoutePlan`/`routeFromSavedPlan` pure
+  helpers, store actions `selectRoutePlan` and `openSavedRoute`, selectable
+  alternative cards, an Open action on each saved route, and a working saved-place
+  start picker (it previously opened the add-stop search).
+- Fixed mobile global search: choosing a search result now switches the phone
+  workspace to `map`, so the dossier opens even if search started in Routes or
+  Buildings.
+- Fixed private-note editing from a dossier: Edit fieldnote now passes the
+  `private:<id>` target so the composer edits the existing note instead of creating
+  a duplicate.
+- Removed dead private-dossier actions (Save, Report, Share, Add to collection,
+  Compare, add-child note) and hid “Check before going” when no source URL exists.
+  Deleting local data now reloads after the IndexedDB delete so the session cannot
+  keep showing deleted records.
+- Local verification: `npm run typecheck` 0; `npm test` 27 files, 179/179; `npm run
+  build` 0 (2,034.68 kB JS, 473.49 kB gzip).
+- Real browser preview: Geary Street recentered the map from `-122.4085, 37.7835`
+  to `-122.41154, 37.78695`; route Option 2 changed metrics from 530 m to 540 m and
+  became active; saving, clearing and reopening restored 540 m; editing a private
+  note left one card with updated text; at 390 px, searching Geary Street from
+  Routes opened the external dossier. Route panel styles were confirmed as computed
+  `display: grid` and checked in a screenshot.
+
 ## Still open
 - First-person image-to-image navigation.
 - Data-quality report script and feed freshness thresholds.

@@ -1298,7 +1298,7 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
       padding: MAP_PADDING(),
       duration: 700,
     });
-  }, [selectedPlace, selectedStop, ready]);
+  }, [selectedPlace, selectedStop, state.selectedExternal, ready]);
 
   // Session-only location dot. Nothing is persisted.
   useEffect(() => {

@@ -349,6 +349,7 @@ export function AppShell() {
             onClick={() => {
               actions.selectPlace(null);
               actions.selectBuilding(null);
+              actions.selectExternal(null);
               actions.setWorkspace('map');
               setDesktopPanelOpen(false);
               setSearchOpen(false);

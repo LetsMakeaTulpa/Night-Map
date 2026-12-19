@@ -33,6 +33,9 @@
 - [x] Existing MapLibre city map, terrain/building layers, map controls and location-aware workflows.
 - [x] Existing walking-route integration with explicit straight-line fallback when routing fails.
 - [x] Existing mobile and desktop layouts and offline PWA foundations.
+- [x] Make route alternatives selectable, saved routes reopenable, and saved places selectable as a walking-route start.
+- [x] Fix external street/address recentering and open search-selected dossiers from any phone workspace.
+- [x] Load the panel stylesheet so route, zone-context and field-library panels use their intended layout; style the route panel.
 - [ ] Test location permissions denied, approximate location, stale GPS, loss of signal and offline transitions on real devices.
 - [ ] Validate route state, selected-place state and map camera remain coherent across workspace changes.
 - [ ] Improve first-person imagery navigation beyond a nearby-photo panel: continuous image-to-image navigation where the provider supports it, heading/distance cues, map synchronization, and a clear 3D fallback.

@@ -63,13 +63,17 @@ unverified items must not be reported as passed.
 - `npm run data:validate:incidents` (exit 0), `npm run typecheck` (exit 0),
   `npm test` (27 files, 176/176 tests, exit 0) and `npm run build` (exit 0) were
   run locally on this branch after the photography changes.
+- After the core-location and route fixes (2026-12-19), `npm run typecheck`,
+  `npm test` (27 files, 179/179 tests) and `npm run build` (2,034.68 kB JS,
+  473.49 kB gzip) passed locally.
 - Local Playwright execution is blocked in this workspace because the Chromium
   binary's system libraries (for example `libglib-2.0.so.0`) are absent and `sudo`
   is disabled. CI installs them with `--with-deps`.
-- CI passed on `8a24521` in both push and pull_request runs: clean install, civic
+- CI passed on `d0cbe59` in both push and pull_request runs: clean install, civic
   validation, typecheck, 176 unit tests, production build and Playwright desktop +
-  mobile suite (44 passed, 4 skipped, 0 failed). The GitHub reporter is enabled so
-  any future E2E failure appears as a public check annotation.
+  mobile suite (46 passed, 4 skipped, 0 failed). The earlier `8a24521` runs passed
+  with 44 passed and 4 skipped. The GitHub reporter is enabled so any future E2E
+  failure appears as a public check annotation.
 - The earlier E2E failure was Scenario E: the no-POST check counted KartaView's
   read-only nearby-photos POST, and the mobile edit check could reload before the
   IndexedDB write finished. The test now waits for the saved note card and asserts
@@ -77,3 +81,12 @@ unverified items must not be reported as passed.
 - The photo card and external dossier were exercised in a real browser against the
   dev server: both sources returned images, KartaView CDN and Commons images loaded,
   and attribution/date/distance rendered.
+- In the real browser preview (2026-12-19), selecting Geary Street recentered the map
+  from `-122.4085, 37.7835` to `-122.41154, 37.78695`; the external dossier showed
+  its caveat and photo attribution. On a 390 px phone viewport, searching Geary
+  Street while Routes was open still opened the external dossier and map view.
+- Route checks in the same browser: picking a start and adding GLIDE returned two
+  OSRM options; selecting Option 2 changed the metrics from 530 m to 540 m and
+  marked Option 2 active. Saving, clearing and reopening the saved route restored
+  the 540 m plan. Editing a private note from its dossier opened in edit mode and
+  left exactly one note card with the updated text.

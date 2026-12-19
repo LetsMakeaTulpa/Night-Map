@@ -13,6 +13,7 @@ export function RoutePanel() {
   const [query, setQuery] = useState('');
   const [saveName, setSaveName] = useState('');
   const [showSteps, setShowSteps] = useState(true);
+  const [originPickerOpen, setOriginPickerOpen] = useState(false);
 
   const hits = useMemo(
     () => (query.trim().length >= 2 ? searchLocal(query, dataset.data, 6).filter((h) => h.placeId) : []),
@@ -21,6 +22,19 @@ export function RoutePanel() {
 
   const origin = route.origin;
   const plan = route.plan;
+  const savedPlaces = useMemo(
+    () =>
+      state.saved
+        .map((saved) => dataset.placeById.get(saved.placeId))
+        .filter((place): place is NonNullable<typeof place> => Boolean(place)),
+    [state.saved],
+  );
+  // Keep the displayed option order stable when the reader switches between routes.
+  const candidates = plan
+    ? [plan, ...route.alternatives].sort(
+        (a, b) => (a.durationSeconds ?? Infinity) - (b.durationSeconds ?? Infinity),
+      )
+    : [];
 
   const externalDirections = () => {
     if (!origin || route.stops.length === 0) return null;
@@ -56,24 +70,57 @@ export function RoutePanel() {
             </button>
           </div>
         ) : (
-          <div className="origin-choices">
-            <button type="button" className="button" onClick={() => void actions.useCurrentLocation({ setRouteOrigin: true })}>
-              <PathIcon path="M12 3.5 20 12l-8 8.5L4 12z" /> Use current location
-            </button>
-            <button
-              type="button"
-              className="button ghost"
-              onClick={() => {
-                actions.setPicking('origin');
-                actions.notify('Tap the map to place the start.');
-              }}
-            >
-              Pick on map
-            </button>
-            <button type="button" className="button ghost" onClick={() => setAddOpen(true)}>
-              Choose a saved place
-            </button>
-          </div>
+          <>
+            <div className="origin-choices">
+              <button type="button" className="button" onClick={() => void actions.useCurrentLocation({ setRouteOrigin: true })}>
+                <PathIcon path="M12 3.5 20 12l-8 8.5L4 12z" /> Use current location
+              </button>
+              <button
+                type="button"
+                className="button ghost"
+                onClick={() => {
+                  actions.setPicking('origin');
+                  actions.notify('Tap the map to place the start.');
+                }}
+              >
+                Pick on map
+              </button>
+              <button type="button" className="button ghost" onClick={() => setOriginPickerOpen((open) => !open)} aria-expanded={originPickerOpen}>
+                Choose a saved place
+              </button>
+            </div>
+            {originPickerOpen && (
+              <div className="inline-panel origin-picker">
+                {savedPlaces.length === 0 ? (
+                  <p className="muted small">
+                    No saved places yet. Save a place from its card, then choose it here as the start.
+                  </p>
+                ) : (
+                  <ul className="origin-picker-list">
+                    {savedPlaces.map((place) => (
+                      <li key={place.id}>
+                        <button
+                          type="button"
+                          className="link-button"
+                          onClick={() => {
+                            actions.setRouteOrigin({
+                              label: place.name,
+                              placeId: place.id,
+                              coordinates: place.geometry.coordinates,
+                            });
+                            setOriginPickerOpen(false);
+                          }}
+                        >
+                          + {place.name}
+                        </button>
+                        <span className="muted small">{place.address ?? 'No address in the record'}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
+            )}
+          </>
         )}
       </section>
 
@@ -252,19 +299,25 @@ export function RoutePanel() {
           {route.alternatives.length > 0 && (
             <div className="alternatives">
               <h3>Alternative routes</h3>
-              {[plan, ...route.alternatives].map((candidate, index) => (
-                <button
-                  key={candidate.id}
-                  type="button"
-                  className={`alternative ${index === 0 ? 'is-active' : ''}`}
-                  onClick={() => index === 0 ? undefined : actions.planRoute()}
-                >
-                  <span>Option {index + 1}</span>
-                  <span>{formatDistance(candidate.distanceMeters, settings.units)}</span>
-                  <span>{formatDuration(candidate.durationSeconds)}</span>
-                  <span className="muted small">shorter ≠ safer</span>
-                </button>
-              ))}
+              {candidates.map((candidate, index) => {
+                const active = candidate.id === plan.id;
+                return (
+                  <button
+                    key={candidate.id}
+                    type="button"
+                    className={`alternative ${active ? 'is-active' : ''}`}
+                    aria-pressed={active}
+                    onClick={() => {
+                      if (!active) actions.selectRoutePlan(candidate.id);
+                    }}
+                  >
+                    <span>Option {index + 1}</span>
+                    <span>{formatDistance(candidate.distanceMeters, settings.units)}</span>
+                    <span>{formatDuration(candidate.durationSeconds)}</span>
+                    <span className="muted small">shorter ≠ safer</span>
+                  </button>
+                );
+              })}
               <p className="muted small">
                 Alternatives come from the routing service ranked by travel time. Night Map makes no safety ranking.
               </p>
@@ -322,9 +375,14 @@ export function RoutePanel() {
                     {new Date(saved.savedAt ?? saved.createdAt).toLocaleDateString()}
                   </span>
                 </div>
-                <button type="button" className="link-button" onClick={() => void actions.deleteSavedRoute(saved.id)}>
-                  Delete
-                </button>
+                <span className="button-row">
+                  <button type="button" className="link-button" onClick={() => actions.openSavedRoute(saved.id)}>
+                    Open
+                  </button>
+                  <button type="button" className="link-button" onClick={() => void actions.deleteSavedRoute(saved.id)}>
+                    Delete
+                  </button>
+                </span>
               </li>
             ))}
           </ul>

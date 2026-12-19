@@ -226,44 +226,52 @@ export function PlaceInspector({ placeId, onClose, onComposeNote }: Props) {
         <button type="button" className="button primary" onClick={() => actions.startRouteTo(place)}>
           <PathIcon path="M5 19 19 5M11 5h8v8" /> GO
         </button>
-        <button
-          type="button"
-          className={`button ${saved ? 'saved' : ''}`}
-          onClick={() => void actions.toggleSaved(place.id)}
-          aria-pressed={saved}
-        >
-          <PathIcon path="M12 3.5 14.6 9l6 .9-4.3 4.2 1 6-5.3-2.9-5.3 2.9 1-6L3.4 9.9l6-.9z" />
-          {saved ? 'Saved' : 'Save'}
-        </button>
-        <button type="button" className="button" onClick={() => setReportOpen((v) => !v)} aria-expanded={reportOpen}>
-          <PathIcon path="M12 3.2a8.8 8.8 0 1 0 0 17.6 8.8 8.8 0 0 0 0-17.6ZM12 8h.01M11.2 11.6H12v5.2h1" />
-          Report
-        </button>
+        {!privateObservation && (
+          <>
+            <button
+              type="button"
+              className={`button ${saved ? 'saved' : ''}`}
+              onClick={() => void actions.toggleSaved(place.id)}
+              aria-pressed={saved}
+            >
+              <PathIcon path="M12 3.5 14.6 9l6 .9-4.3 4.2 1 6-5.3-2.9-5.3 2.9 1-6L3.4 9.9l6-.9z" />
+              {saved ? 'Saved' : 'Save'}
+            </button>
+            <button type="button" className="button" onClick={() => setReportOpen((v) => !v)} aria-expanded={reportOpen}>
+              <PathIcon path="M12 3.2a8.8 8.8 0 1 0 0 17.6 8.8 8.8 0 0 0 0-17.6ZM12 8h.01M11.2 11.6H12v5.2h1" />
+              Report
+            </button>
+          </>
+        )}
       </div>
 
       <div className="secondary-actions">
-        <button type="button" className="link-button" onClick={() => void share()}>
-          {copied ? 'Link copied' : 'Share place'}
-        </button>
-        <button type="button" className="link-button" onClick={() => setCollectionOpen((v) => !v)}>
-          Add to collection
-        </button>
-        <button
-          type="button"
-          className="link-button"
-          onClick={() =>
-            onComposeNote({
-              placeId: place.id,
-              placeName: place.name,
-              coordinates: place.geometry.coordinates,
-            })
-          }
-        >
-          Add private note
-        </button>
-        <button type="button" className="link-button" onClick={() => actions.toggleCompare(place.id)} aria-pressed={compareActive}>
-          {compareActive ? 'Remove from compare' : 'Compare'}
-        </button>
+        {!privateObservation && (
+          <>
+            <button type="button" className="link-button" onClick={() => void share()}>
+              {copied ? 'Link copied' : 'Share place'}
+            </button>
+            <button type="button" className="link-button" onClick={() => setCollectionOpen((v) => !v)}>
+              Add to collection
+            </button>
+            <button
+              type="button"
+              className="link-button"
+              onClick={() =>
+                onComposeNote({
+                  placeId: place.id,
+                  placeName: place.name,
+                  coordinates: place.geometry.coordinates,
+                })
+              }
+            >
+              Add private note
+            </button>
+            <button type="button" className="link-button" onClick={() => actions.toggleCompare(place.id)} aria-pressed={compareActive}>
+              {compareActive ? 'Remove from compare' : 'Compare'}
+            </button>
+          </>
+        )}
         <a className="link-button" href={externalUrl} target="_blank" rel="noreferrer noopener">
           Open in OSM
         </a>
@@ -474,7 +482,7 @@ export function PlaceInspector({ placeId, onClose, onComposeNote }: Props) {
               </p>
             ) : privateObservation ? (
               <div className="button-row">
-                <button type="button" className="button" onClick={() => onComposeNote({ placeId: privateObservation.placeId, placeName: privateObservation.placeName, coordinates: privateObservation.geometry?.coordinates ?? null })}>Edit fieldnote</button>
+                <button type="button" className="button" onClick={() => onComposeNote({ placeId: place.id, placeName: privateObservation.placeName ?? place.name, coordinates: privateObservation.geometry?.coordinates ?? null })}>Edit fieldnote</button>
                 <button type="button" className="button ghost" onClick={() => void actions.deleteObservation(privateObservation.id)}>Delete fieldnote</button>
               </div>
             ) : null}
@@ -501,9 +509,11 @@ export function PlaceInspector({ placeId, onClose, onComposeNote }: Props) {
               <p className="muted small">{evidence.openNote}</p>
               {resource?.availability.note && <p className="muted small">{resource.availability.note}</p>}
               <div className="status-foot">
-                <a className="button ghost small" href={sources[0]?.url ?? '#'} target="_blank" rel="noreferrer noopener">
-                  Check before going
-                </a>
+                {sources[0]?.url && (
+                  <a className="button ghost small" href={sources[0].url} target="_blank" rel="noreferrer noopener">
+                    Check before going
+                  </a>
+                )}
                 {resource?.officialContact?.phone && (
                   <a className="button ghost small" href={`tel:${resource.officialContact.phone.replace(/[^\d+]/g, '')}`}>
                     Call {resource.officialContact.phone}
@@ -733,19 +743,21 @@ export function PlaceInspector({ placeId, onClose, onComposeNote }: Props) {
 
         {tab === 'observations' && (
           <div className="stack">
-            <button
-              type="button"
-              className="button primary small"
-              onClick={() =>
-                onComposeNote({
-                  placeId: place.id,
-                  placeName: place.name,
-                  coordinates: place.geometry.coordinates,
-                })
-              }
-            >
-              Add a private observation
-            </button>
+            {!privateObservation && (
+              <button
+                type="button"
+                className="button primary small"
+                onClick={() =>
+                  onComposeNote({
+                    placeId: place.id,
+                    placeName: place.name,
+                    coordinates: place.geometry.coordinates,
+                  })
+                }
+              >
+                Add a private observation
+              </button>
+            )}
             <ul className="observation-list">
               {observations.map((observation) => (
                 <ObservationRow key={observation.id} observation={observation} />
