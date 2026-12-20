@@ -1,3 +1,17 @@
+# Progress — 2026-12-20
+
+## Increment: dossiers and multi-source photography on `release/ship-readiness-2026-12-18`
+
+- Fixed KartaView photo URLs (public CDN) and capture-date parsing.
+- Added Wikimedia Commons geotagged photos (`src/services/commons.ts`) and a merged, ranked photo list (`src/services/place-photos.ts`) with close/nearby match level; `BuildingPhoto` now shows creator, licence link, capture date, distance, match note and the per-source check line.
+- Added nearby Night Map records to the external address dossier and related nearby places to the place dossier (`src/domain/nearby.ts`).
+- 3D buildings: removed the three-tile cap, held loaded tiles across camera moves (`src/map/buildings.ts`, `src/map/MapView.tsx`).
+- Search: styled the results dropdown and added keyboard navigation.
+- Added `scripts/audit-photo-coverage.mjs` (`npm run data:audit-photos`) and reports `docs/PHOTO_COVERAGE.md` / `docs/photo-coverage.json`.
+- Added docs/ARCHITECTURE.md, DATA_SOURCES.md, PRIVACY.md, SECURITY.md, DEPLOYMENT.md, TESTING.md and refreshed README, ROADMAP, findings, task plan and release plan.
+- Verified locally: typecheck 0, unit tests 192/192 in 29 files, production build 0, civic validation pass. E2E could not run here (no Chromium shared libraries); CI run after pushing is the check.
+- Not done: backend/multi-user features, XORTRON RICO 4, deployment, first-person image-to-image navigation, Mapillary verification.
+
 # Progress — 2026-12-18
 
 ## Release branch

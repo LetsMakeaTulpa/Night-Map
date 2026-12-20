@@ -67,7 +67,16 @@ Sources: the project requirements, the working tree, and
 - [x] **Responsive corrections.** The 992 px viewport now gets the desktop shell,
   the minimap fills its frame and shows the whole city, and the mobile sheet has
   contained scrolling instead of covering the map.
-- [x] **Verification coverage exists.** The project has typechecking, 165 unit
+- [x] **Multi-source photos in every dossier.** Place and address dossiers show photos from
+  KartaView (street-level, public CDN) and geotagged Wikimedia Commons files, with
+  creator, licence, capture date, distance and a close (≤ 30 m) or nearby match label.
+  The card lists which sources were checked and never claims a nearby frame shows the
+  exact property. `npm run data:audit-photos` measures real coverage and writes
+  [docs/PHOTO_COVERAGE.md](docs/PHOTO_COVERAGE.md).
+- [x] **Held 3D building tiles.** Loaded tile chunks stay on the map for the session;
+  a camera move no longer unloads a chunk near the camera (unit-tested; visual check
+  in a real browser still recommended).
+- [x] **Verification coverage exists.** The project has typechecking, 192 unit
   tests across 26 files, a production build, and 47 Playwright tests across 7
   specs. The previous local pass is historical; the current release branch is
   adding the browser suite to CI and must pass it before merge.

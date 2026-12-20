@@ -22,7 +22,7 @@
 - [x] Standardize CI and data-refresh workflows on Node 22 (the current MapLibre dependency tree requires Node 22).
 - [x] Run CI on pushes to all branches.
 - [x] Add Playwright browser installation and the end-to-end suite to CI.
-- [ ] Verify the full CI workflow on this release branch.
+- [ ] Verify the full CI workflow on this release branch. The two runs on `e8d9498` both failed in the browser step; the build, typecheck and 165 unit tests in that job passed.
 - [ ] Verify the nightly data refresh completes through test and production build.
 - [ ] Configure Cloudflare Pages credentials/project and verify a public deployment.
 - [ ] Add a post-deploy smoke test and rollback procedure.
@@ -34,6 +34,7 @@
 - [x] Existing mobile and desktop layouts and offline PWA foundations.
 - [ ] Test location permissions denied, approximate location, stale GPS, loss of signal and offline transitions on real devices.
 - [ ] Validate route state, selected-place state and map camera remain coherent across workspace changes.
+- [x] Hold loaded 3D building tiles and remove the per-load tile cap, so a camera move never drops a chunk near the camera (`src/map/buildings.ts`, `src/map/MapView.tsx`, unit-tested in `src/map/buildings.test.ts`). Visual check in a real browser still needed.
 - [ ] Improve first-person imagery navigation beyond a nearby-photo panel: continuous image-to-image navigation where the provider supports it, heading/distance cues, map synchronization, and a clear 3D fallback.
 - [ ] Verify reduced-motion, keyboard and screen-reader behavior across the map shell.
 
@@ -42,9 +43,12 @@
 - [x] Existing place inspector with evidence, source, access, hours, status and report context.
 - [x] Add a nearby public street-level photo card to every public place dossier using KartaView coverage.
 - [x] Preserve the photo's capture date, distance, provider attribution and warning that nearby imagery may not depict the exact property.
-- [ ] Expand beyond KartaView with lawful, attributed image sources (e.g. geotagged Wikimedia Commons and official provider media where reuse terms allow).
-- [ ] Add exact-address / exact-POI match confidence and separate exact, nearby and representative imagery.
-- [ ] Build a photo coverage report across all installed places; quantify missing coverage rather than claiming every record has a photograph.
+- [x] Fix KartaView image URLs: the legacy `storageN.openstreetcam.org` hosts no longer answer; images now go through the public `cdn.kartaview.org/pr:sharp/<base64>` form (verified 200 image/jpeg). KartaView capture date (`shot_date`) is preferred over the upload timestamp.
+- [x] Expand beyond KartaView with lawful, attributed image sources: geotagged Wikimedia Commons files (keyless API, raster only) are merged with KartaView frames in `src/services/place-photos.ts`; Mapillary stays opt-in with a user-supplied token.
+- [x] Separate close matches (geotagged ≤ 30 m) from nearby imagery and state in every caption that neither proves the photo shows the exact property. Exact-photo verification stays manual.
+- [x] Photo coverage audit: `npm run data:audit-photos` writes `docs/PHOTO_COVERAGE.md` and `docs/photo-coverage.json` for every installed place.
+- [x] Every caption shows source, creator (when published), licence and link, capture date, distance and the close/nearby match level; the card also lists which sources were checked.
+- [x] Both dossiers link related nearby Night Map records ("Night Map records near here" for a lookup result, "Related nearby places" for a place), computed from the bundled dataset (`src/domain/nearby.ts`).
 - [ ] Add manual image-source correction and removal workflow.
 - [ ] Add visual regression and broken-image tests.
 

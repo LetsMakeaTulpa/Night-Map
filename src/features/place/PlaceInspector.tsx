@@ -10,6 +10,7 @@ import { formatDistance } from '../../domain/geo';
 import { MESSAGE_UNLOCK_RADIUS_M, messageMarkerState } from '../../domain/messages';
 import { CATEGORY_BY_ID, SERVICE_TYPE_LABELS } from '../../domain/categories';
 import { FRICTION_KIND_LABELS, frictionFor } from '../../domain/friction';
+import { nearestPlaces } from '../../domain/nearby';
 import { EmptyState, EvidencePill, MetaRow, OpenState, SourceDetails, CategoryMark, PathIcon } from '../ui';
 import type { ComposeTarget } from '../fieldnotes/FieldnoteComposer';
 import {
@@ -165,6 +166,13 @@ export function PlaceInspector({ placeId, onClose, onComposeNote }: Props) {
   const localOverride = state.overrides[place.id] ?? null;
   const detailEntries = Object.entries(resource?.details ?? {}).filter(([, value]) => value !== null && value !== false);
   const friction = frictionFor(resources);
+  const related = privateObservation
+    ? []
+    : nearestPlaces(dataset.data.places, place.geometry.coordinates, {
+        excludeIds: [place.id],
+        withinMeters: 250,
+        limit: 4,
+      });
   const tabs: { id: Tab; label: string; count?: number }[] = [
     { id: 'overview', label: 'Overview' },
     { id: 'area', label: 'Area' },
@@ -578,6 +586,26 @@ export function PlaceInspector({ placeId, onClose, onComposeNote }: Props) {
                       <strong>{SERVICE_TYPE_LABELS[extra.serviceTypes[0]] ?? extra.name}</strong>
                       <span className="muted small"> · {extra.verification.label}</span>
                       <p className="muted small">{extra.verification.note}</p>
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+
+            {related.length > 0 && (
+              <section className="related-places" aria-label="Related nearby places">
+                <h3>Related nearby places</h3>
+                <ul className="related-list">
+                  {related.map(({ place: other, distanceMeters }) => (
+                    <li key={other.id}>
+                      <button type="button" className="link-button" onClick={() => actions.selectPlace(other.id)}>
+                        {other.name}
+                      </button>
+                      <span className="muted small">
+                        {' '}
+                        · {CATEGORY_BY_ID.get(other.category)?.label ?? other.category} ·{' '}
+                        {formatDistance(distanceMeters, state.settings.units)} straight line
+                      </span>
                     </li>
                   ))}
                 </ul>

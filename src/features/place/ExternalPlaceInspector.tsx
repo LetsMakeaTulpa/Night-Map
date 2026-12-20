@@ -2,12 +2,19 @@ import { BuildingPhoto } from '../buildings/BuildingPhoto';
 import { useStore } from '../../state/store';
 import { MetaRow } from '../ui';
 import type { ComposeTarget } from '../fieldnotes/FieldnoteComposer';
+import { dataset } from '../../data';
+import { nearestPlaces } from '../../domain/nearby';
+import { CATEGORY_BY_ID } from '../../domain/categories';
+import { formatDistance } from '../../domain/geo';
 
 export interface ExternalLocation {
   label: string;
   detail: string;
   coordinates: [number, number];
 }
+
+/** How far a verified Night Map record may sit from a lookup result and still be listed. */
+const NEARBY_RECORD_RADIUS_M = 300;
 
 export function ExternalPlaceInspector({
   location,
@@ -18,9 +25,13 @@ export function ExternalPlaceInspector({
   onClose: () => void;
   onComposeNote: (target: ComposeTarget) => void;
 }) {
-  const { actions } = useStore();
+  const { state, actions } = useStore();
   const [longitude, latitude] = location.coordinates;
   const osmUrl = `https://www.openstreetmap.org/?mlat=${latitude}&mlon=${longitude}#map=18/${latitude}/${longitude}`;
+  const nearby = nearestPlaces(dataset.data.places, location.coordinates, {
+    withinMeters: NEARBY_RECORD_RADIUS_M,
+    limit: 4,
+  });
 
   return (
     <article className="inspector external-place" aria-label="Selected location details">
@@ -81,6 +92,34 @@ export function ExternalPlaceInspector({
         <MetaRow label="Coordinates">{latitude.toFixed(5)}, {longitude.toFixed(5)}</MetaRow>
         <MetaRow label="Evidence">Geographic lookup only; no service verification attached.</MetaRow>
       </dl>
+
+      <section className="related-places" aria-label="Night Map records near here">
+        <h3>Night Map records near here</h3>
+        {nearby.length > 0 ? (
+          <ul className="related-list">
+            {nearby.map(({ place, distanceMeters }) => (
+              <li key={place.id}>
+                <button type="button" className="link-button" onClick={() => actions.selectPlace(place.id)}>
+                  {place.name}
+                </button>
+                <span className="muted small">
+                  {' '}
+                  · {CATEGORY_BY_ID.get(place.category)?.label ?? place.category} ·{' '}
+                  {formatDistance(distanceMeters, state.settings.units)} straight line
+                </span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="muted small">
+            No installed Night Map record within {NEARBY_RECORD_RADIUS_M} m. The index covers a central slice of the
+            city, so this is not evidence that nothing is here.
+          </p>
+        )}
+        <p className="muted small">
+          Installed records only. Each one opens its own dossier with its own evidence; this lookup adds none.
+        </p>
+      </section>
 
       <div className="secondary-actions">
         <a className="link-button" href={osmUrl} target="_blank" rel="noreferrer noopener">

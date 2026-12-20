@@ -24,7 +24,7 @@
 - [x] Add route and private-note actions to external location dossier.
 - [x] Recenter map on external lookup selection.
 - [x] Add E2E coverage for external street lookup.
-- [ ] Expand image sources and measure real coverage; never claim exact photo coverage where none exists.
+- [x] Expand image sources and measure real coverage; never claim exact photo coverage where none exists. (KartaView + Wikimedia Commons merged; `npm run data:audit-photos` → `docs/PHOTO_COVERAGE.md`.)
 
 ## Phase 3 — ship-quality visual/navigation pass
 - [x] Move UI accent and map palette to near-black/forest green.
@@ -33,6 +33,7 @@
 - [ ] Verify accessibility, reduced motion, keyboard and screen reader paths.
 
 ## Phase 4 — data quality and reliability
+- [x] Add automated photo coverage report (`docs/PHOTO_COVERAGE.md`).
 - [ ] Add automated dataset quality report and feed freshness thresholds.
 - [ ] Test offline transitions, location permission denial, stale GPS and network failure.
 - [ ] Validate all displayed service facts and coverage disclaimers.

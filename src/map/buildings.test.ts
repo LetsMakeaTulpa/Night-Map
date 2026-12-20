@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { LngLatBounds } from 'maplibre-gl';
 import meta from '../data/buildings-meta.json';
 import { tileKeysForBbox } from '../domain/tiles';
@@ -7,7 +7,12 @@ import {
   BUILDINGS_COUNTS,
   BUILDINGS_MIN_ZOOM,
   BUILDINGS_TILE_ZOOM,
+  buildingCollection,
   buildingsTileUrl,
+  heldTileKeys,
+  holdTiles,
+  loadBuildingTiles,
+  resetBuildingCache,
   tilesForView,
   tilesToFetch,
 } from './buildings';
@@ -20,6 +25,11 @@ function fakeBounds(west: number, south: number, east: number, north: number): L
     getNorth: () => north,
   } as unknown as LngLatBounds;
 }
+
+afterEach(() => {
+  resetBuildingCache();
+  vi.unstubAllGlobals();
+});
 
 describe('the shipped building tiles', () => {
   it('sit inside the grid the app computes from the same bounding box', () => {
@@ -57,12 +67,39 @@ describe('tilesForView', () => {
     expect(tilesForView(fakeBounds(-122.43, 37.76, -122.39, 37.8), BUILDINGS_MIN_ZOOM - 0.1)).toEqual([]);
   });
 
-  it('returns shipped tiles nearest the centre first, and caps how many', () => {
-    const keys = tilesForView(fakeBounds(-122.424, 37.786, -122.416, 37.792), 16.4);
-    expect(keys.length).toBeGreaterThan(0);
-    expect(keys.length).toBeLessThanOrEqual(3);
-    expect(keys[0]).toBe('14/2620/6331');
+  it('returns every shipped tile the view touches, with no three-tile cap', () => {
+    const keys = tilesForView(fakeBounds(-122.43, 37.76, -122.39, 37.8), 16.4);
+    expect(keys.length).toBeGreaterThan(3);
     for (const key of keys) expect(BUILDINGS_AVAILABLE).toContain(key);
+  });
+
+  it('returns the whole shipped set for a view that covers the footprint', () => {
+    const keys = tilesForView(fakeBounds(-122.45, 37.74, -122.37, 37.82), 16.4);
+    expect(new Set(keys)).toEqual(new Set(BUILDINGS_AVAILABLE));
+  });
+
+  it('never returns a tile twice', () => {
+    const keys = tilesForView(fakeBounds(-122.45, 37.74, -122.37, 37.82), 16.4);
+    expect(new Set(keys).size).toBe(keys.length);
+  });
+});
+
+describe('held tiles', () => {
+  it('keeps every tile a view has asked for, across camera moves', () => {
+    const first = tilesForView(fakeBounds(-122.424, 37.786, -122.416, 37.792), 16.4);
+    const second = tilesForView(fakeBounds(-122.416, 37.786, -122.408, 37.792), 16.4);
+    const heldAfterFirst = holdTiles(first);
+    const heldAfterSecond = holdTiles(second);
+    for (const key of first) expect(heldAfterSecond).toContain(key);
+    expect(heldAfterSecond.length).toBeGreaterThanOrEqual(heldAfterFirst.length);
+    expect(new Set(heldTileKeys())).toEqual(new Set(heldAfterSecond));
+  });
+
+  it('clears held tiles only when the cache is reset for tests', () => {
+    holdTiles(['14/2620/6331']);
+    expect(heldTileKeys()).toEqual(['14/2620/6331']);
+    resetBuildingCache();
+    expect(heldTileKeys()).toEqual([]);
   });
 });
 
@@ -70,5 +107,39 @@ describe('tile fetching', () => {
   it('asks for a tile once and builds the same URL the build script wrote', () => {
     expect(tilesToFetch(['14/2620/6331'])).toEqual(['14/2620/6331']);
     expect(buildingsTileUrl('14/2620/6331')).toBe('/buildings/14/2620/6331.json');
+  });
+
+  it('loads a tile once, keeps it cached and builds a collection from held keys', async () => {
+    const fetchMock = vi.fn(async () => ({
+      ok: true,
+      json: async () => ({
+        features: [
+          {
+            type: 'Feature',
+            properties: { h: 12, b: 0, hs: 'levels' },
+            geometry: { type: 'Polygon', coordinates: [[[0, 0], [1, 0], [1, 1], [0, 0]]] },
+          },
+        ],
+      }),
+    }));
+    vi.stubGlobal('fetch', fetchMock);
+    const first = await loadBuildingTiles(['14/2620/6331']);
+    expect(first.features).toBe(1);
+    expect(first.failed).toEqual([]);
+    const second = await loadBuildingTiles(['14/2620/6331']);
+    expect(second.features).toBe(1);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
+    expect(buildingCollection(['14/2620/6331']).features).toHaveLength(1);
+    expect(tilesToFetch(['14/2620/6331'])).toEqual([]);
+  });
+
+  it('remembers a failed tile so a slow request is not retried on every pan', async () => {
+    const fetchMock = vi.fn(async () => ({ ok: false, status: 404 }));
+    vi.stubGlobal('fetch', fetchMock);
+    const outcome = await loadBuildingTiles(['14/2620/6331']);
+    expect(outcome.failed).toEqual(['14/2620/6331']);
+    expect(tilesToFetch(['14/2620/6331'])).toEqual([]);
+    await loadBuildingTiles(['14/2620/6331']);
+    expect(fetchMock).toHaveBeenCalledTimes(1);
   });
 });

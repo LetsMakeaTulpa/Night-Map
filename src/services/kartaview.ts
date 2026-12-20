@@ -28,6 +28,8 @@ export interface KartaViewPhoto {
   heading: number | null;
   distanceMeters: number;
   thumbUrl: string;
+  /** KartaView contributor name when the payload includes one. */
+  creator: string | null;
 }
 
 interface KartaViewPhotoPayload {
@@ -37,9 +39,11 @@ interface KartaViewPhotoPayload {
   lng?: string;
   heading?: string;
   timestamp?: string;
+  shot_date?: string;
   date_added?: string;
   th_name?: string;
   lth_name?: string;
+  username?: string;
 }
 
 interface KartaViewResponse {
@@ -47,18 +51,44 @@ interface KartaViewResponse {
   currentPageItems?: KartaViewPhotoPayload[];
 }
 
-/** Turns KartaView's storage-relative path into the storage host that serves it. */
+/**
+ * Turns KartaView's storage-relative path into a URL the browser can load.
+ *
+ * The storage hostnames in the API payload (`storage3.openstreetcam.org`) no
+ * longer answer publicly, and the number in the path is not necessarily the host
+ * that serves it. KartaView's public CDN takes a base64 copy of the stored URL,
+ * which is the form the platform's own viewer uses.
+ */
+const KARTAVIEW_CDN = 'https://cdn.kartaview.org/pr:sharp/';
+
 export function kartaviewImageUrl(path: string | null | undefined): string | null {
   const value = path?.trim().replace(/^\/+/, '');
   if (!value) return null;
-  const absolute = /^(storage\d+)\.openstreetcam\.org\/(.+)$/i.exec(value);
-  if (absolute) return `https://${absolute[1].toLowerCase()}.openstreetcam.org/${absolute[2]}`;
-  const relative = /^(storage\d+)\/(.+)$/i.exec(value);
-  if (relative) return `https://${relative[1].toLowerCase()}.openstreetcam.org/${relative[2]}`;
-  return null;
+  let host: string;
+  let stored: string;
+  const absolute = /^(?:https?:\/\/)?(storage\d+\.openstreetcam\.org)\/(.+)$/i.exec(value);
+  if (absolute) {
+    host = absolute[1].toLowerCase();
+    stored = absolute[2];
+  } else {
+    const relative = /^(storage\d+)\/(.+)$/i.exec(value);
+    if (!relative) return null;
+    host = `${relative[1].toLowerCase()}.openstreetcam.org`;
+    stored = relative[2];
+  }
+  return `${KARTAVIEW_CDN}${btoa(`https://${host}/${stored}`).replace(/=+$/, '')}`;
 }
 
-function capturedAt(photo: KartaViewPhotoPayload): number | null {
+/**
+ * Capture time of the photo. `timestamp` in the payload is the upload time;
+ * `shot_date` is when the camera actually captured the frame, so it wins.
+ */
+export function kartaviewCapturedAt(photo: KartaViewPhotoPayload): number | null {
+  const shot = photo.shot_date?.trim();
+  if (shot) {
+    const parsed = Date.parse(`${shot.replace(' ', 'T')}Z`);
+    if (Number.isFinite(parsed)) return parsed;
+  }
   const seconds = Number(photo.timestamp);
   if (Number.isFinite(seconds) && seconds > 0) return seconds * 1000;
   const added = photo.date_added ? Date.parse(photo.date_added.replace(' ', 'T')) : NaN;
@@ -109,10 +139,11 @@ export async function fetchKartaviewPhotos(
         id: String(photo.id),
         sequenceId: photo.sequence_id ? String(photo.sequence_id) : null,
         coordinates,
-        capturedAt: capturedAt(photo),
+        capturedAt: kartaviewCapturedAt(photo),
         heading: finiteNumber(photo.heading),
         distanceMeters: haversineMeters(center, coordinates),
         thumbUrl,
+        creator: photo.username?.trim() || null,
       };
     })
     .filter((photo): photo is KartaViewPhoto => Boolean(photo))

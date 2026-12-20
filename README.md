@@ -12,6 +12,11 @@ See [ROADMAP.md](ROADMAP.md) for what is done, what is partial, what is delibera
 refused, and what comes next. The release gates and remaining work are tracked in
 [docs/RELEASE_PLAN.md](docs/RELEASE_PLAN.md).
 
+Supporting documents: [architecture](docs/ARCHITECTURE.md),
+[data sources](docs/DATA_SOURCES.md), [privacy](docs/PRIVACY.md),
+[security](docs/SECURITY.md), [deployment](docs/DEPLOYMENT.md),
+[testing](docs/TESTING.md) and the [photo coverage audit](docs/PHOTO_COVERAGE.md).
+
 ## Run locally
 
 Requires Node.js 22+ and npm.
