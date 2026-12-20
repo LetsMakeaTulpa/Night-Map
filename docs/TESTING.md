@@ -1,57 +1,95 @@
-# Night Map — testing
+# Testing
 
-**Status date:** 2026-12-18
+## Automated checks
 
-## What runs automatically
+```bash
+npm ci
+npm run data:validate:incidents   # civic snapshot privacy/geometry boundary
+npm run typecheck                 # tsc --noEmit
+npm test                          # Vitest unit tests
+npm run build                     # typecheck + Vite bundle + service worker
+npx playwright install chromium
+npm run test:e2e                  # Playwright desktop + mobile (builds and previews dist)
+```
 
-| Check | Command | Current result on this branch |
-| --- | --- | --- |
-| Civic snapshot validation | `npm run data:validate:incidents` | pass |
-| Typecheck | `npm run typecheck` | pass (0 errors) |
-| Unit tests (Vitest) | `npm test` | 192 tests in 29 files, pass |
-| Production build + service worker | `npm run build` | pass |
-| Photo coverage audit | `npm run data:audit-photos` | see `docs/PHOTO_COVERAGE.md` |
-| End-to-end (Playwright) | `npm run test:e2e` | runs in CI on ubuntu-latest; **could not run in the authoring sandbox** (Chromium needs `libglib-2.0.so.0`, which is missing there) |
+The offline E2E spec requires a built preview (`npm run build`, then
+`npm run preview -- --port 4173`, then
+`BASE_URL=http://127.0.0.1:4173 npx playwright test tests/e2e/offline.spec.ts`).
 
-CI (`.github/workflows/ci.yml`) runs all of the above except the photo audit on every push and pull request.
+## Photo coverage audit
 
-## Unit test areas
+```bash
+npm run data:photo-coverage                 # all installed places (181)
+node scripts/audit-photo-coverage.mjs --buildings   # also located building dossiers
+```
 
-- Data integrity and schema (`src/data/*.test.ts`): dataset references, building geometry and registry, incident snapshots.
-- Domain rules: hours, status/evidence, verification workflow, messages/presence, survey freshness, zones, discovery presets, tiles, nearby places.
-- Services: search, routing, Mapillary, KartaView URL and capture date, Wikimedia Commons parsing, merged photo ranking and failure handling.
-- Map: building tile selection, held tiles, caching, failure memory.
+Writes `docs/photo-coverage.json` and `docs/PHOTO_COVERAGE.md`. Requires outbound
+network to KartaView and Wikimedia Commons. It measures image existence and
+metadata, not whether a photo is current or shows the exact place.
 
-## Playwright scenarios (`tests/e2e/`)
+## Unit coverage added for photography
 
-Run against the production build served by `npm run preview -- --port 4173` (configured as the Playwright `webServer`), in a desktop project (1440×900) and a mobile project (Pixel 7), with a fixed geolocation (37.7845, -122.4115).
+- `src/services/kartaview.test.ts`: KartaView CDN URL encoding and invalid paths.
+- `src/services/location-photos.test.ts`: match labels (never "exact"), attribution
+  fallbacks, Commons parsing (licence filter, HTML cleanup, dates, SVG exclusion),
+  source merging and partial failure handling.
 
-| File | Covers |
-| --- | --- |
-| `acceptance.spec.ts` | A search/filter/select/inspect a real resource and photo card; A2 street lookup opens external dossier with photo; B uncertainty never claims open now; C route plan, provider failure fallback and retry; D save survives reload; E private fieldnote create/edit/reload with no POST request; G desktop workspace selection survives; H private observation stays off public layers |
-| `camera3d.spec.ts` | 3D camera tilt/return, terrain and building tile requests, 3D drawer copy, satellite toggle, Mapillary token prompt, map controls and overview map |
-| `coverage.spec.ts` | Coverage boundary, outside notice, edge chip, basemap failure and retry |
-| `incidents.spec.ts` | Calls/311 load on request, limits copy |
-| `mobile.spec.ts` | Map-first mobile layout and sheet |
-| `offline.spec.ts` | Cached shell, saved records and notes survive offline |
-| `verification.spec.ts` | Report validation, duplicate flag, review resolution and local override |
+## Manual acceptance scenarios
 
-## Manual checks still required before a public release
+These remain the release acceptance list. Automated specs cover parts of them;
+unverified items must not be reported as passed.
 
-The following are acceptance scenarios from the product directive that are **not** fully covered by automated tests and need a real browser and device:
+- A. Open the app on desktop and mobile.
+- B. Search a known San Francisco street.
+- C. Open an external address/street dossier; confirm it is marked not a verified
+  resource.
+- D. Confirm the dossier separates official records from unverified/community info.
+- E. Confirm photos show attribution, capture date and geographic context.
+- F. Search a resource and inspect its details.
+- G. Toggle map layers and 3D buildings.
+- H. Test geolocation denial and acceptance.
+- I. Save a private fieldnote.
+- J. Test offline behavior.
+- K. Validate uploads (not built yet: no shared upload path).
+- L–M. Account privacy, messaging and reporting across users (not built yet:
+  local only).
+- N. Test assistant answers (XORTRON RICO 4 not integrated yet).
+- O. Small mobile screens.
+- P. Keyboard navigation.
+- Q. Error and empty states.
 
-- A, O: layout and legibility at 390 px and 768 px, touch targets, draggable sheet states.
-- E: photo cards show the intended image with creator, licence, capture date and distance (network-dependent; CI cannot rely on third-party availability).
-- G: toggle layers and 3D buildings and confirm no building chunk vanishes while panning or tilting near the camera.
-- H: geolocation permission denial and acceptance on a real device.
-- I: create and save a private fieldnote (covered on desktop/mobile via Playwright fixture; re-check on device).
-- J: offline behaviour across loss of signal and reconnection.
-- K: user upload validation — **not implemented**, nothing to test yet.
-- L, M: account privacy, messaging, reporting — **not implemented**.
-- N: AI responses against known and conflicting records — **not implemented** (XORTRON RICO 4).
-- P, Q: keyboard navigation (search list now supports arrow keys, Home/End, Enter, Escape) and error/empty states.
+## Current verification status (2026-12-19)
 
-## Notes
-
-- The authoring sandbox lacks Chromium shared libraries; E2E must be verified in GitHub Actions or on a workstation with `npx playwright install --with-deps chromium`.
-- Before this branch, the latest CI run on `e8d9498` failed in the browser test step; the failure log was not retrievable here, so the cause is still open and must be checked on the next run.
+- `npm run data:validate:incidents` (exit 0), `npm run typecheck` (exit 0),
+  `npm test` (27 files, 176/176 tests, exit 0) and `npm run build` (exit 0) were
+  run locally on this branch after the photography changes.
+- After the core-location and route fixes (2026-12-19), `npm run typecheck`,
+  `npm test` (27 files, 179/179 tests) and `npm run build` (2,034.68 kB JS,
+  473.49 kB gzip) passed locally.
+- Local Playwright execution is blocked in this workspace because the Chromium
+  binary's system libraries (for example `libglib-2.0.so.0`) are absent and `sudo`
+  is disabled. CI installs them with `--with-deps`.
+- CI passed on `d0cbe59` in both push and pull_request runs: clean install, civic
+  validation, typecheck, 176 unit tests, production build and Playwright desktop +
+  mobile suite (46 passed, 4 skipped, 0 failed). The earlier `8a24521` runs passed
+  with 44 passed and 4 skipped. The GitHub reporter is enabled so any future E2E
+  failure appears as a public check annotation.
+- CI on `ceacb77` also passed both push and pull_request runs with 179 unit tests
+  and Playwright 46 passed, 4 skipped, 0 failed (5.6m); the only annotation was the
+  existing Node 20 actions deprecation warning.
+- The earlier E2E failure was Scenario E: the no-POST check counted KartaView's
+  read-only nearby-photos POST, and the mobile edit check could reload before the
+  IndexedDB write finished. The test now waits for the saved note card and asserts
+  that no user-entered text was transmitted.
+- The photo card and external dossier were exercised in a real browser against the
+  dev server: both sources returned images, KartaView CDN and Commons images loaded,
+  and attribution/date/distance rendered.
+- In the real browser preview (2026-12-19), selecting Geary Street recentered the map
+  from `-122.4085, 37.7835` to `-122.41154, 37.78695`; the external dossier showed
+  its caveat and photo attribution. On a 390 px phone viewport, searching Geary
+  Street while Routes was open still opened the external dossier and map view.
+- Route checks in the same browser: picking a start and adding GLIDE returned two
+  OSRM options; selecting Option 2 changed the metrics from 530 m to 540 m and
+  marked Option 2 active. Saving, clearing and reopening the saved route restored
+  the 540 m plan. Editing a private note from its dossier opened in edit mode and
+  left exactly one note card with the updated text.

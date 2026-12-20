@@ -9,7 +9,10 @@
 import { haversineMeters } from '../domain/geo';
 
 const ENDPOINT = 'https://api.kartaview.org/1.0/list/nearby-photos/';
+const CDN = 'https://cdn.kartaview.org/pr:sharp/';
 export const KARTAVIEW_RADIUS_METRES = 100;
+export const KARTAVIEW_PAGE_BASE = 'https://kartaview.org/photo/';
+export const KARTAVIEW_TERMS_URL = 'https://kartaview.org/terms';
 const LIMIT = 12;
 
 // The public endpoint is rate-limited, and readers often reopen the same
@@ -27,9 +30,12 @@ export interface KartaViewPhoto {
   capturedAt: number | null;
   heading: number | null;
   distanceMeters: number;
+  /** Public image through KartaView's CDN proxy. */
   thumbUrl: string;
-  /** KartaView contributor name when the payload includes one. */
-  creator: string | null;
+  /** Public KartaView viewer URL for this image. */
+  pageUrl: string;
+  /** Contributor name from the API, when supplied. */
+  author: string | null;
 }
 
 interface KartaViewPhotoPayload {
@@ -51,42 +57,37 @@ interface KartaViewResponse {
   currentPageItems?: KartaViewPhotoPayload[];
 }
 
-/**
- * Turns KartaView's storage-relative path into a URL the browser can load.
- *
- * The storage hostnames in the API payload (`storage3.openstreetcam.org`) no
- * longer answer publicly, and the number in the path is not necessarily the host
- * that serves it. KartaView's public CDN takes a base64 copy of the stored URL,
- * which is the form the platform's own viewer uses.
- */
-const KARTAVIEW_CDN = 'https://cdn.kartaview.org/pr:sharp/';
-
-export function kartaviewImageUrl(path: string | null | undefined): string | null {
-  const value = path?.trim().replace(/^\/+/, '');
-  if (!value) return null;
-  let host: string;
-  let stored: string;
-  const absolute = /^(?:https?:\/\/)?(storage\d+\.openstreetcam\.org)\/(.+)$/i.exec(value);
-  if (absolute) {
-    host = absolute[1].toLowerCase();
-    stored = absolute[2];
-  } else {
-    const relative = /^(storage\d+)\/(.+)$/i.exec(value);
-    if (!relative) return null;
-    host = `${relative[1].toLowerCase()}.openstreetcam.org`;
-    stored = relative[2];
-  }
-  return `${KARTAVIEW_CDN}${btoa(`https://${host}/${stored}`).replace(/=+$/, '')}`;
+function base64(value: string): string {
+  if (typeof btoa === 'function') return btoa(value);
+  return Buffer.from(value, 'utf8').toString('base64');
 }
 
 /**
- * Capture time of the photo. `timestamp` in the payload is the upload time;
- * `shot_date` is when the camera actually captured the frame, so it wins.
+ * The API names storageN.openstreetcam.org hosts, but those hosts no longer
+ * resolve publicly. KartaView's own viewer loads each image through
+ * `cdn.kartaview.org/pr:sharp/<base64 of the absolute storage URL>`, so the
+ * builder emits that form instead.
  */
-export function kartaviewCapturedAt(photo: KartaViewPhotoPayload): number | null {
-  const shot = photo.shot_date?.trim();
-  if (shot) {
-    const parsed = Date.parse(`${shot.replace(' ', 'T')}Z`);
+export function kartaviewImageUrl(path: string | null | undefined): string | null {
+  const value = path?.trim().replace(/^\/+/, '');
+  if (!value) return null;
+  const absolute = /^(storage\d+)\.openstreetcam\.org\/(.+)$/i.exec(value);
+  const relative = /^(storage\d+)\/(.+)$/i.exec(value);
+  const origin = absolute
+    ? `https://${absolute[1].toLowerCase()}.openstreetcam.org/${absolute[2]}`
+    : relative
+      ? `https://${relative[1].toLowerCase()}.openstreetcam.org/${relative[2]}`
+      : null;
+  if (!origin) return null;
+  return `${CDN}${base64(origin)}`;
+}
+
+/** Capture time: shot_date is when the photo was taken; timestamp is upload. */
+function capturedAt(photo: KartaViewPhotoPayload): number | null {
+  if (photo.shot_date) {
+    const shot = photo.shot_date.trim().replace(' ', 'T');
+    const zoned = /(?:Z|[+-]\d{2}:?\d{2})$/.test(shot) ? shot : `${shot}Z`;
+    const parsed = Date.parse(zoned);
     if (Number.isFinite(parsed)) return parsed;
   }
   const seconds = Number(photo.timestamp);
@@ -135,15 +136,17 @@ export async function fetchKartaviewPhotos(
       const thumbUrl = kartaviewImageUrl(photo.lth_name ?? photo.th_name);
       if (!photo.id || lat === null || lng === null || !thumbUrl) return null;
       const coordinates: [number, number] = [lng, lat];
+      const id = String(photo.id);
       return {
-        id: String(photo.id),
+        id,
         sequenceId: photo.sequence_id ? String(photo.sequence_id) : null,
         coordinates,
-        capturedAt: kartaviewCapturedAt(photo),
+        capturedAt: capturedAt(photo),
         heading: finiteNumber(photo.heading),
         distanceMeters: haversineMeters(center, coordinates),
         thumbUrl,
-        creator: photo.username?.trim() || null,
+        pageUrl: `${KARTAVIEW_PAGE_BASE}${encodeURIComponent(id)}`,
+        author: photo.username?.trim() || null,
       };
     })
     .filter((photo): photo is KartaViewPhoto => Boolean(photo))

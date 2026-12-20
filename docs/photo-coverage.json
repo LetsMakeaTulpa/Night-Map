@@ -1,3530 +1,3113 @@
 {
- "generatedAt": "2026-12-20T13:49:12.756Z",
- "closeMatchMetres": 30,
- "kartaviewRadiusMetres": 100,
- "commonsRadiusMetres": 120,
- "totals": {
-  "installedPlaces": 181,
-  "measuredPlaces": 181,
-  "withAnyPhoto": 181,
-  "withCloseMatch": 128,
-  "nearbyOnly": 53,
-  "withNoPhoto": 0,
-  "kartaview": {
-   "placesWithPhoto": 178,
-   "empty": 3,
-   "errors": 0
-  },
-  "wikimediaCommons": {
-   "placesWithPhoto": 167,
-   "empty": 3,
-   "errors": 11,
-   "photosSeen": 1448,
-   "missingCreator": 4,
-   "missingLicense": 0
-  }
- },
- "perCategory": {
-  "water": {
-   "total": 57,
-   "withAnyPhoto": 57,
-   "withCloseMatch": 40,
-   "withNoPhoto": 0
-  },
-  "bathroom": {
-   "total": 30,
-   "withAnyPhoto": 30,
-   "withCloseMatch": 18,
-   "withNoPhoto": 0
-  },
-  "popos": {
-   "total": 81,
-   "withAnyPhoto": 81,
-   "withCloseMatch": 62,
-   "withNoPhoto": 0
-  },
-  "food": {
-   "total": 3,
-   "withAnyPhoto": 3,
-   "withCloseMatch": 2,
-   "withNoPhoto": 0
-  },
-  "civic": {
-   "total": 1,
-   "withAnyPhoto": 1,
-   "withCloseMatch": 1,
-   "withNoPhoto": 0
-  },
-  "services": {
-   "total": 2,
-   "withAnyPhoto": 2,
-   "withCloseMatch": 1,
-   "withNoPhoto": 0
-  },
-  "shelter": {
-   "total": 1,
-   "withAnyPhoto": 1,
-   "withCloseMatch": 0,
-   "withNoPhoto": 0
-  },
-  "medical": {
-   "total": 3,
-   "withAnyPhoto": 3,
-   "withCloseMatch": 1,
-   "withNoPhoto": 0
-  },
-  "comms": {
-   "total": 2,
-   "withAnyPhoto": 2,
-   "withCloseMatch": 2,
-   "withNoPhoto": 0
-  },
-  "tech": {
-   "total": 1,
-   "withAnyPhoto": 1,
-   "withCloseMatch": 1,
-   "withNoPhoto": 0
-  }
- },
- "places": {
-  "place:sfgov:5404870891905959329": {
-   "name": "Washington & Hyde Mini Park - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:32:03.335Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 22.4,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 66.2,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:6928189952947179522": {
-   "name": "SF SPCA",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:32:04.550Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 16.2,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 33.3,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:3738122160125285977": {
-   "name": "Tenderloin Pit Stop - Myrtle and Larkin streets",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:32:05.653Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 27,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 53.9,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:4596080096965280480": {
-   "name": "Tenderloin Pit Stop - Turk and Hyde streets",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:32:06.617Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 9.5,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 21.5,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:3464628251007818350": {
-   "name": "Mid-Market Pit Stop - Hallidie Plaza (JCDecaux)",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:32:07.650Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 8.2,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 4.8,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:2466058572733021801": {
-   "name": "Mission Pit Stop - 344 14th St.",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:32:08.733Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 34.8,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 7,
-    "nearestMeters": 39.3,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:8304538138844523980": {
-   "name": "St. Mary's Square - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:32:09.755Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 27.4,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 27.5,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:3807932607898650381": {
-   "name": "Mid-Market Pit Stop - U.N. Plaza (JCDecaux)",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:32:10.742Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 62.5,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 3.7,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:6867640155602763759": {
-   "name": "Tenderloin Pit Stop - Eddy and Jones streets",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:32:11.730Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 5.6,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 8,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:6509048567539336556": {
-   "name": "Boeddeker Clubhouse",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:32:12.826Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 66.8,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 36.8,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:4757979431748054379": {
-   "name": "Collis P Huntington Park - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:36:02.835Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 15.5,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 9,
-    "nearestMeters": 12.5,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:7376495296883677357": {
-   "name": "Salvation Army Headquarters",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:36:04.800Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 42.2,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 58.4,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:7629794751538283355": {
-   "name": "Restrooms",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:36:06.616Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 29,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 29,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:6293550563159303941": {
-   "name": "Portsmouth Square - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:36:08.463Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 70.9,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 17.2,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:6002601376018621454": {
-   "name": "Tenderloin Rec Center",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:36:10.616Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 68.5,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 7,
-    "nearestMeters": 47.3,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:527951557591090296": {
-   "name": "Betty Ann Ong Rec Center - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:36:12.472Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 21,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 19.2,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:956935023348360657": {
-   "name": "525 Golden Gate",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:36:14.362Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 55.1,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 14.1,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:5508388075150035682": {
-   "name": "Restrooms",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:36:16.182Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 44.6,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 9,
-    "nearestMeters": 10.5,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:4556119655414275478": {
-   "name": "Mission Playground - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:36:18.057Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 68.1,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 24.7,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:4227099170558271829": {
-   "name": "Joseph L Alioto Performing Arts Piazza - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:36:20.003Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 67.2,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 9.6,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:833784527962744172": {
-   "name": "Willie Woo Woo Wong Clubhouse",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:36:55.592Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 60.9,
-    "error": null
-   },
-   "commons": {
-    "status": "error",
-    "count": 0,
-    "nearestMeters": null,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": "HTTP 429"
-   }
-  },
-  "place:sfgov:2747594747649710730": {
-   "name": "Woh Hei Yuen Playground - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:37:01.802Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 45.9,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 22.8,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:8500730674190966276": {
-   "name": "Willie Woo Woo Wong Playground - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:37:04.008Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 60.5,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 13.1,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:3464166636387661832": {
-   "name": "Portsmouth Square - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:37:05.831Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 48.6,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 9,
-    "nearestMeters": 7.8,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:8170287419589099041": {
-   "name": "Helen Wills Playground - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:37:07.536Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 46.7,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 3,
-    "nearestMeters": 119.5,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:8671485529920848891": {
-   "name": "Franklin Square - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:37:09.300Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 41.4,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 2,
-    "nearestMeters": 80.5,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:1226175465277442641": {
-   "name": "Mission Pit Stop - 16th and Mission streets (JCDecaux)",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:37:11.161Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 12.3,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 6.1,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:6335645547559891312": {
-   "name": "Woh Hei Yuen Clubhouse",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:37:12.994Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 44.2,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 20.3,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:7551241608202316725": {
-   "name": "Kid Power Park - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:37:14.744Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 50.8,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 72.1,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:4120272628029297521": {
-   "name": "Tenderloin Pit Stop - Eddy and Larkin streets",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:37:16.491Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 15.4,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 4,
-    "nearestMeters": 25.5,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:6602640275624901656": {
-   "name": "Arriba Juntos",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:37:18.465Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 13.2,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 7,
-    "nearestMeters": 59,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:5948336464039972921": {
-   "name": "Tenderloin Rec Center - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:37:53.954Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 62.3,
-    "error": null
-   },
-   "commons": {
-    "status": "error",
-    "count": 0,
-    "nearestMeters": null,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": "HTTP 429"
-   }
-  },
-  "place:sfgov:3769861877417491906": {
-   "name": "SoMa Pit Stop - Victoria Manalo Draves Park (Rec Park)",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:38:10.020Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 73,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 2,
-    "nearestMeters": 88,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:1048105456630639138": {
-   "name": "Chinatown Branch Library",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:38:12.131Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 30.5,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 10.1,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:7825827599970401407": {
-   "name": "McKinley Square - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:38:14.114Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 87.8,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 32.3,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:8224894015407532823": {
-   "name": "Franklin Square - Garfield Children's Play Area Path",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:38:15.780Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 21.8,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 3,
-    "nearestMeters": 42.7,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:3525545761948309492": {
-   "name": "Betty Ann Ong Rec Center - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:38:17.126Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 21,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 19.2,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:2447204787546099701": {
-   "name": "19th & Alabama",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:38:19.056Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 30.9,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 27,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:2181557672935071184": {
-   "name": "Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:38:20.998Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 52.5,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 71,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:400838196920771509": {
-   "name": "Civic Center Pit Stop - Grove and Larkin streets (JCDecaux)",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:38:22.844Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 46.2,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 5.1,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:1962399233225860428": {
-   "name": "Union Square - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:38:24.678Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 31,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 5.5,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:8875665792169084226": {
-   "name": "In Chan Kaajal Park - In Chan KaJaal Path Drinking fountain",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:38:26.532Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 43.3,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 42.9,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:6118301119217379991": {
-   "name": "Betty Ann Ong Rec Center - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:38:28.374Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 11.3,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 30.9,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:7195330164682834754": {
-   "name": "Mission Pit Stop - Franklin Square Park in the parking lot adjacent to 300 Hampshire St.",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:39:04.343Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 71,
-    "error": null
-   },
-   "commons": {
-    "status": "empty",
-    "count": 0,
-    "nearestMeters": null,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:490680770581918428": {
-   "name": "Mission Clubhouse",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:39:06.459Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 71.8,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 21.3,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:4028000144795477020": {
-   "name": "Betty Ann On Rec Center",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:39:08.290Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 22.9,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 19.2,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:4276126179497062841": {
-   "name": "Alioto Mini Park - Drinking Fountain",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:39:10.172Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 49.6,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 22.2,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:7043634281295152640": {
-   "name": "In Chan Kaajal Park - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:39:12.005Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 15.8,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 8,
-    "nearestMeters": 23.2,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:8201030333236696668": {
-   "name": "Victoria Manalo Draves Park - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:39:13.739Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 42.7,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 4,
-    "nearestMeters": 16.8,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:5076840125778629956": {
-   "name": "Portsmouth Square Clubhouse",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:39:15.499Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 72.1,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 9.6,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:3955966375932038830": {
-   "name": "Gene Friend Rec Center",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:39:17.395Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 43.5,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 3,
-    "nearestMeters": 93.2,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:5493916297522311485": {
-   "name": "Restroom",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:39:19.184Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 75.5,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 2,
-    "nearestMeters": 85.3,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:2185961860176799854": {
-   "name": "Helen Wills Clubhouse",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:39:21.006Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 45,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 3,
-    "nearestMeters": 117.5,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:1366325257993660288": {
-   "name": "Turk & Hyde Mini Park - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:39:56.559Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 27.4,
-    "error": null
-   },
-   "commons": {
-    "status": "error",
-    "count": 0,
-    "nearestMeters": null,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": "HTTP 429"
-   }
-  },
-  "place:sfgov:1455304753391163821": {
-   "name": "Victoria Manalo Draves Park - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:40:02.478Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 75.3,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 3,
-    "nearestMeters": 49.3,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:553327191147343062": {
-   "name": "Father Alfred Boeddeker Park - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:40:04.608Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 67.1,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 9.3,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:5411946156804078225": {
-   "name": "Sgt. John Macaulay Park - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:40:06.541Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 57.2,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 60.1,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:994828838777974549": {
-   "name": "Joseph L Alioto Performing Arts Piazza - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:40:08.365Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 65.6,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 5.7,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:2079827576808136748": {
-   "name": "Mission Playground - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:33:02.069Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 58.4,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 5,
-    "nearestMeters": 50.3,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:3254791043349026437": {
-   "name": "Margaret S Hayward Playground - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:33:03.045Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 54,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 2,
-    "nearestMeters": 16.8,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:1845459476210799267": {
-   "name": "Margaret S Hayward Playground - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:33:04.226Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 43.3,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 2,
-    "nearestMeters": 6.8,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:5112131760554097764": {
-   "name": "Hayward Clubhouse",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:33:05.175Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 55.3,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 2,
-    "nearestMeters": 89.8,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:6413834034610510735": {
-   "name": "Margaret S Hayward Playground - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:33:06.151Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 54.7,
-    "error": null
-   },
-   "commons": {
-    "status": "empty",
-    "count": 0,
-    "nearestMeters": null,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:3187026663008254346": {
-   "name": "Lafayette Park - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:33:07.067Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 34.2,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 4,
-    "nearestMeters": 19.3,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:6914552669529225689": {
-   "name": "Mission Dolores South Restrooms",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:33:08.193Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 36.3,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 19.4,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:5461726902635826407": {
-   "name": "Margaret S Hayward Playground - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:33:09.076Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 17.8,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 1,
-    "nearestMeters": 116.5,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:698596689453154348": {
-   "name": "Hayes Valley Playground - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:33:09.973Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 55.5,
-    "error": null
-   },
-   "commons": {
-    "status": "empty",
-    "count": 0,
-    "nearestMeters": null,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:957720093381292626": {
-   "name": "Patricia's Green in Hayes Valley - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:33:11.049Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 63.3,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 5.6,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:6447598677575871971": {
-   "name": "Mission Dolores Park - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:40:10.286Z",
-   "kartaview": {
-    "status": "empty",
-    "count": 0,
-    "nearestMeters": null,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 32,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:4746390374045801674": {
-   "name": "Mission Dolores Park - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:40:12.197Z",
-   "kartaview": {
-    "status": "empty",
-    "count": 0,
-    "nearestMeters": null,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 33.8,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:8274872809217283840": {
-   "name": "Margaret S Hayward Playground - Hayward Path Drinking Fountain",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:40:14.015Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 52,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 2,
-    "nearestMeters": 21.3,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:760719995364998060": {
-   "name": "Pier 14",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:40:16.227Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 47.1,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 8,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:4010859251661602629": {
-   "name": "Mechanics Plaza at Battery/Market",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:40:18.233Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 49.9,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 6.1,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:8705098067842375163": {
-   "name": "Mariposa Park - Mariposa Drinking fountain",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:40:20.159Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 64.8,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 4,
-    "nearestMeters": 94,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:5798803553978306037": {
-   "name": "Jackson Clubhouse",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:40:55.755Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 18.6,
-    "error": null
-   },
-   "commons": {
-    "status": "error",
-    "count": 0,
-    "nearestMeters": null,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": "HTTP 429"
-   }
-  },
-  "place:sfgov:7227832692528728198": {
-   "name": "Embarcadero Pit Stop - Embarcadero Plaza (JCDecaux)",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:41:01.941Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 18.6,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 9,
-    "nearestMeters": 6,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:5810037219590600417": {
-   "name": "Ferry Buiding #2",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:41:03.998Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 62.3,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 3.4,
-    "missingCreator": 2,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:3509381630537469465": {
-   "name": "Guy Place Mini Park - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:41:05.868Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 37.7,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 29.5,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:4782384906586179379": {
-   "name": "Potrero Branch Library",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:41:07.590Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 20.1,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 5,
-    "nearestMeters": 6.9,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:7030273931982775170": {
-   "name": "Ferry Building",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:41:08.934Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 62.3,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 3.4,
-    "missingCreator": 2,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:770889568027918065": {
-   "name": "Esprit Park - Bottle filling station",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:41:10.789Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 59.3,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 1,
-    "nearestMeters": 23.9,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:8721462175988623013": {
-   "name": "Jackson Playground - Drinking Fountain/Cooler",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:41:12.612Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 31.4,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 1,
-    "nearestMeters": 104.6,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:8224817024566265679": {
-   "name": "Mission Bay Library",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:41:14.472Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 6.5,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 15.4,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:1697454832649394634": {
-   "name": "Mission Creek Pavilion",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:41:16.278Z",
-   "kartaview": {
-    "status": "empty",
-    "count": 0,
-    "nearestMeters": null,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 7,
-    "nearestMeters": 30.4,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:2480114164880190808": {
-   "name": "Port of San Francisco",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:41:18.264Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 38.9,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 9,
-    "nearestMeters": 4.5,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:4876547624839491143": {
-   "name": "Mission Creek Maintenance Bldg",
-   "category": "bathroom",
-   "queriedAt": "2026-12-20T13:41:20.007Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 36.5,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 3,
-    "nearestMeters": 68.1,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:3099629132427201795": {
-   "name": "Esprit Park - Dog bowl fountain",
-   "category": "water",
-   "queriedAt": "2026-12-20T13:41:55.541Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 17,
-    "error": null
-   },
-   "commons": {
-    "status": "error",
-    "count": 0,
-    "nearestMeters": null,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": "HTTP 429"
-   }
-  },
-  "place:sfgov:popos:100-1st-st-100-1st-st-37-789100-122-397970": {
-   "name": "100 1st St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:42:01.589Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 45.8,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 5.5,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:100-california-st-100-california-st-37-793580-122-397970": {
-   "name": "100 California St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:42:03.677Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 75.6,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 33.1,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:100-pine-st-100-pine-st-37-792739-122-399159": {
-   "name": "100 Pine St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:42:05.580Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 62.7,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 19,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:101-2nd-st-101-2nd-st-37-788030-122-399530": {
-   "name": "101 2nd St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:42:07.604Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 21.9,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 2.5,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:101-california-st-101-california-street-37-793249-122-398000": {
-   "name": "101 California St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:42:09.574Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 56.4,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 6.6,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:120-howard-st-120-howard-st-37-791070-122-393050": {
-   "name": "120 Howard St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:42:11.453Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 46.2,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 32.9,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:123-mission-st-123-mission-st-37-792190-122-394230": {
-   "name": "123 Mission St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:42:13.345Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 38,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 9.9,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:135-main-st-135-main-st-37-791428-122-394112": {
-   "name": "135 Main St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:42:15.217Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 26.2,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 35.2,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:14-fremont-st-14-fremont-st-37-790766-122-397889": {
-   "name": "14 Fremont St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:42:16.996Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 53.5,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 34.9,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:150-california-st-150-california-st-37-793610-122-398640": {
-   "name": "150 California St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:42:19.322Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 58.8,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 13.9,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:180-howard-st-180-howard-st-37-790734-122-392219": {
-   "name": "180 Howard St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:42:54.983Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 25.2,
-    "error": null
-   },
-   "commons": {
-    "status": "error",
-    "count": 0,
-    "nearestMeters": null,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": "HTTP 429"
-   }
-  },
-  "place:sfgov:popos:181-fremont-181-fremont-37-789785-122-395367": {
-   "name": "181 Fremont",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:43:00.953Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 20.6,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 20.5,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:199-fremont-st-199-fremont-st-37-789670-122-394910": {
-   "name": "199 Fremont St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:43:03.072Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 44.3,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 2.6,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:1-bush-street-1-bush-street-37-790981-122-400453": {
-   "name": "1 Bush Street",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:43:04.942Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 13,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 23.6,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:1-california-st-1-california-st-37-793353-122-397284": {
-   "name": "1 California St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:43:06.851Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 51.2,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 13.1,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:1-kearny-st-1-kearny-st-37-787840-122-403760": {
-   "name": "1 Kearny St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:43:08.808Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 28.7,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 6.5,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:1-market-st-1-market-st-37-793000-122-393720": {
-   "name": "1 Market St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:43:10.593Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 61.1,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 24.3,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:1-post-st-1-post-st-37-788623-122-402646": {
-   "name": "1 Post St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:43:12.423Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 63.2,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 7.9,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:200-california-st-200-california-st-37-793470-122-398890": {
-   "name": "200 California St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:43:14.418Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 51.3,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 1.7,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:201-mission-st-201-mission-st-37-790962-122-395161": {
-   "name": "201 Mission St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:43:16.250Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 39.3,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 19.5,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:201-spear-st-201-spear-st-37-790945-122-391628": {
-   "name": "201 Spear St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:43:18.048Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 27.8,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 30.4,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:211-main-st-211-main-st-37-790397-122-392886": {
-   "name": "211 Main St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:43:53.589Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 20,
-    "error": null
-   },
-   "commons": {
-    "status": "error",
-    "count": 0,
-    "nearestMeters": null,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": "HTTP 429"
-   }
-  },
-  "place:sfgov:popos:221-main-st-221-main-st-37-790154-122-392546": {
-   "name": "221 Main St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:44:09.773Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 19.5,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 26.9,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:222-2nd-st-222-2nd-st-37-786380-122-398230": {
-   "name": "222 2nd St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:44:11.893Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 43.2,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 9.3,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:235-second-st-235-second-st-37-786180-122-397210": {
-   "name": "235 Second St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:44:13.765Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 19.9,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 15.9,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:250-howard-250-howard-37-790744-122-394009": {
-   "name": "250 Howard",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:44:15.784Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 50.1,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 38.6,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:25-jessie-st-25-jessie-st-37-789612-122-398796": {
-   "name": "25 Jessie St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:44:17.670Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 69.9,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 14.7,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:301-howard-st-301-howard-st-37-789685-122-394267": {
-   "name": "301 Howard St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:44:19.717Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 82.1,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 36.1,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:333-market-st-333-market-st-37-791754-122-397791": {
-   "name": "333 Market St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:44:21.683Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 27.9,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 4.4,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:343-sansome-343-sansome-st-37-793740-122-401460": {
-   "name": "343 Sansome",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:44:23.703Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 62.7,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 36.2,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:345-california-st-a-345-california-st-37-793060-122-400460": {
-   "name": "345 California St - A",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:44:25.644Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 70.6,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 24,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:345-california-st-east-b-345-california-st-37-792860-122-400050": {
-   "name": "345 California St - East B",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:44:27.422Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 52.9,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 16.8,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:345-california-st-west-c-345-california-st-37-792630-122-400910": {
-   "name": "345 California St - West C",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:45:03.740Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 31.3,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 17.9,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:350-bush-st-350-bush-st-37-791833-122-404542": {
-   "name": "350 Bush St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:45:05.862Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 23,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 21.5,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:350-bush-st-350-bush-st-37-791110-122-403371": {
-   "name": "350 Bush St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:45:07.793Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 19.7,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 19.9,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:350-bush-st-350-bush-st-37-791592-122-403406": {
-   "name": "350 Bush St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:45:09.698Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 54.6,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 27,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:350-mission-st-350-mission-st-37-791000-122-396685": {
-   "name": "350 Mission St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:45:11.639Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 41.8,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 11.7,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:425-market-st-425-market-st-37-791112-122-398510": {
-   "name": "425 Market St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:45:13.453Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 49.8,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 21,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:444-market-st-444-market-st-37-791674-122-398682": {
-   "name": "444 Market  St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:45:15.317Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 51,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 9.7,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:456-montomery-st-456-montgomery-st-37-793640-122-402797": {
-   "name": "456 Montomery St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:45:17.070Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 46.7,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 17.1,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:49-stevenson-st-49-stevenson-st-37-789930-122-399380": {
-   "name": "49 Stevenson St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:45:19.014Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 70.1,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 47.7,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:50-beale-st-50-beale-st-37-791603-122-396916": {
-   "name": "50 Beale St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:45:20.975Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 66.3,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 5.2,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:50-california-st-50-california-st-37-793807-122-397531": {
-   "name": "50 California St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:45:56.553Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 50.8,
-    "error": null
-   },
-   "commons": {
-    "status": "error",
-    "count": 0,
-    "nearestMeters": null,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": "HTTP 429"
-   }
-  },
-  "place:sfgov:popos:525-market-st-525-market-st-37-790343-122-399737": {
-   "name": "525 Market St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:46:02.542Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 81.4,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 8.5,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:555-557-market-st-555-557-market-st-37-789757-122-400158": {
-   "name": "555/557 Market St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:46:04.643Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 28.8,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 15.2,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:555-california-st-555-california-st-37-792460-122-403951": {
-   "name": "555 California St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:46:06.578Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 43,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 3.1,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:555-mission-st-555-mission-st-37-788400-122-398910": {
-   "name": "555 Mission St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:46:08.522Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 43.6,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 8.7,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:55-second-st-a-55-second-st-37-789000-122-400283": {
-   "name": "55 Second St - A",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:46:10.304Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 69.8,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 41.1,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:55-second-st-b-55-second-st-37-788950-122-400110": {
-   "name": "55 Second St - B",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:46:12.162Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 83.4,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 34,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:55-second-st-c-55-second-st-37-789000-122-400283": {
-   "name": "55 Second St - C",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:46:13.523Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 69.8,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 41.1,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:560-mission-st-560-mission-st-37-788920-122-399080": {
-   "name": "560 Mission St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:46:15.358Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 56.4,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 14.6,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:595-market-st-595-market-st-37-789002-122-400727": {
-   "name": "595 Market St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:46:17.193Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 66.8,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 2.9,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:600-california-st-600-california-st-37-792770-122-404870": {
-   "name": "600 California St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:46:19.067Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 73.2,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 26.2,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:611-folsom-st-611-folsom-st-37-785168-122-396731": {
-   "name": "611 Folsom St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:46:20.947Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 31.7,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 13.5,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:650-california-st-650-california-st-37-793050-122-405200": {
-   "name": "650 California St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:46:56.511Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 72,
-    "error": null
-   },
-   "commons": {
-    "status": "error",
-    "count": 0,
-    "nearestMeters": null,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": "HTTP 429"
-   }
-  },
-  "place:sfgov:popos:71-stevenson-st-71-stevenson-st-37-789024-122-399783": {
-   "name": "71 Stevenson St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:47:02.624Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 64.6,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 51.9,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:77-beale-st-77-beale-st-37-791737-122-396226": {
-   "name": "77 Beale St",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:47:04.731Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 36.7,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 46.4,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:77-van-ness-ave-77-van-ness-ave-37-776130-122-419710": {
-   "name": "77 Van Ness Ave",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:47:06.855Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 35.4,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 40.4,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:citygroup-center-1-sansome-st-37-790480-122-400798": {
-   "name": "Citygroup Center",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:47:08.951Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 51.7,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 8.6,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:commercial-street-235-pine-entitlement-235-pine-st-37-794390-122": {
-   "name": "Commercial Street (235 Pine Entitlement)",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:47:10.833Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 46.4,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 10.2,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:crocker-galleria-165-sutter-st-37-789275-122-402821": {
-   "name": "Crocker Galleria",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:47:12.791Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 64.1,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 10.3,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:embarcadero-center-west-1-2-3-1-5-embarcadero-center-37-794460-1": {
-   "name": "Embarcadero Center West 1, 2, & 3",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:47:14.829Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 47.9,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 17.2,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:empire-park-642-commercial-st-37-794280-122-403840": {
-   "name": "Empire Park",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:47:16.766Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 14.6,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 44.5,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:foundry-square-ne-400-howard-st-37-788800-122-396000": {
-   "name": "Foundry Square NE",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:47:18.719Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 67.9,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 33.1,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:foundry-square-nw-500-howard-st-37-788540-122-396310": {
-   "name": "Foundry Square NW",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:47:20.834Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 75.8,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 19.7,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:foundry-square-se-405-howard-st-37-788520-122-395660": {
-   "name": "Foundry Square SE",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:47:56.396Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 55.8,
-    "error": null
-   },
-   "commons": {
-    "status": "error",
-    "count": 0,
-    "nearestMeters": null,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": "HTTP 429"
-   }
-  },
-  "place:sfgov:popos:foundry-square-sw-indoor-505-525-howard-st-200-1st-st-37-788200-": {
-   "name": "Foundry Square SW (indoor)",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:48:02.539Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 58.7,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 24.1,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:foundry-square-sw-outdoor-505-525-howard-st-200-1st-st-37-788200": {
-   "name": "Foundry Square SW (outdoor)",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:48:04.642Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 58.7,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 24.1,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:gap-building-2-folsom-st-37-791230-122-391212": {
-   "name": "Gap Building",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:48:06.531Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 43.8,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 41.7,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:golden-gate-university-536-mission-st-37-789151-122-398681": {
-   "name": "Golden Gate University",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:48:08.380Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 50.1,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 20.2,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:hampton-inn-942-mission-street-37-782195-122-407839": {
-   "name": "Hampton Inn",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:48:10.148Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 42.6,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 12.8,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:marathon-plaza-303-second-st-37-785220-122-395700": {
-   "name": "Marathon Plaza",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:34:00.890Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 46.3,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 8,
-    "nearestMeters": 19,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:marriott-courtyard-a-starbucks-299-2nd-st-37-785770-122-396840": {
-   "name": "Marriott Courtyard - A (Starbucks)",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:34:01.924Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 16.7,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 7.1,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:marriott-courtyard-b-starbucks-299-2nd-st-37-785760-122-396680": {
-   "name": "Marriott Courtyard - B (Starbucks)",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:34:02.983Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 27.7,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 15.7,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:marriott-courtyard-c-299-2nd-st-37-786110-122-396690": {
-   "name": "Marriott Courtyard - C",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:34:04.179Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 47.7,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 13.1,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:millenium-tower-plaza-301-mission-st-37-790520-122-396560": {
-   "name": "Millenium Tower Plaza",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:34:05.351Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 24.1,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 13.3,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:redwood-park-535-washington-st-37-795052-122-402168": {
-   "name": "Redwood Park",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:34:06.561Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 69.9,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 7.2,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:rincon-center-121-spear-st-37-792080-122-392590": {
-   "name": "Rincon Center",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:34:07.736Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 64.2,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 26.8,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:spear-street-plaza-160-spear-st-37-791547-122-393371": {
-   "name": "Spear Street Plaza",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:34:08.802Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 31.3,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 48.6,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:trinity-alley-333-bush-st-37-790618-122-402717": {
-   "name": "Trinity Alley",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:34:09.794Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 71.2,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 19,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:sfgov:popos:westfield-sky-terrace-wesfield-center-mall-845-market-st-37-7847": {
-   "name": "Westfield Sky Terrace (Wesfield Center Mall)",
-   "category": "popos",
-   "queriedAt": "2026-12-20T13:34:10.800Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 47.3,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 5,
-    "nearestMeters": 7.3,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:curated:glide-daily-free-meals": {
-   "name": "GLIDE Daily Free Meals",
-   "category": "food",
-   "queriedAt": "2026-12-20T13:48:11.953Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 66.2,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 27.7,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:curated:st-anthonys-dining-room": {
-   "name": "St. Anthony's Dining Room",
-   "category": "food",
-   "queriedAt": "2026-12-20T13:48:13.800Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 14.4,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 25.7,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:curated:curry-senior-center": {
-   "name": "Curry Senior Center",
-   "category": "food",
-   "queriedAt": "2026-12-20T13:48:15.579Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 76.5,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 67.8,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:curated:sfpl-main-library": {
-   "name": "San Francisco Public Library — Main Library",
-   "category": "civic",
-   "queriedAt": "2026-12-20T13:48:17.421Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 69.8,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 9,
-    "nearestMeters": 1.7,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:curated:hospitality-house-self-help": {
-   "name": "Hospitality House — Tenderloin Self-Help Center",
-   "category": "services",
-   "queriedAt": "2026-12-20T13:48:19.183Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 69.3,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 3,
-    "nearestMeters": 38.8,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:curated:hospitality-house-shelter": {
-   "name": "Hospitality House Shelter Program",
-   "category": "shelter",
-   "queriedAt": "2026-12-20T13:48:20.531Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 69.3,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 3,
-    "nearestMeters": 38.8,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:curated:hyde-hospital-er": {
-   "name": "UCSF Health Hyde Hospital — Emergency Department",
-   "category": "medical",
-   "queriedAt": "2026-12-20T13:48:22.288Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 74.6,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 1,
-    "nearestMeters": 38.5,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:curated:hospitality-house-community-building": {
-   "name": "Hospitality House — Community Building Program",
-   "category": "services",
-   "queriedAt": "2026-12-20T13:48:57.893Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 29.1,
-    "error": null
-   },
-   "commons": {
-    "status": "error",
-    "count": 0,
-    "nearestMeters": null,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": "HTTP 429"
-   }
-  },
-  "place:curated:phc-every-day-connect": {
-   "name": "Project Homeless Connect — Every Day Connect",
-   "category": "comms",
-   "queriedAt": "2026-12-20T13:49:04.235Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 15.3,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 80.8,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:curated:compass-family-services-hub": {
-   "name": "Compass Family Services — 37 Grove Street hub",
-   "category": "comms",
-   "queriedAt": "2026-12-20T13:49:06.328Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 39.7,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 15.2,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:curated:maria-x-martinez-health-resource-center": {
-   "name": "Maria X Martinez Health Resource Center",
-   "category": "medical",
-   "queriedAt": "2026-12-20T13:49:08.094Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 78.6,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 16.1,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:curated:healthright360-street-medicine": {
-   "name": "HealthRIGHT 360 street medicine — Monday stop",
-   "category": "medical",
-   "queriedAt": "2026-12-20T13:49:09.747Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 41.6,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 1,
-    "nearestMeters": 78.8,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  },
-  "place:curated:sfpl-chinatown-branch": {
-   "name": "Chinatown / Him Mark Lai Branch Library",
-   "category": "tech",
-   "queriedAt": "2026-12-20T13:49:11.656Z",
-   "kartaview": {
-    "status": "ok",
-    "count": 6,
-    "nearestMeters": 42.4,
-    "error": null
-   },
-   "commons": {
-    "status": "ok",
-    "count": 10,
-    "nearestMeters": 21.9,
-    "missingCreator": 0,
-    "missingLicense": 0,
-    "error": null
-   }
-  }
- }
+  "generatedAt": "2026-12-19T00:05:40.842Z",
+  "method": {
+    "kartaviewRadiusMetres": 100,
+    "wikimediaCommonsRadiusMetres": 120,
+    "atCoordinatesThresholdMetres": 25,
+    "matchNote": "geotagWithin25m means an image geotag is within 25 m of the location. It is a location match, not verified confirmation that the photo shows the exact place.",
+    "sources": [
+      "KartaView public nearby-photos API (crowd-sourced street-level images)",
+      "Wikimedia Commons MediaWiki geosearch API (geotagged files with a stated licence)"
+    ],
+    "exclusions": [
+      "Wikimedia Commons files with no stated licence are counted but not shown",
+      "Non-image files and SVG files are excluded",
+      "Unlocated records (no coordinates) are not part of this audit"
+    ]
+  },
+  "totals": {
+    "locations": 181,
+    "withAnyImage": 181,
+    "withGeotagWithin25m": 124,
+    "withOnlyNearbyImagery": 57,
+    "withoutImagery": 0,
+    "percentWithAnyImage": 100,
+    "percentWithGeotagWithin25m": 68.5,
+    "percentWithOnlyNearbyImagery": 31.5,
+    "percentWithoutImagery": 0,
+    "photosFound": 3657,
+    "sourceDistribution": {
+      "kartaview": 2126,
+      "wikimedia_commons": 1531
+    },
+    "missingAuthor": 4,
+    "missingLicense": 0,
+    "missingCaptureDate": 4,
+    "commonsSkippedNoLicense": 0,
+    "locationsWithFailures": 0
+  },
+  "failures": [],
+  "locations": [
+    {
+      "id": "place:sfgov:5404870891905959329",
+      "kind": "place",
+      "name": "Washington & Hyde Mini Park - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 22.4,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:6928189952947179522",
+      "kind": "place",
+      "name": "SF SPCA",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 10.8,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:3738122160125285977",
+      "kind": "place",
+      "name": "Tenderloin Pit Stop - Myrtle and Larkin streets",
+      "category": "bathroom",
+      "photoCount": 22,
+      "nearestMeters": 3.4,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:4596080096965280480",
+      "kind": "place",
+      "name": "Tenderloin Pit Stop - Turk and Hyde streets",
+      "category": "bathroom",
+      "photoCount": 22,
+      "nearestMeters": 9.5,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:3464628251007818350",
+      "kind": "place",
+      "name": "Mid-Market Pit Stop - Hallidie Plaza (JCDecaux)",
+      "category": "bathroom",
+      "photoCount": 22,
+      "nearestMeters": 4.8,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:2466058572733021801",
+      "kind": "place",
+      "name": "Mission Pit Stop - 344 14th St.",
+      "category": "bathroom",
+      "photoCount": 19,
+      "nearestMeters": 30.2,
+      "geotagWithin25m": false,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:8304538138844523980",
+      "kind": "place",
+      "name": "St. Mary's Square - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 27.4,
+      "geotagWithin25m": false,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:3807932607898650381",
+      "kind": "place",
+      "name": "Mid-Market Pit Stop - U.N. Plaza (JCDecaux)",
+      "category": "bathroom",
+      "photoCount": 22,
+      "nearestMeters": 3.7,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:6867640155602763759",
+      "kind": "place",
+      "name": "Tenderloin Pit Stop - Eddy and Jones streets",
+      "category": "bathroom",
+      "photoCount": 22,
+      "nearestMeters": 5.6,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:6509048567539336556",
+      "kind": "place",
+      "name": "Boeddeker Clubhouse",
+      "category": "bathroom",
+      "photoCount": 22,
+      "nearestMeters": 36.8,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:4757979431748054379",
+      "kind": "place",
+      "name": "Collis P Huntington Park - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 21,
+      "nearestMeters": 12.5,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:7376495296883677357",
+      "kind": "place",
+      "name": "Salvation Army Headquarters",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 12.7,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:7629794751538283355",
+      "kind": "place",
+      "name": "Restrooms",
+      "category": "bathroom",
+      "photoCount": 22,
+      "nearestMeters": 29,
+      "geotagWithin25m": false,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:6293550563159303941",
+      "kind": "place",
+      "name": "Portsmouth Square - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 17.2,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:6002601376018621454",
+      "kind": "place",
+      "name": "Tenderloin Rec Center",
+      "category": "bathroom",
+      "photoCount": 19,
+      "nearestMeters": 47.3,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:527951557591090296",
+      "kind": "place",
+      "name": "Betty Ann Ong Rec Center - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 19.2,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:956935023348360657",
+      "kind": "place",
+      "name": "525 Golden Gate",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 14.1,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:5508388075150035682",
+      "kind": "place",
+      "name": "Restrooms",
+      "category": "bathroom",
+      "photoCount": 21,
+      "nearestMeters": 10.5,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:4556119655414275478",
+      "kind": "place",
+      "name": "Mission Playground - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 24.7,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:4227099170558271829",
+      "kind": "place",
+      "name": "Joseph L Alioto Performing Arts Piazza - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 9.6,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:833784527962744172",
+      "kind": "place",
+      "name": "Willie Woo Woo Wong Clubhouse",
+      "category": "bathroom",
+      "photoCount": 22,
+      "nearestMeters": 14.3,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:2747594747649710730",
+      "kind": "place",
+      "name": "Woh Hei Yuen Playground - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 36.7,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:8500730674190966276",
+      "kind": "place",
+      "name": "Willie Woo Woo Wong Playground - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 13.1,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:3464166636387661832",
+      "kind": "place",
+      "name": "Portsmouth Square - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 21,
+      "nearestMeters": 7.8,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:8170287419589099041",
+      "kind": "place",
+      "name": "Helen Wills Playground - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 15,
+      "nearestMeters": 40.6,
+      "geotagWithin25m": false,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:8671485529920848891",
+      "kind": "place",
+      "name": "Franklin Square - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 14,
+      "nearestMeters": 41.4,
+      "geotagWithin25m": false,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:1226175465277442641",
+      "kind": "place",
+      "name": "Mission Pit Stop - 16th and Mission streets (JCDecaux)",
+      "category": "bathroom",
+      "photoCount": 22,
+      "nearestMeters": 6.1,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:6335645547559891312",
+      "kind": "place",
+      "name": "Woh Hei Yuen Clubhouse",
+      "category": "bathroom",
+      "photoCount": 22,
+      "nearestMeters": 20.3,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:7551241608202316725",
+      "kind": "place",
+      "name": "Kid Power Park - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 50.8,
+      "geotagWithin25m": false,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:4120272628029297521",
+      "kind": "place",
+      "name": "Tenderloin Pit Stop - Eddy and Larkin streets",
+      "category": "bathroom",
+      "photoCount": 16,
+      "nearestMeters": 9.5,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:6602640275624901656",
+      "kind": "place",
+      "name": "Arriba Juntos",
+      "category": "water",
+      "photoCount": 19,
+      "nearestMeters": 13.2,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:5948336464039972921",
+      "kind": "place",
+      "name": "Tenderloin Rec Center - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 20,
+      "nearestMeters": 44.1,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:3769861877417491906",
+      "kind": "place",
+      "name": "SoMa Pit Stop - Victoria Manalo Draves Park (Rec Park)",
+      "category": "bathroom",
+      "photoCount": 14,
+      "nearestMeters": 71,
+      "geotagWithin25m": false,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:1048105456630639138",
+      "kind": "place",
+      "name": "Chinatown Branch Library",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 10.1,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:7825827599970401407",
+      "kind": "place",
+      "name": "McKinley Square - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 18,
+      "nearestMeters": 32.3,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:8224894015407532823",
+      "kind": "place",
+      "name": "Franklin Square - Garfield Children's Play Area Path",
+      "category": "water",
+      "photoCount": 15,
+      "nearestMeters": 21.8,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:3525545761948309492",
+      "kind": "place",
+      "name": "Betty Ann Ong Rec Center - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 19.2,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:2447204787546099701",
+      "kind": "place",
+      "name": "19th & Alabama",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 6,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:2181557672935071184",
+      "kind": "place",
+      "name": "Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 7,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:400838196920771509",
+      "kind": "place",
+      "name": "Civic Center Pit Stop - Grove and Larkin streets (JCDecaux)",
+      "category": "bathroom",
+      "photoCount": 22,
+      "nearestMeters": 5.1,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:1962399233225860428",
+      "kind": "place",
+      "name": "Union Square - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 21,
+      "nearestMeters": 5.5,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:8875665792169084226",
+      "kind": "place",
+      "name": "In Chan Kaajal Park - In Chan KaJaal Path Drinking fountain",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 42.9,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:6118301119217379991",
+      "kind": "place",
+      "name": "Betty Ann Ong Rec Center - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 11.3,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:7195330164682834754",
+      "kind": "place",
+      "name": "Mission Pit Stop - Franklin Square Park in the parking lot adjacent to 300 Hampshire St.",
+      "category": "bathroom",
+      "photoCount": 12,
+      "nearestMeters": 62.5,
+      "geotagWithin25m": false,
+      "sources": [
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:490680770581918428",
+      "kind": "place",
+      "name": "Mission Clubhouse",
+      "category": "bathroom",
+      "photoCount": 16,
+      "nearestMeters": 50.3,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:4028000144795477020",
+      "kind": "place",
+      "name": "Betty Ann On Rec Center",
+      "category": "bathroom",
+      "photoCount": 22,
+      "nearestMeters": 19.2,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:4276126179497062841",
+      "kind": "place",
+      "name": "Alioto Mini Park - Drinking Fountain",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 22.2,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:7043634281295152640",
+      "kind": "place",
+      "name": "In Chan Kaajal Park - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 20,
+      "nearestMeters": 6.7,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:8201030333236696668",
+      "kind": "place",
+      "name": "Victoria Manalo Draves Park - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 16,
+      "nearestMeters": 16.8,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:5076840125778629956",
+      "kind": "place",
+      "name": "Portsmouth Square Clubhouse",
+      "category": "bathroom",
+      "photoCount": 22,
+      "nearestMeters": 9.6,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:3955966375932038830",
+      "kind": "place",
+      "name": "Gene Friend Rec Center",
+      "category": "bathroom",
+      "photoCount": 15,
+      "nearestMeters": 21.9,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:5493916297522311485",
+      "kind": "place",
+      "name": "Restroom",
+      "category": "bathroom",
+      "photoCount": 14,
+      "nearestMeters": 73.9,
+      "geotagWithin25m": false,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:2185961860176799854",
+      "kind": "place",
+      "name": "Helen Wills Clubhouse",
+      "category": "bathroom",
+      "photoCount": 15,
+      "nearestMeters": 39.3,
+      "geotagWithin25m": false,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:1366325257993660288",
+      "kind": "place",
+      "name": "Turk & Hyde Mini Park - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 12.9,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:1455304753391163821",
+      "kind": "place",
+      "name": "Victoria Manalo Draves Park - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 15,
+      "nearestMeters": 49.3,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:553327191147343062",
+      "kind": "place",
+      "name": "Father Alfred Boeddeker Park - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 9.3,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:5411946156804078225",
+      "kind": "place",
+      "name": "Sgt. John Macaulay Park - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 19.5,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:994828838777974549",
+      "kind": "place",
+      "name": "Joseph L Alioto Performing Arts Piazza - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 5.7,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:2079827576808136748",
+      "kind": "place",
+      "name": "Mission Playground - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 17,
+      "nearestMeters": 50.3,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:3254791043349026437",
+      "kind": "place",
+      "name": "Margaret S Hayward Playground - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 14,
+      "nearestMeters": 16.8,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:1845459476210799267",
+      "kind": "place",
+      "name": "Margaret S Hayward Playground - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 14,
+      "nearestMeters": 6.8,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:5112131760554097764",
+      "kind": "place",
+      "name": "Hayward Clubhouse",
+      "category": "bathroom",
+      "photoCount": 14,
+      "nearestMeters": 34.5,
+      "geotagWithin25m": false,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:6413834034610510735",
+      "kind": "place",
+      "name": "Margaret S Hayward Playground - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 12,
+      "nearestMeters": 54.7,
+      "geotagWithin25m": false,
+      "sources": [
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:3187026663008254346",
+      "kind": "place",
+      "name": "Lafayette Park - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 16,
+      "nearestMeters": 19.3,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:6914552669529225689",
+      "kind": "place",
+      "name": "Mission Dolores South Restrooms",
+      "category": "bathroom",
+      "photoCount": 22,
+      "nearestMeters": 34,
+      "geotagWithin25m": false,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:5461726902635826407",
+      "kind": "place",
+      "name": "Margaret S Hayward Playground - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 13,
+      "nearestMeters": 15,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:698596689453154348",
+      "kind": "place",
+      "name": "Hayes Valley Playground - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 12,
+      "nearestMeters": 37.9,
+      "geotagWithin25m": false,
+      "sources": [
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:957720093381292626",
+      "kind": "place",
+      "name": "Patricia's Green in Hayes Valley - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 5.6,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:6447598677575871971",
+      "kind": "place",
+      "name": "Mission Dolores Park - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 10,
+      "nearestMeters": 32,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:4746390374045801674",
+      "kind": "place",
+      "name": "Mission Dolores Park - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 10,
+      "nearestMeters": 33.8,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:8274872809217283840",
+      "kind": "place",
+      "name": "Margaret S Hayward Playground - Hayward Path Drinking Fountain",
+      "category": "water",
+      "photoCount": 14,
+      "nearestMeters": 21.3,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:760719995364998060",
+      "kind": "place",
+      "name": "Pier 14",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 8,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:4010859251661602629",
+      "kind": "place",
+      "name": "Mechanics Plaza at Battery/Market",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 6.2,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:8705098067842375163",
+      "kind": "place",
+      "name": "Mariposa Park - Mariposa Drinking fountain",
+      "category": "water",
+      "photoCount": 16,
+      "nearestMeters": 64.8,
+      "geotagWithin25m": false,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:5798803553978306037",
+      "kind": "place",
+      "name": "Jackson Clubhouse",
+      "category": "bathroom",
+      "photoCount": 13,
+      "nearestMeters": 18.6,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:7227832692528728198",
+      "kind": "place",
+      "name": "Embarcadero Pit Stop - Embarcadero Plaza (JCDecaux)",
+      "category": "bathroom",
+      "photoCount": 21,
+      "nearestMeters": 6,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:5810037219590600417",
+      "kind": "place",
+      "name": "Ferry Buiding #2",
+      "category": "bathroom",
+      "photoCount": 22,
+      "nearestMeters": 3.4,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 2,
+      "missingCaptureDate": 1,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:3509381630537469465",
+      "kind": "place",
+      "name": "Guy Place Mini Park - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 29.5,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:4782384906586179379",
+      "kind": "place",
+      "name": "Potrero Branch Library",
+      "category": "water",
+      "photoCount": 17,
+      "nearestMeters": 6.9,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:7030273931982775170",
+      "kind": "place",
+      "name": "Ferry Building",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 3.4,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 2,
+      "missingCaptureDate": 1,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:770889568027918065",
+      "kind": "place",
+      "name": "Esprit Park - Bottle filling station",
+      "category": "water",
+      "photoCount": 13,
+      "nearestMeters": 23.9,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:8721462175988623013",
+      "kind": "place",
+      "name": "Jackson Playground - Drinking Fountain/Cooler",
+      "category": "water",
+      "photoCount": 13,
+      "nearestMeters": 31.4,
+      "geotagWithin25m": false,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:8224817024566265679",
+      "kind": "place",
+      "name": "Mission Bay Library",
+      "category": "water",
+      "photoCount": 22,
+      "nearestMeters": 6.5,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:1697454832649394634",
+      "kind": "place",
+      "name": "Mission Creek Pavilion",
+      "category": "bathroom",
+      "photoCount": 7,
+      "nearestMeters": 30.4,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:2480114164880190808",
+      "kind": "place",
+      "name": "Port of San Francisco",
+      "category": "water",
+      "photoCount": 21,
+      "nearestMeters": 4.5,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:4876547624839491143",
+      "kind": "place",
+      "name": "Mission Creek Maintenance Bldg",
+      "category": "bathroom",
+      "photoCount": 15,
+      "nearestMeters": 36.5,
+      "geotagWithin25m": false,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:3099629132427201795",
+      "kind": "place",
+      "name": "Esprit Park - Dog bowl fountain",
+      "category": "water",
+      "photoCount": 14,
+      "nearestMeters": 17,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:100-1st-st-100-1st-st-37-789100-122-397970",
+      "kind": "place",
+      "name": "100 1st St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 5.5,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 1,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:100-california-st-100-california-st-37-793580-122-397970",
+      "kind": "place",
+      "name": "100 California St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 33.9,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:100-pine-st-100-pine-st-37-792739-122-399159",
+      "kind": "place",
+      "name": "100 Pine St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 24.5,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:101-2nd-st-101-2nd-st-37-788030-122-399530",
+      "kind": "place",
+      "name": "101 2nd St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 18.3,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:101-california-st-101-california-street-37-793249-122-398000",
+      "kind": "place",
+      "name": "101 California St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 6.6,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:120-howard-st-120-howard-st-37-791070-122-393050",
+      "kind": "place",
+      "name": "120 Howard St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 32.6,
+      "geotagWithin25m": false,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:123-mission-st-123-mission-st-37-792190-122-394230",
+      "kind": "place",
+      "name": "123 Mission St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 12.9,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:135-main-st-135-main-st-37-791428-122-394112",
+      "kind": "place",
+      "name": "135 Main St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 24.5,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:14-fremont-st-14-fremont-st-37-790766-122-397889",
+      "kind": "place",
+      "name": "14 Fremont St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 34.9,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:150-california-st-150-california-st-37-793610-122-398640",
+      "kind": "place",
+      "name": "150 California St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 13.9,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:180-howard-st-180-howard-st-37-790734-122-392219",
+      "kind": "place",
+      "name": "180 Howard St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 25.2,
+      "geotagWithin25m": false,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:181-fremont-181-fremont-37-789785-122-395367",
+      "kind": "place",
+      "name": "181 Fremont",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 19.4,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:199-fremont-st-199-fremont-st-37-789670-122-394910",
+      "kind": "place",
+      "name": "199 Fremont St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 22.6,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:1-bush-street-1-bush-street-37-790981-122-400453",
+      "kind": "place",
+      "name": "1 Bush Street",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 9,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:1-california-st-1-california-st-37-793353-122-397284",
+      "kind": "place",
+      "name": "1 California St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 13.1,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:1-kearny-st-1-kearny-st-37-787840-122-403760",
+      "kind": "place",
+      "name": "1 Kearny St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 6.5,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:1-market-st-1-market-st-37-793000-122-393720",
+      "kind": "place",
+      "name": "1 Market St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 15.9,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:1-post-st-1-post-st-37-788623-122-402646",
+      "kind": "place",
+      "name": "1 Post St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 7.9,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:200-california-st-200-california-st-37-793470-122-398890",
+      "kind": "place",
+      "name": "200 California St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 1.7,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:201-mission-st-201-mission-st-37-790962-122-395161",
+      "kind": "place",
+      "name": "201 Mission St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 19.5,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:201-spear-st-201-spear-st-37-790945-122-391628",
+      "kind": "place",
+      "name": "201 Spear St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 27.8,
+      "geotagWithin25m": false,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:211-main-st-211-main-st-37-790397-122-392886",
+      "kind": "place",
+      "name": "211 Main St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 20,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:221-main-st-221-main-st-37-790154-122-392546",
+      "kind": "place",
+      "name": "221 Main St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 19.5,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:222-2nd-st-222-2nd-st-37-786380-122-398230",
+      "kind": "place",
+      "name": "222 2nd St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 9.3,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:235-second-st-235-second-st-37-786180-122-397210",
+      "kind": "place",
+      "name": "235 Second St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 16.2,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:250-howard-250-howard-37-790744-122-394009",
+      "kind": "place",
+      "name": "250 Howard",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 38.6,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:25-jessie-st-25-jessie-st-37-789612-122-398796",
+      "kind": "place",
+      "name": "25 Jessie St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 14.7,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 1,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:301-howard-st-301-howard-st-37-789685-122-394267",
+      "kind": "place",
+      "name": "301 Howard St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 18.3,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:333-market-st-333-market-st-37-791754-122-397791",
+      "kind": "place",
+      "name": "333 Market St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 4.4,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:343-sansome-343-sansome-st-37-793740-122-401460",
+      "kind": "place",
+      "name": "343 Sansome",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 36.2,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:345-california-st-a-345-california-st-37-793060-122-400460",
+      "kind": "place",
+      "name": "345 California St - A",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 24,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:345-california-st-east-b-345-california-st-37-792860-122-400050",
+      "kind": "place",
+      "name": "345 California St - East B",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 9.3,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:345-california-st-west-c-345-california-st-37-792630-122-400910",
+      "kind": "place",
+      "name": "345 California St - West C",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 12.7,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:350-bush-st-350-bush-st-37-791833-122-404542",
+      "kind": "place",
+      "name": "350 Bush St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 14.1,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:350-bush-st-350-bush-st-37-791110-122-403371",
+      "kind": "place",
+      "name": "350 Bush St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 8.7,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:350-bush-st-350-bush-st-37-791592-122-403406",
+      "kind": "place",
+      "name": "350 Bush St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 32.9,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:350-mission-st-350-mission-st-37-791000-122-396685",
+      "kind": "place",
+      "name": "350 Mission St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 11.7,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:425-market-st-425-market-st-37-791112-122-398510",
+      "kind": "place",
+      "name": "425 Market St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 26.8,
+      "geotagWithin25m": false,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:444-market-st-444-market-st-37-791674-122-398682",
+      "kind": "place",
+      "name": "444 Market  St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 9.7,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:456-montomery-st-456-montgomery-st-37-793640-122-402797",
+      "kind": "place",
+      "name": "456 Montomery St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 17.1,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:49-stevenson-st-49-stevenson-st-37-789930-122-399380",
+      "kind": "place",
+      "name": "49 Stevenson St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 47.7,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:50-beale-st-50-beale-st-37-791603-122-396916",
+      "kind": "place",
+      "name": "50 Beale St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 5.2,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:50-california-st-50-california-st-37-793807-122-397531",
+      "kind": "place",
+      "name": "50 California St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 7.7,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:525-market-st-525-market-st-37-790343-122-399737",
+      "kind": "place",
+      "name": "525 Market St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 8.5,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:555-557-market-st-555-557-market-st-37-789757-122-400158",
+      "kind": "place",
+      "name": "555/557 Market St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 15.2,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:555-california-st-555-california-st-37-792460-122-403951",
+      "kind": "place",
+      "name": "555 California St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 3.1,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:555-mission-st-555-mission-st-37-788400-122-398910",
+      "kind": "place",
+      "name": "555 Mission St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 8.7,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:55-second-st-a-55-second-st-37-789000-122-400283",
+      "kind": "place",
+      "name": "55 Second St - A",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 41.8,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:55-second-st-b-55-second-st-37-788950-122-400110",
+      "kind": "place",
+      "name": "55 Second St - B",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 34,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:55-second-st-c-55-second-st-37-789000-122-400283",
+      "kind": "place",
+      "name": "55 Second St - C",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 41.8,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:560-mission-st-560-mission-st-37-788920-122-399080",
+      "kind": "place",
+      "name": "560 Mission St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 12.4,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:595-market-st-595-market-st-37-789002-122-400727",
+      "kind": "place",
+      "name": "595 Market St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 28.7,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:600-california-st-600-california-st-37-792770-122-404870",
+      "kind": "place",
+      "name": "600 California St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 26.2,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:611-folsom-st-611-folsom-st-37-785168-122-396731",
+      "kind": "place",
+      "name": "611 Folsom St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 13.5,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:650-california-st-650-california-st-37-793050-122-405200",
+      "kind": "place",
+      "name": "650 California St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 24.3,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:71-stevenson-st-71-stevenson-st-37-789024-122-399783",
+      "kind": "place",
+      "name": "71 Stevenson St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 51.9,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:77-beale-st-77-beale-st-37-791737-122-396226",
+      "kind": "place",
+      "name": "77 Beale St",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 36.7,
+      "geotagWithin25m": false,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:77-van-ness-ave-77-van-ness-ave-37-776130-122-419710",
+      "kind": "place",
+      "name": "77 Van Ness Ave",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 22.7,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:citygroup-center-1-sansome-st-37-790480-122-400798",
+      "kind": "place",
+      "name": "Citygroup Center",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 8.6,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:commercial-street-235-pine-entitlement-235-pine-st-37-794390-122",
+      "kind": "place",
+      "name": "Commercial Street (235 Pine Entitlement)",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 10.2,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:crocker-galleria-165-sutter-st-37-789275-122-402821",
+      "kind": "place",
+      "name": "Crocker Galleria",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 10.3,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:embarcadero-center-west-1-2-3-1-5-embarcadero-center-37-794460-1",
+      "kind": "place",
+      "name": "Embarcadero Center West 1, 2, & 3",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 17.2,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:empire-park-642-commercial-st-37-794280-122-403840",
+      "kind": "place",
+      "name": "Empire Park",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 14.6,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:foundry-square-ne-400-howard-st-37-788800-122-396000",
+      "kind": "place",
+      "name": "Foundry Square NE",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 41.6,
+      "geotagWithin25m": false,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:foundry-square-nw-500-howard-st-37-788540-122-396310",
+      "kind": "place",
+      "name": "Foundry Square NW",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 25,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:foundry-square-se-405-howard-st-37-788520-122-395660",
+      "kind": "place",
+      "name": "Foundry Square SE",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 12.2,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:foundry-square-sw-indoor-505-525-howard-st-200-1st-st-37-788200-",
+      "kind": "place",
+      "name": "Foundry Square SW (indoor)",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 24.1,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:foundry-square-sw-outdoor-505-525-howard-st-200-1st-st-37-788200",
+      "kind": "place",
+      "name": "Foundry Square SW (outdoor)",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 24.1,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:gap-building-2-folsom-st-37-791230-122-391212",
+      "kind": "place",
+      "name": "Gap Building",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 41.2,
+      "geotagWithin25m": false,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:golden-gate-university-536-mission-st-37-789151-122-398681",
+      "kind": "place",
+      "name": "Golden Gate University",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 20.2,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:hampton-inn-942-mission-street-37-782195-122-407839",
+      "kind": "place",
+      "name": "Hampton Inn",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 18.8,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:marathon-plaza-303-second-st-37-785220-122-395700",
+      "kind": "place",
+      "name": "Marathon Plaza",
+      "category": "popos",
+      "photoCount": 20,
+      "nearestMeters": 19,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:marriott-courtyard-a-starbucks-299-2nd-st-37-785770-122-396840",
+      "kind": "place",
+      "name": "Marriott Courtyard - A (Starbucks)",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 7.1,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:marriott-courtyard-b-starbucks-299-2nd-st-37-785760-122-396680",
+      "kind": "place",
+      "name": "Marriott Courtyard - B (Starbucks)",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 15.7,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:marriott-courtyard-c-299-2nd-st-37-786110-122-396690",
+      "kind": "place",
+      "name": "Marriott Courtyard - C",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 13.1,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:millenium-tower-plaza-301-mission-st-37-790520-122-396560",
+      "kind": "place",
+      "name": "Millenium Tower Plaza",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 13.2,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:redwood-park-535-washington-st-37-795052-122-402168",
+      "kind": "place",
+      "name": "Redwood Park",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 7.2,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:rincon-center-121-spear-st-37-792080-122-392590",
+      "kind": "place",
+      "name": "Rincon Center",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 26.8,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:spear-street-plaza-160-spear-st-37-791547-122-393371",
+      "kind": "place",
+      "name": "Spear Street Plaza",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 26.5,
+      "geotagWithin25m": false,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:trinity-alley-333-bush-st-37-790618-122-402717",
+      "kind": "place",
+      "name": "Trinity Alley",
+      "category": "popos",
+      "photoCount": 22,
+      "nearestMeters": 19,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:sfgov:popos:westfield-sky-terrace-wesfield-center-mall-845-market-st-37-7847",
+      "kind": "place",
+      "name": "Westfield Sky Terrace (Wesfield Center Mall)",
+      "category": "popos",
+      "photoCount": 16,
+      "nearestMeters": 7.3,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:curated:glide-daily-free-meals",
+      "kind": "place",
+      "name": "GLIDE Daily Free Meals",
+      "category": "food",
+      "photoCount": 22,
+      "nearestMeters": 27.7,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:curated:st-anthonys-dining-room",
+      "kind": "place",
+      "name": "St. Anthony's Dining Room",
+      "category": "food",
+      "photoCount": 22,
+      "nearestMeters": 14.4,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:curated:curry-senior-center",
+      "kind": "place",
+      "name": "Curry Senior Center",
+      "category": "food",
+      "photoCount": 22,
+      "nearestMeters": 46.1,
+      "geotagWithin25m": false,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:curated:sfpl-main-library",
+      "kind": "place",
+      "name": "San Francisco Public Library — Main Library",
+      "category": "civic",
+      "photoCount": 21,
+      "nearestMeters": 7.9,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:curated:hospitality-house-self-help",
+      "kind": "place",
+      "name": "Hospitality House — Tenderloin Self-Help Center",
+      "category": "services",
+      "photoCount": 15,
+      "nearestMeters": 38.8,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:curated:hospitality-house-shelter",
+      "kind": "place",
+      "name": "Hospitality House Shelter Program",
+      "category": "shelter",
+      "photoCount": 15,
+      "nearestMeters": 38.8,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:curated:hyde-hospital-er",
+      "kind": "place",
+      "name": "UCSF Health Hyde Hospital — Emergency Department",
+      "category": "medical",
+      "photoCount": 13,
+      "nearestMeters": 38.5,
+      "geotagWithin25m": false,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:curated:hospitality-house-community-building",
+      "kind": "place",
+      "name": "Hospitality House — Community Building Program",
+      "category": "services",
+      "photoCount": 16,
+      "nearestMeters": 24.3,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:curated:phc-every-day-connect",
+      "kind": "place",
+      "name": "Project Homeless Connect — Every Day Connect",
+      "category": "comms",
+      "photoCount": 22,
+      "nearestMeters": 15.3,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:curated:compass-family-services-hub",
+      "kind": "place",
+      "name": "Compass Family Services — 37 Grove Street hub",
+      "category": "comms",
+      "photoCount": 22,
+      "nearestMeters": 8.3,
+      "geotagWithin25m": true,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:curated:maria-x-martinez-health-resource-center",
+      "kind": "place",
+      "name": "Maria X Martinez Health Resource Center",
+      "category": "medical",
+      "photoCount": 18,
+      "nearestMeters": 16.1,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:curated:healthright360-street-medicine",
+      "kind": "place",
+      "name": "HealthRIGHT 360 street medicine — Monday stop",
+      "category": "medical",
+      "photoCount": 13,
+      "nearestMeters": 38.4,
+      "geotagWithin25m": false,
+      "sources": [
+        "kartaview",
+        "wikimedia_commons"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    },
+    {
+      "id": "place:curated:sfpl-chinatown-branch",
+      "kind": "place",
+      "name": "Chinatown / Him Mark Lai Branch Library",
+      "category": "tech",
+      "photoCount": 22,
+      "nearestMeters": 21.9,
+      "geotagWithin25m": true,
+      "sources": [
+        "wikimedia_commons",
+        "kartaview"
+      ],
+      "missingAuthor": 0,
+      "missingCaptureDate": 0,
+      "skippedNoLicense": 0,
+      "failures": []
+    }
+  ]
 }

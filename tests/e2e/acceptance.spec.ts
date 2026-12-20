@@ -156,14 +156,22 @@ test.describe('Scenario E — record and edit a private fieldnote', () => {
     const textarea = page.getByLabel(/What did you see/);
     await textarea.fill(`${noteText} Rechecked later.`);
     await page.getByRole('button', { name: 'Save changes' }).click();
-    await expect(page.getByText(/Rechecked later/).first()).toBeVisible();
+    // Wait for the list card, not the textarea: the edit write must finish
+    // before the reload below, or the reload can interrupt it.
+    await expect(page.locator('.note-card').getByText(/Rechecked later/).first()).toBeVisible();
 
     await page.reload();
     await openFieldnotes(page, testInfo.project.name);
-    await expect(page.getByText(/Rechecked later/).first()).toBeVisible();
+    await expect(page.locator('.note-card').getByText(/Rechecked later/).first()).toBeVisible();
 
-    // Nothing was POSTed anywhere: the note stayed on the device.
-    expect(requests.filter((r) => !r.startsWith('GET'))).toEqual([]);
+    // Nothing user-entered was posted anywhere: the note stayed on the device.
+    // KartaView's nearby-photos search is a read-only metadata lookup that uses
+    // POST, so it is not a write and is excluded here.
+    const writes = requests.filter(
+      (r) => !r.startsWith('GET') && !r.startsWith('POST https://api.kartaview.org/'),
+    );
+    expect(writes).toEqual([]);
+    expect(requests.filter((r) => r.includes(noteText))).toEqual([]);
   });
 });
 

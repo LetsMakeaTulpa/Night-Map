@@ -8,7 +8,7 @@ import { geocodePhoton, GeocodeError } from '../../services/geocoding';
 import { formatDistance } from '../../domain/geo';
 import { freshCheckCount, isFreshCheck, latestPlaceChecks, SURVEY_CHECK_DAYS } from '../../domain/survey';
 import { formatDate } from '../../domain/status';
-import { EmptyState, EvidencePill, PathIcon, useOnline } from '../ui';
+import { EmptyState, EvidencePill, PathIcon, useDesktop, useOnline } from '../ui';
 import { CATEGORY_BY_ID } from '../../domain/categories';
 import { isQuickViewActive, quickViewPatch, type QuickViewId } from '../../domain/discovery-presets';
 import { requestSurveyFlyTo } from '../../map/survey-flyto';
@@ -24,6 +24,7 @@ export function SearchBar({ autoFocus = false, onNavigate }: { autoFocus?: boole
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const online = useOnline();
+  const desktop = useDesktop();
 
   const localHits = useMemo(
     () => (query.trim().length >= 2 ? searchLocal(query, dataset.data) : []),
@@ -48,10 +49,14 @@ export function SearchBar({ autoFocus = false, onNavigate }: { autoFocus?: boole
     setActiveIndex(0);
     if (hit.placeId) {
       actions.selectPlace(hit.placeId);
+      // The phone sheet only shows a dossier in the map workspace. A search
+      // launched from Routes or Buildings must still open the selected record.
+      if (!desktop) actions.setWorkspace('map');
       actions.setSheet('peek');
       onNavigate?.();
     } else {
       actions.selectExternal({ label: hit.title, detail: hit.subtitle, coordinates: hit.coordinates });
+      if (!desktop) actions.setWorkspace('map');
       actions.setSheet('peek');
       onNavigate?.();
       actions.notify(`${hit.title} — map moved. This lookup has no verified resource record.`);

@@ -1,53 +1,58 @@
-# Night Map — deployment and rollback
+# Deployment
 
-**Status date:** 2026-12-18
-**Current state:** the app is a static site. No deployment is configured on this release branch and no public URL exists. The roadmap notes a planned Cloudflare Pages workflow, but no Pages project or repository secrets have been set up, so it has not been run.
+## Build and preview locally
 
-## What gets deployed
-
-`npm run build` produces `dist/`:
-
-| Output | Built by | Notes |
-| --- | --- | --- |
-| `dist/index.html`, `dist/assets/*` | Vite | single JS bundle (~2 MB minified, ~470 KB gzip) and CSS |
-| `dist/sw.js` | `node scripts/build-sw.mjs` | precache list built from the files above |
-| `dist/basemap/roads/` | `node scripts/build-road-tiles.mjs` (prebuild) | 55 vector tiles, 305 KB |
-| `public/` contents copied as-is | Vite | basemap, buildings (8 MB), terrain (3.4 MB), incidents, fonts, manifest, icons |
-
-There are no runtime environment variables required to run the build. `VITE_MAPILLARY_TOKEN` is optional; if set at build time it is inlined into the bundle and is therefore public — only a client token belongs there.
-
-## Install and run locally
+Requires Node.js 22+ and npm.
 
 ```bash
 npm ci
-npm run dev        # Vite dev server; the dev server allows the sandbox preview host
-npm run build      # typecheck + production bundle + service worker
-npm run preview    # serve dist/ on http://localhost:4173
+npm run dev            # http://localhost:3000 (no service worker)
+npm run build          # typecheck, Vite bundle, dist/sw.js
+npm run preview        # serves dist on port 3000
 ```
 
-Node 22 is required (MapLibre dependency tree and CI both use Node 22).
+The app is a static SPA in `dist/`. Server-side routing must return `index.html`
+for non-file paths.
 
-## CI
+## Current deployment state
 
-`.github/workflows/ci.yml` runs on every push and pull request: `npm ci`, incident snapshot validation, typecheck, unit tests, production build, `npx playwright install --with-deps chromium`, then `npm run test:e2e` (desktop 1440×900 and mobile Pixel 7 projects). Browser diagnostics are uploaded as an artifact.
+- No public deployment is verified for this branch.
+- `.github/workflows/nightly-data.yml` contains a Cloudflare Pages Direct Upload
+  step using `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID` and optional
+  `CLOUDFLARE_PAGES_PROJECT`. Those secrets/project are not confirmed configured.
+- The workflow runs nightly data refresh, tests, build, uploads `dist` as an
+  artifact, and deploys when secrets exist.
 
-## Planned hosting (not configured)
+## Publishing steps
 
-Cloudflare Pages, direct upload from `dist/`. Required repository secrets if that path is used: `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`. Free-tier limits and the Pages project name must be recorded here once a project exists.
-
-Recommended steps before the first public preview:
-
-1. Create the Pages project and add the secrets above.
-2. Add a `_headers` file with a Content-Security-Policy matching `docs/SECURITY.md` and `Cache-Control: no-cache` for `sw.js`.
-3. Deploy from the release branch and run a smoke test: open `/`, open a place dossier, confirm the photo card loads an image, toggle 3D buildings and tilt, search a street, plan a route, go offline and reload, install as PWA.
-4. Record the production URL and the deploy commit here.
+1. Confirm CI passes on `release/ship-readiness-2026-12-18`.
+2. Create the Direct Upload Pages project once:
+   `npx wrangler pages project create night-map --production-branch=main`
+3. Add `CLOUDFLARE_API_TOKEN` (Account → Cloudflare Pages → Edit) and
+   `CLOUDFLARE_ACCOUNT_ID` as repository secrets.
+4. Run the nightly workflow manually; a manual run from a non-default branch
+   deploys a preview, not production.
+5. Smoke test the deployed URL: app shell loads, map renders, search and dossier
+   open, photo card shows source and attribution, offline reload works after first
+   load.
+6. Do not merge or deploy without owner authorization.
 
 ## Rollback
 
-Because the site is static, rollback is a redeploy of the previous known-good `dist/` (Cloudflare Pages keeps previous deployments and can promote the prior one). The repository side is `git revert` of the offending commit on the release branch. No database migration exists, so there is no data rollback step. Local user data (IndexedDB) is tied to the origin and survives redeploys; a change to storage schema must therefore stay backward compatible or migrate on read.
+- Cloudflare Pages keeps earlier deployments: use the dashboard to promote the
+  last known-good deployment, or re-run the workflow from that commit.
+- The service worker cache is versioned; an older shell is replaced on activation
+  while the stable tile cache is kept.
+- Data snapshots are in version control (`public/incidents`, `src/data`), so a
+  deployment can be reverted with Git.
 
-## Backup and recovery
+## Required external services
 
-- Source: GitHub repository `LetsMakeaTulpa/Night-Map`.
-- Data: regenerated from public sources via `npm run data:*`; the original downloaded extracts are kept under `scripts/.cache/` when present.
-- There is no server database to back up yet.
+| Service | Required? | Failure behavior |
+| --- | --- | --- |
+| Static host / CDN | Yes | App unavailable |
+| FOSSGIS OSRM demo | For street routes | Shows straight-line distance and says it does not follow streets |
+| Photon | Only for external address lookup | Inline error, local search still works |
+| KartaView / Wikimedia Commons | For dossier photos | Card shows which source failed or an honest empty state |
+| Mapillary | Optional token | Setup panel, no request without token |
+| Esri imagery | Optional toggle | Layer unavailable |

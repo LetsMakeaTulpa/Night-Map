@@ -1,44 +1,38 @@
 # Photo coverage audit
 
-Generated: 2026-12-20 by `node scripts/audit-photo-coverage.mjs`.
+Generated 2026-12-19T00:05:40.842Z by `npm run data:photo-coverage` for 181 installed locations.
 
-Sources checked for every installed place: KartaView nearby street-level frames (radius 100 m) and geotagged Wikimedia Commons files (radius 120 m). A "close match" means the image was geotagged within 30 m of the place; it still does not prove the frame shows that exact property.
+**What "at this point" means here:** the photo geotag is within 25 m of the location. It is a
+location match, not visual confirmation that the photo shows the exact building or place. No
+source can prove that automatically, and the app never labels a photo as an exact photograph.
 
-## Totals
+## Coverage
 
-| Measure | Count | Share of measured |
+| Measure | Locations | Share |
 | --- | ---: | ---: |
-| Installed places with usable coordinates | 181 | — |
-| Places measured | 181 | 100.0% of installed |
-| At least one photo (close or nearby) | 181 | 100.0% |
-| Close match (≤ 30 m, any source) | 128 | 70.7% |
-| Nearby imagery only (> 30 m) | 53 | 29.3% |
-| No photo found | 0 | 0.0% |
+| Any public image within the search radius | 181 | 100% |
+| At least one geotag within 25 m | 124 | 68.5% |
+| Only nearby imagery (none within 25 m) | 57 | 31.5% |
+| No imagery found | 0 | 0% |
 
-## Source distribution
+Search radius: KartaView 100 m, Wikimedia Commons 120 m.
+Locations with a failed source request: 0.
 
-| Source | Places with a photo | Empty | Request errors | Metadata gaps |
-| --- | ---: | ---: | ---: | --- |
-| KartaView | 178 | 3 | 0 | Contributor name is not published for every frame |
-| Wikimedia Commons | 167 | 3 | 11 | 4 of 1448 files without creator, 0 without licence |
+## Sources and metadata
 
-## By category
+| Measure | Count |
+| --- | ---: |
+| Images found | 3657 |
+| KartaView images | 2126 |
+| Wikimedia Commons images | 1531 |
+| Images with no author stated | 4 |
+| Images with no licence stated | 0 |
+| Images with no capture date stated | 4 |
+| Commons files skipped for missing licence | 0 |
 
-| Category | Measured | Any photo | Close match | No photo |
-| --- | ---: | ---: | ---: | ---: |
-| popos | 81 | 81 | 62 | 0 |
-| water | 57 | 57 | 40 | 0 |
-| bathroom | 30 | 30 | 18 | 0 |
-| food | 3 | 3 | 2 | 0 |
-| medical | 3 | 3 | 1 | 0 |
-| services | 2 | 2 | 1 | 0 |
-| comms | 2 | 2 | 2 | 0 |
-| civic | 1 | 1 | 1 | 0 |
-| shelter | 1 | 1 | 0 | 0 |
-| tech | 1 | 1 | 1 | 0 |
+## Limits
 
-## What this audit does not claim
-
-- A photo in range is not proof that the frame shows the selected place.
-- Crowd-sourced coverage changes over time; this is a snapshot.
-- Mapillary is not included because it needs a user-supplied token.
+- Coverage is crowd-sourced and uneven; a missing photo is not evidence that a place is gone.
+- A geotag can be misplaced, and a frame can show a neighbouring frontage or a different year.
+- Wikimedia Commons search is limited to geotagged files in the File namespace.
+- This audit measures image existence, not whether a photo is useful or current.

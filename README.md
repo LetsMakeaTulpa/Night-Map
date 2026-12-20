@@ -39,9 +39,9 @@ exercise offline behavior.
 ### Tests
 
 ```bash
-npm test             # 165 unit tests across 26 files (hours, status, verification, cost/friction and disclosure rules, terrain/building and incident rules, building-registry rules, routing, selectors, presence/messages, data)
+npm test             # 179 unit tests across 27 files (hours, status, verification, cost/friction and disclosure rules, terrain/building and incident rules, building-registry rules, routing, selectors, presence/messages, photos, data)
 npx playwright install chromium
-npm run test:e2e    # 47 tests across 7 specs (desktop + mobile)
+npm run test:e2e    # 50 tests across 7 specs (desktop + mobile; CI on ceacb77: 46 passed, 4 skipped)
 ```
 
 The offline scenario runs against a real service worker and is skipped unless a
@@ -68,6 +68,7 @@ npm run data:sfgov -- --refresh # bypass cached API responses and fetch fresh Ci
 npm run data:build     # normalise, validate and write places/resources/sources
 npm run data:access    # geocode the hand-checked access records → src/data/access.json
 npm run data:validate:incidents # validate the civic snapshot privacy/geometry boundary
+npm run data:photo-coverage      # audit public photo coverage across installed places → docs/PHOTO_COVERAGE.md
 ```
 
 The published dispatched-call and 311 snapshots are refreshed by GitHub Actions
@@ -102,7 +103,7 @@ simplification or the height rules needs no network.
 
 ## What is in the release
 
-- **176 places / 177 resources** in the core footprint: water points, public
+- **181 places / 183 resources** in the core footprint (176 bundled places plus 5 hand-checked access places; 177 bundled resources plus 6 access resources): water points, public
   restrooms, meal providers, service centers, shelter and civic facilities, 81
   POPOS records, and hand-checked access records across medical, mail, phone and
   device services; plus **605 Muni stops**.
@@ -138,7 +139,8 @@ simplification or the height rules needs no network.
 - Nearby list with walking distance, filters, alternatives, and a source/age chip
   on every row.
 - Walking routes from the FOSSGIS OSRM demo, with multiple stops, reordering,
-  saved routes, and an honest failure state (straight-line distance only).
+  selectable alternatives, reopenable saved routes, a saved-place start picker,
+  and an honest failure state (straight-line distance only).
 - Private field notes with optional photo, drafts, edit/delete, and local-only
   storage in IndexedDB. No publish action exists in this release.
 - **Private, location-locked messages.** Compose only in the Messages workspace —
@@ -187,6 +189,39 @@ simplification or the height rules needs no network.
   and building tiles are deliberately *not* installed up front: each one is cached
   the first time it is fetched, so the first 3D view costs about 1.4 MB of terrain
   plus 0.4–0.7 MB per building tile on the current view.
+
+## Location dossiers and photography
+
+Every place, external address/street result and building parcel opens a dossier.
+An external street or geocoder result opens its own inspector marked **Not a
+verified resource record**: it carries coordinates, a route action, a private-note
+action, an OpenStreetMap link and nearby public imagery, but no hours, access,
+eligibility or occupancy claims.
+
+Each dossier card merges two keyless public photo sources:
+
+- **KartaView** nearby street-level images within 100 m (CC BY-SA; contributor and
+  KartaView terms link shown when the API supplies them). Images load through
+  KartaView's public CDN proxy; the dead `storageN.openstreetcam.org` hosts are no
+  longer used.
+- **Wikimedia Commons** geotagged image files within 120 m in the File namespace.
+  Only files with a stated licence are shown; each card links the file page, the
+  author and the licence where supplied.
+
+The card shows source filter chips, capture date when stated, distance, author,
+licence and the source page. A geotag within 25 m is labelled **geotag at this
+point** with the caveat that it is not proof the photo shows the exact place;
+anything farther is labelled **nearby** and may show a neighbouring frontage. One
+source failing never hides the other; the card names the source that could not be
+checked.
+
+`npm run data:photo-coverage` audited all **181 installed places** on 2026-12-19:
+181/181 (100%) had at least one public image within the search radius, 124/181
+(68.5%) had a geotag within 25 m (a location match, not verified depiction),
+57/181 (31.5%) had only nearby imagery and 0 had none. 3,657 images were found
+(KartaView 2,126; Wikimedia Commons 1,531); 4 lacked an author and 4 lacked a
+capture date. Full results: `docs/PHOTO_COVERAGE.md` and
+`docs/photo-coverage.json`. Building dossiers are not in this audit yet.
 
 ## Building registry
 
@@ -276,6 +311,8 @@ of this is per-device: nothing is uploaded, and no second reviewer can see it.
 | [DataSF: 311 Cases](https://data.sf.gov/d/vw6y-z8j6) | 311 service requests, 7-day window, capped per service type | PDDL 1.0 |
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | Streets, parks, rail, coastline | ODbL 1.0 |
 | [OpenStreetMap building footprints](https://www.openstreetmap.org/copyright) | 3D building geometry, `height`, `building:levels`, `min_height` | ODbL 1.0 |
+| [KartaView](https://kartaview.org/) | Nearby street-level photos on dossiers | CC BY-SA; KartaView terms |
+| [Wikimedia Commons](https://commons.wikimedia.org/) | Geotagged photos on dossiers | Each file's stated licence (for example CC BY-SA 4.0) |
 | [DataSF: DBI Complaints](https://data.sfgov.org/d/gm2e-bten) | Vacancy/dereliction complaints, joined on block/lot | PDDL 1.0 |
 | [DataSF: DBI Building Permits](https://data.sfgov.org/d/i98e-djp9) | Parcel points, permit history, demolition and construction records | PDDL 1.0 |
 | [DataSF: Notices of Violation](https://data.sfgov.org/d/nbtm-fbw5) | Notice items, the independent second record beside a complaint | PDDL 1.0 |
@@ -379,6 +416,12 @@ enrolment address is published anywhere Night Map could verify.
   2022, and only three rows of each kind travel with a dossier. There is no server-side
   messaging or geocache system: private messages are self-addressed, location-locked notes
   on this device, not messages delivered to another person or moderated by anyone else.
+- **Photography coverage is measured, not universal exact coverage.** KartaView and
+  Wikimedia Commons are crowd-sourced; a geotag records where the camera was, not
+  what the frame shows. 68.5% of installed places had a geotag within 25 m in the
+  2026-12-19 audit; the rest had only nearby imagery. Photos may be years old, a
+  missing author or capture date is stated as unknown, and building dossiers have
+  not been audited.
 - Terrain is a coarse model (~7 m per pixel) drawn at **true vertical scale (×1, no
   exaggeration)**. It shows landform, not kerbs, stairs, retaining walls or whether a
   slope is walkable; a coarse elevation model is not a slope survey.
@@ -387,8 +430,9 @@ enrolment address is published anywhere Night Map could verify.
   extracted, and a height says nothing about entrances, accessibility or ground-floor
   use. On extreme terrain the coarse DEM can also place a footprint a metre or two
   off its true elevation.
-- The production JS bundle is a single ~3.6 MB chunk because MapLibre and the
-  dataset are bundled for offline use. It is cached after first load.
+- The production JS bundle is a single ~2.0 MB chunk (about 473 kB gzip)
+  because MapLibre and the dataset are bundled for offline use. It is cached after
+  first load.
 
 ## Structure
 
@@ -397,13 +441,14 @@ src/
   domain/      types, zod schemas, hours/status logic, geo helpers
   data/        validated dataset, basemap layers, source records
   map/         MapLibre style, marker sprites, 3D building tiles, map component
-  services/    routing, geocoding, search, IndexedDB storage, photo processing
+  services/    routing, geocoding, search, IndexedDB storage, photo processing,
+               KartaView, Wikimedia Commons and unified location photos
   state/       store, filters, selectors
     features/     map shell, place inspector, nearby, buildings, routes, fieldnotes,
                library, review queue, layers, settings
   styles/      base tokens and panel/mobile layout
 scripts/       basemap/SF open-data imports, elevation + building extracts, dataset
-               builder, access-record geocoder, service worker
+               builder, access-record geocoder, photo coverage audit, service worker
 scripts/inputs/ hand-checked access records: addresses plus the page each fact came from
 scripts/lib/   pure build helpers shared with the unit tests
 tests/e2e/     Playwright acceptance scenarios

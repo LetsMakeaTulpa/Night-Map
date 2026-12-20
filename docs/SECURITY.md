@@ -1,52 +1,52 @@
-# Night Map — security and threat model
+# Security
 
-**Status date:** 2026-12-18
+## Current posture
 
-## Current architecture in one line
+This release has **no accounts, no server and no network writes**. All user content
+stays in the browser's IndexedDB. Security work here therefore covers client
+integrity, data minimisation and honest boundaries — not a hosted backend that does
+not exist yet.
 
-A static, client-only Progressive Web App with no accounts, no server-side data and no user-to-user features. This removes whole classes of risk (account takeover, server breach, insider access, private message exposure) and leaves a smaller set that the app must handle itself.
+## Secrets and credentials
 
-## Assets
+- No API keys are committed. `.env.local` is ignored; `.env.example` lists only
+  `VITE_MAPILLARY_TOKEN`.
+- The Mapillary client token is optional and read at runtime from the environment
+  or `localStorage` for that browser only.
+- Any future shared-deployment model key must live on a server-side proxy, never in
+  a `VITE_*` variable or the client bundle.
+- CI secrets (Cloudflare deploy) are stored only in GitHub repository secrets.
 
-| Asset | Where it lives | Current exposure |
-| --- | --- | --- |
-| Private field notes, photos, messages | Browser IndexedDB (origin-scoped) | Readable by anyone with access to the profile/device; deleted with site data |
-| Correction reports, overrides, change log | Browser IndexedDB | Same |
-| Location fixes | In-memory React state only | Lost on reload; never persisted by Night Map |
-| Mapillary client token (optional) | `localStorage` or build env `VITE_MAPILLARY_TOKEN` | Public client credential by Mapillary's design; still a secret from source control |
-| Bundled datasets | Static files | Public |
+## Client-side controls
 
-## Threat model and current controls
+- Photo uploads are re-encoded through a canvas before storage, which drops EXIF,
+  GPS, device and timestamp metadata.
+- Private observations, messages and photos are excluded from map layers unless
+  the user turns on the relevant layer.
+- Location is opt-in per action; there is no background watch except the explicit
+  GPS lock, which stops when switched off or the map is dragged.
+- Reported-activity snapshots discard addresses, free text, intersection names and
+  person-describing categories, and keep about 40 m of position.
+- The service worker caches app assets and selected data; it does not cache
+  private IndexedDB content to disk beyond the browser's own storage.
 
-| Threat | Current control | Residual risk |
-| --- | --- | --- |
-| Account takeover | No accounts exist | Becomes critical when auth is added (Track F) |
-| Stalking / doxxing via app data | No public profiles, no public location history, no publish action; GPS fix in memory only | A person with the unlocked device can read local notes |
-| Harassment / impersonation | No user-to-user channel | Must be designed with messaging/moderation |
-| Malicious file upload | Uploads are not implemented. Field photos are decoded by the browser and re-encoded, dropping metadata | Any upload feature needs MIME and signature validation, size limits, scanning, private storage, metadata stripping |
-| Spam / fake reports | Reports are local only; deduplicated and structure-checked; never published | No cross-user spam surface yet |
-| API key leakage | The only optional key (Mapillary) is user-supplied or from build env, never committed. No other keys exist | Do not add build-time secrets that are meant to be private: Vite inlines `VITE_*` values into the bundle |
-| Data scraping | Bundled data is public and intentionally open; personal data is absent | None material |
-| Unauthorised third-party access | Only public, keyless endpoints are called; no credentials attached | Rate limits apply (KartaView) |
-| Dependency compromise | Lockfile pinned (`package-lock.json`), `npm ci` in CI | `npm audit` currently reports inherited advisories; review before a public release |
-| XSS via rendered content | React escapes text by default; no `dangerouslySetInnerHTML`; photo captions strip HTML from provider metadata (`plainText`) | Keep this rule for any new content type |
-| Tracking | No analytics, no third-party scripts beyond map/image providers | Third-party image hosts see the browser's IP when a dossier is opened |
-| Insider misuse | No backend or admin exists | Applies once a backend exists |
+## Known gaps
 
-## Rules the code follows
+- Local data is not encrypted at rest beyond browser storage protections; anyone
+  with access to the device profile can read it.
+- IndexedDB and localStorage have no expiry; "clear data" is manual.
+- No rate limiting, abuse reporting or moderation exists for shared content,
+  because no shared content path exists yet.
+- A shared backend needs: authentication with pseudonymous accounts, server-side
+  authorisation, row-level access rules, rate limiting, upload scanning, signed
+  attachment URLs, moderation tools and retention limits (see `docs/PRIVACY.md`).
 
-- No `dangerouslySetInnerHTML`; provider strings (Commons artist, description, licence) are converted to plain text before display.
-- No secrets in source. `.env.example` lists only `VITE_MAPILLARY_TOKEN` (blank). `.env*` is gitignored.
-- Any future shared deployment must proxy model/API calls through a server-side function; keys must never be shipped in the browser bundle.
-- Building dossiers never list occupants, access codes, security weaknesses or entry instructions.
+## Reporting
 
-## Reporting and review
+Security issues in the repository should be reported privately to the repository
+owner; do not include live credentials or personal location data in public issues.
 
-A security issue should be reported privately to the repository owner before public disclosure. There is no bug bounty.
+## Dependencies
 
-## Open items before a public release
-
-1. Add a Content-Security-Policy and other security headers at the hosting layer (Cloudflare Pages `_headers`) covering the hosts actually used (`api.kartaview.org`, `cdn.kartaview.org`, `commons.wikimedia.org`, `upload.wikimedia.org`, `thumb.wikimedia.org`, `photon.komoot.io`, `routing.openstreetmap.de`, `graph.mapillary.com`, `tiles.mapillary.com`, `s3.amazonaws.com`).
-2. Review `npm audit` output and the dependency tree; do not upgrade blindly.
-3. When a backend is introduced: threat-model auth, authorization, row-level security, uploads, moderation and audit logging before writing feature code.
-4. Add automated tests for authorization boundaries at the same time as the first protected resource.
+Install with `npm ci` from the lockfile. CI runs typecheck, unit tests, production
+build and the browser suite on Node 22.
