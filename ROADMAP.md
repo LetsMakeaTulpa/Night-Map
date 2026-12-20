@@ -2,22 +2,21 @@
 
 Status of the central-San Francisco vertical slice, grouped by outcome. **Done**
 means implemented and verified in this working tree; it does not mean the current
-build has been deployed. Last reviewed **2026-11-17**.
+build has been deployed. Last reviewed **2026-12-19**.
 
 Sources: the project requirements, the working tree, and
 [the README](README.md#known-limitations).
 
 ## Done
 
-- [x] **Grounded public records.** 176 places and 177 resources in the core
+- [x] **Grounded public records.** 181 places and 183 resources in the core
   footprint, plus 605 Muni stops. Prices, payment rules, ID and intake
   requirements carry the page and date they came from.
 - [x] **Building registry.** 3,847 parcel dossiers joined from DBI complaints,
   permits and notices of violation. 1,804 have a City-published point; 2,043 stay
   searchable in the table and are deliberately not plotted. Classifications
   describe records, never occupancy.
-- [x] **Nocturnal basemap, terrain and 3D.** Dark vector basemap with a very dark
-  blue ocean, 35 elevation tiles, and 13,975 extruded footprints. Terrain is drawn
+- [x] **Nocturnal basemap, terrain and 3D.** Dark vector basemap with a near-black forest-green land/water palette, 35 elevation tiles, and 13,975 extruded footprints. Terrain is drawn
   at true vertical scale (×1, no exaggeration), and the estimated-height split is
   stated in the UI.
 - [x] **Desktop and mobile shells.** Full-bleed map, left side rail, floating
@@ -32,6 +31,20 @@ Sources: the project requirements, the working tree, and
   and undo, backed by pure helpers and tests.
 - [x] **Mapillary street panel.** Nearest-first imagery within 50 m, date,
   distance and heading, panorama embed, attribution, and token setup.
+- [x] **Multi-source dossier photos and coverage audit.** KartaView (100 m, via
+  the public CDN proxy) and Wikimedia Commons (120 m, stated licence required)
+  merge in a source-labelled card with author, licence, capture date, distance and
+  a geotag-at-point vs nearby label. No image is called exact. `npm run
+  data:photo-coverage` measured all 181 installed places on 2026-12-19: 100% with
+  any image within radius, 68.5% with a geotag within 25 m, 0 without imagery;
+  results in `docs/PHOTO_COVERAGE.md`.
+- [x] **Held 3D building tiles.** Loaded tile chunks stay held for the session; a
+  camera move no longer unloads a chunk near the camera.
+- [x] **Nearby records in dossiers.** An address or street lookup lists installed
+  Night Map records within 300 m; a place dossier lists related nearby places
+  within 250 m. Distances are straight line and never imply a route.
+- [x] **Search dropdown.** Styled in the night palette with active-row highlight
+  and arrow-key, Home/End, Enter and Escape navigation.
 - [x] **Dispatched calls at runtime.** The City CAD feed is queried while the
   layer is open, refreshed every two minutes, filtered for sensitive and
   person-level categories, and snapped to about 40 m.
@@ -56,7 +69,10 @@ Sources: the project requirements, the working tree, and
   plain-language privacy and limits tab.
 - [x] **Routing, search and offline shell.** Walking routes with failure fallback,
   explicit-request address lookup, saved views, and a precached PWA shell.
-- [x] **Nightly data pipeline.** `npm run data:refresh` refreshes SF open data,
+- [ ] **Nightly data pipeline.** `npm run data:refresh` and the scheduled workflow
+  are implemented, but the current `main` workflow is failing at dependency
+  installation. The release branch contains the Node 22 and lockfile repair.
+- [x] **Nightly data refresh design.** `npm run data:refresh` refreshes SF open data,
   rebuilds the bundled dataset, and updates incident snapshots. The scheduled
   workflow runs the light path nightly and the full path, including the building
   registry, on Sundays.
@@ -65,13 +81,23 @@ Sources: the project requirements, the working tree, and
 - [x] **Responsive corrections.** The 992 px viewport now gets the desktop shell,
   the minimap fills its frame and shows the whole city, and the mobile sheet has
   contained scrolling instead of covering the map.
-- [x] **Verification.** Typecheck, 165 unit tests across 26 files, and the
-  production build pass in the working tree. The Playwright suite contains 47
-  tests across 7 specs (desktop, mobile, coverage, 3D, incidents, offline and
-  verification).
+- [x] **Verification coverage exists.** The project has typechecking, 176 unit
+  tests across 27 files, a production build, and 47 Playwright tests across 7
+  specs. Local typecheck, unit tests and build passed on 2026-12-19; local Chromium
+  could not launch here because system libraries are missing.
+- [x] **CI is green on the release branch.** Both push and pull_request runs on
+  `8a24521` passed clean install, civic validation, typecheck, 176 unit tests,
+  production build and Playwright (44 passed, 4 skipped, 0 failed).
 
 ## Partial
 
+- [ ] **Universal place and address dossiers are in progress.** Public place
+  dossiers, external street/address results and building dossiers share a
+  multi-source photo card (KartaView + Wikimedia Commons) with attribution,
+  capture date, distance and an honest geotag-vs-nearby label. External results
+  open a separate map-lookup dossier with route and private-note actions and are
+  marked not a verified resource record. Building dossiers are not in the photo
+  coverage audit, and there is no manual image-source correction workflow yet.
 - [ ] **Automatic publishing is not live yet.** The Cloudflare Pages deploy step
   exists, but the Pages project and repository secrets have not been configured,
   and the workflow has not been run. Until then it uploads an artifact only.
@@ -137,9 +163,17 @@ These are deliberate exclusions, not backlog items.
 
 ## Next
 
-- [ ] **Finish the Pages setup.** Create the Direct Upload project, add
-  `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID`, then run the workflow
-  manually and confirm the production URL serves the new build.
+- [ ] **Land the release branch.** CI is green on `8a24521`; owner authorization is
+  required before merge or deploy.
+- [ ] **Extend the photo audit and correction tools.** Run the coverage audit with
+  `--buildings` for located parcel dossiers, add visual regression and
+  broken-image tests, and add a manual image-source correction/removal workflow.
+- [ ] **Finish first-person navigation.** The street viewer is a nearby-photo panel;
+  image-to-image movement, route context and a clearly labelled 3D fallback remain.
+- [ ] **Publish a preview.** Configure Cloudflare Pages and run a deployed smoke test.
+  Create the Direct Upload project, add `CLOUDFLARE_API_TOKEN` and
+  `CLOUDFLARE_ACCOUNT_ID`, then run the workflow manually and confirm the
+  production URL serves the new build.
 - [ ] **Exercise the weekly-to-nightly registry cache.** Run a full refresh, then a
   light one, and verify the nightly deployment still serves `registry.json`
   without rebuilding it.

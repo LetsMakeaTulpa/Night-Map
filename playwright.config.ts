@@ -9,7 +9,8 @@ export default defineConfig({
   fullyParallel: false,
   workers: 1,
   retries: 0,
-  reporter: [['list']],
+  // CI adds the GitHub reporter so failed tests appear as public check annotations.
+  reporter: process.env.CI ? [['list'], ['github']] : [['list']],
   use: {
     baseURL: process.env.BASE_URL ?? PRODUCTION_URL,
     trace: 'retain-on-failure',

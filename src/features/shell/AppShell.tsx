@@ -4,6 +4,7 @@ import { dataset } from '../../data';
 import { useStore } from '../../state/store';
 import { filteredViews, historyViews } from '../../state/selectors';
 import { PlaceInspector, CompareTray } from '../place/PlaceInspector';
+import { ExternalPlaceInspector } from '../place/ExternalPlaceInspector';
 import { NearbyList, SearchBar } from '../discovery/Discovery';
 import { RoutePanel } from '../routing/RoutePanel';
 import { FieldnotesWorkspace } from '../fieldnotes/FieldnotesWorkspace';
@@ -228,7 +229,7 @@ export function AppShell() {
     return (
       <div
         className={`app app-desktop ${state.workspace !== 'map' && desktopPanelOpen ? 'has-panel' : ''} ${
-          selectedPlace || state.selectedBuildingId ? 'has-inspector' : ''
+          selectedPlace || state.selectedExternal || state.selectedBuildingId ? 'has-inspector' : ''
         } ${layersOpen || settingsOpen || searchOpen ? 'has-flyout' : ''}`}
       >
         <aside className="side-rail" aria-label="Workspaces">
@@ -302,6 +303,19 @@ export function AppShell() {
             <div className="float-panel-body">{workspaceContent()}</div>
           </section>
         )}
+        {state.selectedExternal && !selectedPlace && (
+          <section className="float-panel panel-right" aria-label="Selected location details">
+            <div className="float-panel-body">
+              <ExternalPlaceInspector
+                location={state.selectedExternal}
+                onClose={() => { actions.selectExternal(null); actions.setSheet('collapsed'); }}
+                onComposeNote={setComposeTarget}
+              />
+            </div>
+          </section>
+        )}
+
+
 
         {selectedPlace && (
           <section className="float-panel panel-right" aria-label="Selected place details">
@@ -335,6 +349,7 @@ export function AppShell() {
             onClick={() => {
               actions.selectPlace(null);
               actions.selectBuilding(null);
+              actions.selectExternal(null);
               actions.setWorkspace('map');
               setDesktopPanelOpen(false);
               setSearchOpen(false);
@@ -492,7 +507,14 @@ export function AppShell() {
               <span>{selectedPlace.address}</span>
             </div>
           )}
-          {state.sheet === 'collapsed' && !selectedPlace && (
+          {state.sheet === 'collapsed' && state.selectedExternal && !selectedPlace && (
+            <div className="sheet-collapsed-title">
+              <strong>{state.selectedExternal.label}</strong>
+              <span>{state.selectedExternal.detail}</span>
+            </div>
+          )}
+
+          {state.sheet === 'collapsed' && !selectedPlace && !state.selectedExternal && (
             <div className="sheet-collapsed-title">
               <strong>Nearby</strong>
               <span>{views.length} places pass the current filters</span>
@@ -500,7 +522,16 @@ export function AppShell() {
           )}
         </div>
         <div className="sheet-scroll">
-          {state.workspace === 'buildings' && state.selectedBuildingId ? (
+          {state.selectedExternal && !selectedPlace && (state.workspace === 'map' || state.workspace === 'nearby') ? (
+            <ExternalPlaceInspector
+              location={state.selectedExternal}
+              onClose={() => {
+                actions.selectExternal(null);
+                actions.setSheet('collapsed');
+              }}
+              onComposeNote={setComposeTarget}
+            />
+          ) : state.workspace === 'buildings' && state.selectedBuildingId ? (
             <BuildingDossier
               dossierId={state.selectedBuildingId}
               onBack={() => actions.selectBuilding(null)}
