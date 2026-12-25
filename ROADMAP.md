@@ -65,7 +65,12 @@ Sources: the project requirements, the working tree, and
 - [x] **Responsive corrections.** The 992 px viewport now gets the desktop shell,
   the minimap fills its frame and shows the whole city, and the mobile sheet has
   contained scrolling instead of covering the map.
-- [x] **Verification.** Typecheck, 165 unit tests across 26 files, and the
+- [x] **Grounded space access and a discovery entry.** The Access tab states what the
+  City record says about hours, entrance and space type, and names the single POPOS row
+  that is only partly open around the clock instead of calling it all-hours. The
+  after-dark view shares that same test. "Record what you found here" starts a private
+  field note already typed as a POPOS or passage observation.
+- [x] **Verification.** Typecheck, 181 unit tests across 27 files, and the
   production build pass in the working tree. The Playwright suite contains 47
   tests across 7 specs (desktop, mobile, coverage, 3D, incidents, offline and
   verification).
