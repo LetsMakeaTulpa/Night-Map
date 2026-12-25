@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { checkIntegrity, dataset } from './index';
 import { LAYERS } from '../map/layers';
+import { opensAtAllTimes, spaceAccessBasis, spaceAccessFor } from '../domain/access-discovery';
 
 describe('bundled dataset', () => {
   it('validates against the runtime schemas and has no referential errors', () => {
@@ -50,6 +51,32 @@ describe('bundled dataset', () => {
       expect(resource?.details.spaceType).toBeTruthy();
       expect(resource?.sourceIds).toContain('src:sfgov-popos');
     }
+  });
+
+  it('reads every installed POPOS row as an access statement rather than a promise', () => {
+    const popos = dataset.data.places.filter((place) => place.category === 'popos');
+    const bases = { always_open: 0, partly_always_open: 0, stated_hours: 0, not_published: 0 };
+    for (const place of popos) {
+      const resource = dataset.resourceByPlaceId.get(place.id);
+      const summary = spaceAccessFor(place, resource);
+      expect(summary).not.toBeNull();
+      expect(summary?.reading.length).toBeGreaterThan(0);
+      expect(summary?.sourceIds).toContain('src:sfgov-popos');
+      if (summary) bases[summary.basis] += 1;
+      expect(summary?.basis).toBe(spaceAccessBasis(summary?.hoursText ?? null));
+    }
+    expect(Object.values(bases).reduce((total, count) => total + count, 0)).toBe(popos.length);
+    expect(bases.always_open).toBeGreaterThan(0);
+    expect(bases.not_published).toBeGreaterThan(0);
+  });
+
+  it('does not treat a partly open space as open around the clock', () => {
+    const mixed = dataset.data.places
+      .filter((place) => place.category === 'popos')
+      .filter((place) => spaceAccessFor(place, dataset.resourceByPlaceId.get(place.id))?.basis === 'partly_always_open');
+    expect(mixed.length).toBe(1);
+    const resource = dataset.resourceByPlaceId.get(mixed[0].id);
+    expect(opensAtAllTimes(resource)).toBe(false);
   });
 
   it('keeps the two City datasets attributed', () => {

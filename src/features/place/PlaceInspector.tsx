@@ -9,6 +9,12 @@ import { formatDistance } from '../../domain/geo';
 import { MESSAGE_UNLOCK_RADIUS_M, messageMarkerState } from '../../domain/messages';
 import { CATEGORY_BY_ID, SERVICE_TYPE_LABELS } from '../../domain/categories';
 import { FRICTION_KIND_LABELS, frictionFor } from '../../domain/friction';
+import {
+  ACCESS_STATUS_LABELS,
+  latestFieldAccess,
+  spaceAccessFor,
+  spaceObservationType,
+} from '../../domain/access-discovery';
 import { EmptyState, EvidencePill, MetaRow, OpenState, SourceDetails, CategoryMark, PathIcon } from '../ui';
 import type { ComposeTarget } from '../fieldnotes/FieldnoteComposer';
 import {
@@ -164,6 +170,9 @@ export function PlaceInspector({ placeId, onClose, onComposeNote }: Props) {
   const localOverride = state.overrides[place.id] ?? null;
   const detailEntries = Object.entries(resource?.details ?? {}).filter(([, value]) => value !== null && value !== false);
   const friction = frictionFor(resources);
+  const discoveryType = spaceObservationType(place.category);
+  const spaceAccess = spaceAccessFor(place, resource);
+  const fieldAccess = latestFieldAccess(state.observations, place.id);
   const tabs: { id: Tab; label: string; count?: number }[] = [
     { id: 'overview', label: 'Overview' },
     { id: 'area', label: 'Area' },
@@ -255,6 +264,7 @@ export function PlaceInspector({ placeId, onClose, onComposeNote }: Props) {
               placeId: place.id,
               placeName: place.name,
               coordinates: place.geometry.coordinates,
+              defaultType: discoveryType ?? undefined,
             })
           }
         >
@@ -585,6 +595,60 @@ export function PlaceInspector({ placeId, onClose, onComposeNote }: Props) {
 
         {tab === 'access' && (
           <div className="stack">
+            {spaceAccess && (
+              <section className="status-block">
+                <h3>Public access in the record</h3>
+                <dl className="meta-table">
+                  <MetaRow label="City hours">{spaceAccess.hoursText}</MetaRow>
+                  <MetaRow label="What that supports">{spaceAccess.reading}</MetaRow>
+                  <MetaRow label="Entrance in the record">{spaceAccess.entranceText}</MetaRow>
+                  <MetaRow
+                    label="Space type"
+                    note={
+                      spaceAccess.indoor === null
+                        ? null
+                        : spaceAccess.indoor
+                          ? 'Listed as an indoor space.'
+                          : 'Listed as an outdoor space.'
+                    }
+                  >
+                    {spaceAccess.spaceType}
+                  </MetaRow>
+                  <MetaRow
+                    label="Your own check"
+                    note={fieldAccess ? `${fieldAccess.note} · ${fieldAccess.confidence.replaceAll('_', ' ')} evidence` : null}
+                  >
+                    {fieldAccess ? (
+                      <>
+                        {ACCESS_STATUS_LABELS[fieldAccess.status]} · {formatDate(fieldAccess.observedAt)}
+                      </>
+                    ) : (
+                      <span className="not-confirmed">No private observation with an access status on this device</span>
+                    )}
+                  </MetaRow>
+                </dl>
+                {discoveryType && (
+                  <button
+                    type="button"
+                    className="button primary small"
+                    onClick={() =>
+                      onComposeNote({
+                        placeId: place.id,
+                        placeName: place.name,
+                        coordinates: place.geometry.coordinates,
+                        defaultType: discoveryType,
+                      })
+                    }
+                  >
+                    Record what you found here
+                  </button>
+                )}
+                <p className="notice">
+                  A City listing records a designated public space, not permission tonight. Doors, gates, security and
+                  posted signs on site decide, and an observation you add stays private on this device.
+                </p>
+              </section>
+            )}
             <dl className="meta-table">
               <MetaRow label="Eligibility">{resource?.eligibility ?? null}</MetaRow>
               <MetaRow label="Intake / requirements">{resource?.intake ?? null}</MetaRow>
@@ -733,6 +797,7 @@ export function PlaceInspector({ placeId, onClose, onComposeNote }: Props) {
                   placeId: place.id,
                   placeName: place.name,
                   coordinates: place.geometry.coordinates,
+                  defaultType: discoveryType ?? undefined,
                 })
               }
             >

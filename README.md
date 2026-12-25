@@ -107,6 +107,14 @@ simplification or the height rules needs no network.
   say*, because silence is not permission. A record whose hours cannot be represented
   honestly (a split schedule with a midday closure) stores no hours at all and will not
   answer "open now".
+- **Space access read from the record, never assumed.** The Access tab of a POPOS or
+  passage record puts the City's own hours and entrance text beside one plain sentence
+  saying what that text actually supports: open at all times, stated hours, or nothing
+  published. `src/domain/access-discovery.ts` withholds the all-hours claim when the same
+  row describes a second area with its own hours, and the after-dark view uses that same
+  test, so a space cannot be open around the clock in one surface and partly open in
+  another. "Record what you found here" opens a private field note already typed as a
+  POPOS or passage observation, and it stays on the device.
 - **Mail, phone and device access as first-class categories** (`Mail & phone`,
   `Devices`), each a sourced record: mail receiving for people without a secure
   address, laptop lending for in-library use, and the rates a library charges to print.
