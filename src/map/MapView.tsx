@@ -20,6 +20,8 @@ import {
   BUILDINGS_MIN_ZOOM,
   buildingCollection,
   failedTileCount,
+  heldTileKeys,
+  holdTiles,
   loadBuildingTiles,
   visibleTileKeys,
 } from './buildings';
@@ -737,7 +739,7 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
     } else {
       source?.setData(EMPTY_FC);
     }
-  }, [selectedPlace, selectedStop, ready]);
+  }, [selectedPlace, selectedStop, state.selectedExternal, ready]);
 
   useEffect(() => {
     const map = mapRef.current;
@@ -986,7 +988,7 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
     }
   }, [terrainOn, ready]);
 
-  // 3D buildings: three-ish tiles at a time, only where the view reaches.
+  // 3D buildings: every tile the view reaches; loaded tiles stay held.
   const buildingsOn = Boolean(state.layers['buildings-3d']);
   useEffect(() => {
     const map = mapRef.current;
@@ -1002,13 +1004,17 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
     const load = async () => {
       const keys = visibleTileKeys(map);
       if (keys.length === 0) {
-        source?.setData(EMPTY_FC);
+        const held = heldTileKeys();
+        source?.setData((held.length ? buildingCollection(held) : EMPTY_FC) as unknown as GeoJSON.FeatureCollection);
         if (!cancelled) setBuildingsState({ loaded: 0, failed: failedTileCount() });
         return;
       }
+      const held = holdTiles(keys);
       const outcome = await loadBuildingTiles(keys);
       if (cancelled) return;
-      source?.setData(buildingCollection(keys) as unknown as GeoJSON.FeatureCollection);
+      // Draw every tile held so far, not only the current view, so a camera
+      // move never unloads a chunk near the camera.
+      source?.setData(buildingCollection(held) as unknown as GeoJSON.FeatureCollection);
       setBuildingsState({ loaded: outcome.features, failed: failedTileCount() });
     };
     void load();
@@ -1277,10 +1283,20 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
   useEffect(() => {
     const map = mapRef.current;
     if (!map || !ready) return;
-    const key = selectedPlace?.id ?? selectedStop?.id ?? null;
-    if (!key || key === lastFocus.current) return;
+    const externalKey = state.selectedExternal
+      ? `external:${state.selectedExternal.label}:${state.selectedExternal.coordinates.join(',')}`
+      : null;
+    const key = selectedPlace?.id ?? selectedStop?.id ?? externalKey;
+    if (!key) {
+      lastFocus.current = null;
+      return;
+    }
+    if (key === lastFocus.current) return;
     lastFocus.current = key;
-    const coordinates = selectedPlace?.geometry.coordinates ?? selectedStop?.geometry.coordinates;
+    const coordinates =
+      selectedPlace?.geometry.coordinates ??
+      selectedStop?.geometry.coordinates ??
+      state.selectedExternal?.coordinates;
     if (!coordinates) return;
     map.easeTo({
       center: coordinates,
@@ -1288,7 +1304,7 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
       padding: MAP_PADDING(),
       duration: 700,
     });
-  }, [selectedPlace, selectedStop, ready]);
+  }, [selectedPlace, selectedStop, state.selectedExternal, ready]);
 
   // Session-only location dot. Nothing is persisted.
   useEffect(() => {

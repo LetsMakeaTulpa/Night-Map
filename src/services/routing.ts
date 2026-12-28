@@ -173,6 +173,24 @@ export async function fetchWalkingRoute(
   }
 }
 
+/** Keep the selected option active and return the other plans as alternatives. */
+export function selectRoutePlan(
+  current: RoutePlan | null,
+  alternatives: RoutePlan[],
+  id: string,
+): { plan: RoutePlan | null; alternatives: RoutePlan[] } {
+  if (!current || current.id === id) return { plan: current, alternatives };
+  const chosen = alternatives.find((plan) => plan.id === id);
+  if (!chosen) return { plan: current, alternatives };
+  return { plan: chosen, alternatives: [current, ...alternatives.filter((plan) => plan.id !== id)] };
+}
+
+/** Restore a saved route into the planner: first stop is the origin, the rest are destinations. */
+export function routeFromSavedPlan(saved: RoutePlan): { origin: RouteStop | null; stops: RouteStop[]; plan: RoutePlan } {
+  const [origin, ...stops] = saved.stops;
+  return { origin: origin ?? null, stops, plan: saved };
+}
+
 /** Honest fallback: a straight-line distance, explicitly not a walking route. */
 export function straightLineFallback(origin: RouteStop, destination: RouteStop) {
   const distance = haversineMeters(origin.coordinates, destination.coordinates);

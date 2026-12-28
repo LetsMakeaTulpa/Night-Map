@@ -8,7 +8,7 @@ import { geocodePhoton, GeocodeError } from '../../services/geocoding';
 import { formatDistance } from '../../domain/geo';
 import { freshCheckCount, isFreshCheck, latestPlaceChecks, SURVEY_CHECK_DAYS } from '../../domain/survey';
 import { formatDate } from '../../domain/status';
-import { EmptyState, EvidencePill, PathIcon, useOnline } from '../ui';
+import { EmptyState, EvidencePill, PathIcon, useDesktop, useOnline } from '../ui';
 import { CATEGORY_BY_ID } from '../../domain/categories';
 import { isQuickViewActive, quickViewPatch, type QuickViewId } from '../../domain/discovery-presets';
 import { requestSurveyFlyTo } from '../../map/survey-flyto';
@@ -17,12 +17,14 @@ export function SearchBar({ autoFocus = false, onNavigate }: { autoFocus?: boole
   const { state, actions } = useStore();
   const [query, setQuery] = useState('');
   const [open, setOpen] = useState(false);
+  const [activeIndex, setActiveIndex] = useState(0);
   const [wideResults, setWideResults] = useState<SearchHit[] | null>(null);
   const [wideLoading, setWideLoading] = useState(false);
   const [wideError, setWideError] = useState<string | null>(null);
   const wrapRef = useRef<HTMLDivElement | null>(null);
   const inputRef = useRef<HTMLInputElement | null>(null);
   const online = useOnline();
+  const desktop = useDesktop();
 
   const localHits = useMemo(
     () => (query.trim().length >= 2 ? searchLocal(query, dataset.data) : []),
@@ -44,13 +46,20 @@ export function SearchBar({ autoFocus = false, onNavigate }: { autoFocus?: boole
   const choose = (hit: SearchHit) => {
     setOpen(false);
     setQuery('');
+    setActiveIndex(0);
     if (hit.placeId) {
       actions.selectPlace(hit.placeId);
+      // The phone sheet only shows a dossier in the map workspace. A search
+      // launched from Routes or Buildings must still open the selected record.
+      if (!desktop) actions.setWorkspace('map');
       actions.setSheet('peek');
       onNavigate?.();
     } else {
       actions.selectExternal({ label: hit.title, detail: hit.subtitle, coordinates: hit.coordinates });
-      actions.notify(`${hit.title} — map moved. No resource record is attached to this label.`);
+      if (!desktop) actions.setWorkspace('map');
+      actions.setSheet('peek');
+      onNavigate?.();
+      actions.notify(`${hit.title} — map moved. This lookup has no verified resource record.`);
     }
   };
 
@@ -60,6 +69,7 @@ export function SearchBar({ autoFocus = false, onNavigate }: { autoFocus?: boole
     setWideError(null);
     try {
       const results = await geocodePhoton(query.trim());
+      setActiveIndex(0);
       setWideResults(
         results.map((r) => ({
           id: `geo:${r.coordinates.join(',')}`,
@@ -92,14 +102,37 @@ export function SearchBar({ autoFocus = false, onNavigate }: { autoFocus?: boole
           placeholder="Search places, restrooms, streets…"
           aria-label="Search Night Map"
           onFocus={() => setOpen(true)}
+          aria-controls="search-results"
+          aria-activedescendant={
+            open && results.length > 0 ? `search-hit-${Math.min(activeIndex, Math.min(results.length, 8) - 1)}` : undefined
+          }
           onChange={(e) => {
             setQuery(e.target.value);
+            setActiveIndex(0);
             setWideResults(null);
             setOpen(true);
           }}
           onKeyDown={(e) => {
-            if (e.key === 'Enter' && results[0]) choose(results[0]);
-            if (e.key === 'Escape') setOpen(false);
+            const shown = Math.min(results.length, 8);
+            if (e.key === 'ArrowDown' && shown > 0) {
+              e.preventDefault();
+              setOpen(true);
+              setActiveIndex((index) => Math.min(index + 1, shown - 1));
+            } else if (e.key === 'ArrowUp' && shown > 0) {
+              e.preventDefault();
+              setActiveIndex((index) => Math.max(index - 1, 0));
+            } else if (e.key === 'Home' && shown > 0) {
+              e.preventDefault();
+              setActiveIndex(0);
+            } else if (e.key === 'End' && shown > 0) {
+              e.preventDefault();
+              setActiveIndex(shown - 1);
+            } else if (e.key === 'Enter') {
+              const hit = results[Math.min(activeIndex, Math.max(shown - 1, 0))] ?? results[0];
+              if (hit) choose(hit);
+            } else if (e.key === 'Escape') {
+              setOpen(false);
+            }
           }}
         />
         {query && (
@@ -118,10 +151,19 @@ export function SearchBar({ autoFocus = false, onNavigate }: { autoFocus?: boole
       </div>
 
       {open && query.trim().length >= 2 && (
-        <div className="search-results" role="listbox" aria-label="Search results">
+        <div className="search-results" id="search-results" role="listbox" aria-label="Search results">
           {wideResults && <p className="search-scope">Wider address search — these results carry no Night Map evidence.</p>}
-          {results.slice(0, 8).map((hit) => (
-            <button key={hit.id} type="button" className="search-hit" role="option" aria-selected={false} onClick={() => choose(hit)}>
+          {results.slice(0, 8).map((hit, position) => (
+            <button
+              key={hit.id}
+              id={`search-hit-${position}`}
+              type="button"
+              className={`search-hit ${position === activeIndex ? 'is-active' : ''}`}
+              role="option"
+              aria-selected={position === activeIndex}
+              onMouseEnter={() => setActiveIndex(position)}
+              onClick={() => choose(hit)}
+            >
               <span className={`hit-kind hit-${hit.kind}`}>{hit.kind === 'place' ? 'PLACE' : hit.kind.toUpperCase()}</span>
               <span>
                 <strong>{hit.title}</strong>

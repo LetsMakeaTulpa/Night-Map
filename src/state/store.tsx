@@ -56,7 +56,13 @@ import {
   deleteOne,
   storageMode,
 } from '../services/storage';
-import { fetchWalkingRoute, RoutingError, straightLineFallback } from '../services/routing';
+import {
+  fetchWalkingRoute,
+  routeFromSavedPlan,
+  RoutingError,
+  selectRoutePlan as chooseRoutePlan,
+  straightLineFallback,
+} from '../services/routing';
 import { PresenceError, requirePresence } from '../services/presence';
 import { isFixAccurate, isFixFresh } from '../domain/messages';
 import { LAYERS } from '../map/layers';
@@ -265,8 +271,10 @@ interface StoreValue {
     stopGpsLock: () => void;
     toggleGpsLock: () => void;
     planRoute: () => Promise<void>;
+    selectRoutePlan: (id: string) => void;
     clearRoute: () => void;
     saveCurrentRoute: (name: string) => Promise<void>;
+    openSavedRoute: (id: string) => void;
     deleteSavedRoute: (id: string) => Promise<void>;
     setSettings: (patch: Partial<Settings>) => Promise<void>;
     toggleCompare: (placeId: string) => void;
@@ -1206,6 +1214,15 @@ export function AppProvider({ children }: { children: ReactNode }) {
           });
         }
       },
+      selectRoutePlan: (id) =>
+        setState((s) => {
+          const next = chooseRoutePlan(s.route.plan, s.route.alternatives, id);
+          if (next.plan === s.route.plan) return s;
+          return {
+            ...s,
+            route: { ...s.route, plan: next.plan, alternatives: next.alternatives },
+          };
+        }),
       clearRoute: () =>
         setState((s) => ({
           ...s,
@@ -1225,6 +1242,24 @@ export function AppProvider({ children }: { children: ReactNode }) {
         setState((s) => ({ ...s, routes: [savedRoute, ...s.routes] }));
         notify('Route saved on this device.', 'success');
       },
+      openSavedRoute: (id) =>
+        setState((s) => {
+          const saved = s.routes.find((route) => route.id === id);
+          if (!saved) return s;
+          const restored = routeFromSavedPlan(saved);
+          return {
+            ...s,
+            workspace: 'routes',
+            sheet: 'expanded',
+            route: {
+              ...initialState.route,
+              origin: restored.origin,
+              stops: restored.stops,
+              plan: restored.plan,
+              status: 'ready',
+            },
+          };
+        }),
       deleteSavedRoute: async (id) => {
         await deleteOne('routes', id);
         setState((s) => ({ ...s, routes: s.routes.filter((r) => r.id !== id) }));

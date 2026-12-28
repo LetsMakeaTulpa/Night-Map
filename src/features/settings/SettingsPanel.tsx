@@ -202,10 +202,11 @@ export function SettingsPanel({ onClose }: { onClose: () => void }) {
                   onClick={() => {
                     void deletePersonalData().then(() => {
                       actions.notify(
-                        'Deleted saved places, notes, collections, reports and layer views from this device.',
+                        'Deleted saved places, notes, collections, reports and layer views from this device. Reloading to clear this session.',
                         'success',
                       );
                       setConfirmDelete(false);
+                      window.setTimeout(() => window.location.reload(), 700);
                     });
                   }}
                 >

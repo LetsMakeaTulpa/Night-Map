@@ -195,6 +195,7 @@ export function LibraryWorkspace() {
                     className="link-button"
                     onClick={() => {
                       if (item.ref.kind === 'place') actions.selectPlace(item.ref.id);
+                      if (item.ref.kind === 'route') actions.openSavedRoute(item.ref.id);
                       if (item.ref.kind === 'observation') actions.setWorkspace('fieldnotes');
                     }}
                   >

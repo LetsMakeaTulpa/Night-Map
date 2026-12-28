@@ -3,9 +3,11 @@
  *
  * The extract holds fourteen thousand footprints — several megabytes of GeoJSON
  * — so nothing is bundled into the app shell. Tiles are fetched only at street
- * zoom, only for the tiles the view actually touches, capped per load, and kept
- * in a small in-memory cache. The service worker caches each tile the first time
- * it is fetched, so the second visit works offline.
+ * zoom, for every tile the view actually touches, and kept in an in-memory
+ * cache. A tile that has been loaded stays held: the source is built from the
+ * union of held tiles, so a camera move never unloads a chunk near the camera.
+ * The service worker caches each tile the first time it is fetched, so the
+ * second visit works offline.
  *
  * Feature properties are deliberately short, because they are repeated once per
  * building in files that a phone downloads:
@@ -15,7 +17,7 @@
  */
 import type { LngLatBounds, Map as MapLibreMap } from 'maplibre-gl';
 import buildingsMeta from '../data/buildings-meta.json';
-import { latToTileY, lonToTileX, tileKeysForView } from '../domain/tiles';
+import { tileKeysForView } from '../domain/tiles';
 
 export const BUILDINGS_SOURCE_ID = 'buildings';
 export const BUILDINGS_LAYER_ID = 'buildings-3d';
@@ -25,9 +27,6 @@ export const BUILDINGS_TILE_ZOOM = buildingsMeta.tileZoom;
 export const BUILDINGS_AVAILABLE: readonly string[] = buildingsMeta.tileKeys;
 export const BUILDINGS_COUNTS = buildingsMeta.counts;
 export const BUILDINGS_HEIGHT_NOTE = buildingsMeta.heightNote;
-
-/** A phone should not pull the whole city's geometry in one gesture. */
-const MAX_TILES_PER_LOAD = 3;
 
 export interface BuildingFeature {
   type: 'Feature';
@@ -42,19 +41,21 @@ export interface BuildingCollection {
 
 const featureCache = new Map<string, BuildingFeature[]>();
 const failedTiles = new Set<string>();
+/** Every tile a view has asked for. Held tiles are never dropped by a camera move. */
+const heldTiles = new Set<string>();
 
 export function buildingsTileUrl(key: string): string {
   return `/buildings/${key}.json`;
 }
 
-/** Tiles the view needs, most central first, capped. Empty below street zoom. */
+/**
+ * Tiles the view needs, all of them. Empty below street zoom.
+ * There is no cap: a capped list dropped a chunk near the camera as soon as a
+ * pan or tilt brought other tiles into the viewport first.
+ */
 export function tilesForView(bounds: LngLatBounds, zoom: number): string[] {
   if (zoom < BUILDINGS_MIN_ZOOM) return [];
-  const centreLon = (bounds.getWest() + bounds.getEast()) / 2;
-  const centreLat = (bounds.getSouth() + bounds.getNorth()) / 2;
-  const centreX = lonToTileX(centreLon, BUILDINGS_TILE_ZOOM);
-  const centreY = latToTileY(centreLat, BUILDINGS_TILE_ZOOM);
-  const keys = tileKeysForView(
+  return tileKeysForView(
     {
       west: bounds.getWest(),
       south: bounds.getSouth(),
@@ -64,16 +65,20 @@ export function tilesForView(bounds: LngLatBounds, zoom: number): string[] {
     BUILDINGS_TILE_ZOOM,
     BUILDINGS_AVAILABLE,
   );
-  keys.sort(
-    (a, b) =>
-      distanceFromCentre(a, centreX, centreY) - distanceFromCentre(b, centreX, centreY),
-  );
-  return keys.slice(0, MAX_TILES_PER_LOAD);
 }
 
-function distanceFromCentre(key: string, centreX: number, centreY: number): number {
-  const [, x, y] = key.split('/').map(Number);
-  return Math.abs(x - centreX) + Math.abs(y - centreY);
+/**
+ * Add `keys` to the held set and return every held key. The map builds its
+ * source from this union, so a tile loaded earlier stays on screen when the
+ * view moves off it and back.
+ */
+export function holdTiles(keys: string[]): string[] {
+  for (const key of keys) heldTiles.add(key);
+  return [...heldTiles];
+}
+
+export function heldTileKeys(): string[] {
+  return [...heldTiles];
 }
 
 /** Tiles of `keys` that are neither cached nor already known to be broken. */
@@ -142,4 +147,5 @@ export function failedTileCount(): number {
 export function resetBuildingCache(): void {
   featureCache.clear();
   failedTiles.clear();
+  heldTiles.clear();
 }

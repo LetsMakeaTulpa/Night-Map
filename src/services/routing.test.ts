@@ -1,5 +1,12 @@
 import { describe, expect, it, vi } from 'vitest';
-import { fetchWalkingRoute, RoutingError, straightLineFallback } from './routing';
+import type { RoutePlan } from '../domain/types';
+import {
+  fetchWalkingRoute,
+  routeFromSavedPlan,
+  RoutingError,
+  selectRoutePlan,
+  straightLineFallback,
+} from './routing';
 
 const request = {
   origin: { label: 'Start', placeId: null, coordinates: [-122.4145, 37.784] as [number, number] },
@@ -101,5 +108,44 @@ describe('fetchWalkingRoute', () => {
     expect(fallback.distanceMeters).toBeGreaterThan(1000);
     expect(fallback.note).toContain('Straight-line distance only');
     expect(fallback.note).toContain('does not follow streets');
+  });
+});
+
+describe('route plan selection', () => {
+  const plan = (id: string, durationSeconds: number): RoutePlan => ({
+    id,
+    name: 'Start → GLIDE',
+    stops: [request.origin, ...request.stops],
+    geometry: null,
+    distanceMeters: 1300,
+    durationSeconds,
+    steps: [],
+    provider: 'test',
+    providerNote: 'test',
+    createdAt: '2026-12-19T00:00:00.000Z',
+    profile: 'walking',
+  });
+
+  it('switches to a selected alternative without losing the previous plan', () => {
+    const first = plan('route:1', 900);
+    const second = plan('route:2', 1000);
+    const next = selectRoutePlan(first, [second], second.id);
+    expect(next.plan?.id).toBe(second.id);
+    expect(next.alternatives.map((entry) => entry.id)).toEqual([first.id]);
+  });
+
+  it('leaves the route unchanged for an unknown plan id', () => {
+    const first = plan('route:1', 900);
+    const next = selectRoutePlan(first, [], 'route:missing');
+    expect(next.plan).toBe(first);
+    expect(next.alternatives).toEqual([]);
+  });
+
+  it('restores a saved plan as origin plus destination stops', () => {
+    const saved = { ...plan('route:saved', 900), savedAt: '2026-12-19T01:00:00.000Z' };
+    const restored = routeFromSavedPlan(saved);
+    expect(restored.origin?.label).toBe('Start');
+    expect(restored.stops).toHaveLength(1);
+    expect(restored.plan.savedAt).toBe('2026-12-19T01:00:00.000Z');
   });
 });
