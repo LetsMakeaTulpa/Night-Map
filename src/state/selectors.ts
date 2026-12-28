@@ -4,6 +4,7 @@ import type { AppState } from './store';
 import { evidenceFor, recency, type EvidenceStatus } from '../domain/status';
 import { haversineMeters, walkingMinutes } from '../domain/geo';
 import { CATEGORY_BY_ID } from '../domain/categories';
+import { opensAtAllTimes } from '../domain/access-discovery';
 
 export interface PlaceView {
   place: Place;
@@ -33,7 +34,7 @@ export function matchesFilters(view: PlaceView, filters: Filters, now = new Date
   if (filters.freeOnly && resource?.cost?.kind !== 'free') return false;
   if (filters.nearTransit && !view.isNearTransit) return false;
   if (filters.accessibleOnly && place.accessibility.status !== 'documented_accessible') return false;
-  if (filters.afterDark && !(place.category === 'popos' && /open at all times|accessible at all times/i.test(String(resource?.details.cityHours ?? '')))) return false;
+  if (filters.afterDark && !(place.category === 'popos' && opensAtAllTimes(resource))) return false;
   if (filters.maxWalkMinutes > 0 && view.walkMinutes > filters.maxWalkMinutes) return false;
   if (filters.verifiedOnly && (!(evidence.tone === 'official' || evidence.tone === 'verified') || recency(evidence.checkedAt, now).level !== 'fresh')) return false;
   return true;

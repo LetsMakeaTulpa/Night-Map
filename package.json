@@ -22,6 +22,7 @@
     "data:sfgov": "node scripts/fetch-sfgov.mjs",
     "data:build": "node scripts/build-dataset.mjs",
     "data:access": "node scripts/build-access-records.mjs",
+    "data:warm-vents": "node scripts/build-warm-vents.mjs",
     "data:validate:incidents": "node scripts/validate-incidents.mjs",
     "data:refresh": "node scripts/refresh-data.mjs"
   },

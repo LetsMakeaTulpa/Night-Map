@@ -57,6 +57,7 @@ export const placeSchema = z.object({
     'hangout',
     'abandoned',
     'mutual_aid',
+    'warm_vent',
   ]),
   geometry: point,
   address: z.string().nullable(),
@@ -218,6 +219,59 @@ export const accessFileSchema = z.object({
   places: z.array(placeSchema),
   resources: z.array(resourceSchema),
   geocodes: z.record(geocodeRecordSchema),
+});
+
+const warmVentPlacementSchema = z.object({
+  method: z.enum(['geocoded_address', 'osm_element']),
+  query: z.string().optional(),
+  reverseQuery: z.string().optional(),
+  element: z.string().optional(),
+  coordinates: z.tuple([z.number(), z.number()]),
+  osmMatch: z.string().optional(),
+  displayName: z.string().optional(),
+  retrievedAt: z.string().optional(),
+});
+
+const warmVentRecordSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  kind: z.enum(['steam_manhole', 'utility_vent', 'sewer_vent', 'ventilation_shaft', 'unclassified']),
+  warmth: z.enum(['steam_reported', 'not_assessed']),
+  sourceId: z.string(),
+  asOf: z.string(),
+  quote: z.string().min(8),
+  reportedBy: z.string().min(8),
+  markerPlacement: z.string().min(8),
+  placement: warmVentPlacementSchema,
+});
+
+/**
+ * A vent record needs its evidence to load: the quote, the reporter and the
+ * placement note are required, so a marker cannot reach the map without the
+ * sentence that put it there.
+ */
+export const warmVentFileSchema = z.object({
+  generatedAt: z.string(),
+  note: z.string().min(20),
+  limitations: z.string().min(20),
+  readOn: z.string(),
+  geocoder: z.object({ name: z.string(), url: z.string().url(), method: z.string(), note: z.string() }),
+  sources: z.array(sourceSchema),
+  records: z.array(warmVentRecordSchema),
+  places: z.array(placeSchema),
+  resources: z.array(resourceSchema),
+  geocodes: z.record(
+    z.object({
+      method: z.string(),
+      query: z.string().nullable(),
+      element: z.string().nullable(),
+      coordinates: z.tuple([z.number(), z.number()]),
+      osmMatch: z.string().nullable(),
+      displayName: z.string().nullable(),
+      retrievedAt: z.string(),
+    }),
+  ),
+  unplaced: z.array(z.object({ name: z.string(), sourceId: z.string(), reason: z.string().min(20) })),
 });
 
 const buildingStatusSchema = z.enum([

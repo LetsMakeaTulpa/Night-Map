@@ -1,0 +1,504 @@
+{
+  "generatedAt": "2026-12-28T00:09:06.021Z",
+  "note": "4 warm-air and steam vent records researched by hand. There is no City register of warm vents, so each record names the sentence it came from, the reporter, and how its marker was placed.",
+  "limitations": "This is a research note, not an inventory. Night Map found no published register of warm-air or steam vents for San Francisco, so the layer holds only what a source names inside the release footprint. District steam is intermittent: steam seen at a manhole on one night does not mean steam is venting there now. OpenStreetMap tags vents without recording temperature, so an imported vent carries no warmth claim at all. A record here describes a vent, never a person: nothing in this layer records who stands or sleeps over one.",
+  "readOn": "2026-12-25",
+  "geocoder": {
+    "name": "Nominatim (OpenStreetMap)",
+    "url": "https://nominatim.openstreetmap.org/",
+    "method": "One search or reverse search per record through the OpenStreetMap connector; the query, the OSM object that matched and the read date are stored with each record",
+    "note": "No coordinate in this file was typed by hand. Each one is the geocoder's answer or the coordinate of a mapped OSM element, kept beside the match so a reviewer can re-run it."
+  },
+  "sources": [
+    {
+      "id": "src:sfstandard-steam",
+      "name": "Why is steam often seen rising from San Francisco streets?",
+      "url": "https://sfstandard.com/2024/01/30/why-is-steam-often-seen-rising-from-san-francisco-streets/",
+      "provider": "The San Francisco Standard (George Kelly)",
+      "sourceType": "official_web",
+      "license": "Article copyright held by the publisher; cited and quoted, not redistributed",
+      "licenseUrl": null,
+      "retrievedAt": "2026-12-25",
+      "updateCadence": "One article, published 30 January 2024; not updated by Night Map",
+      "fields": [
+        "Cordia district heating system",
+        "boiler plant location",
+        "Civic Center utility vents",
+        "named streets around City Hall"
+      ],
+      "coverage": "Downtown and Civic Center district steam system",
+      "limitations": "A news article, not an inventory: it explains why steam is visible and quotes a city spokesperson about ground vents, but publishes no vent locations or coordinates. Night Map places the Civic Center record at the geocoded City Hall and does not pretend to know the exact vent.",
+      "importMethod": "Read once by hand, quoted with the sentence it came from"
+    },
+    {
+      "id": "src:underscoresf-steam",
+      "name": "San Francisco Street Erupts With Steam, Reveals How Downtown Buildings Are Heated",
+      "url": "https://underscoresf.com/san-francisco-street-erupts-with-steam-reveals-how-downtown-buildings-are-heated/",
+      "provider": "Underscore SF",
+      "sourceType": "official_web",
+      "license": "Article copyright held by the publisher; cited and quoted, not redistributed",
+      "licenseUrl": null,
+      "retrievedAt": "2026-12-25",
+      "updateCadence": "One article; the page carries no publication date, so the read date is recorded instead",
+      "fields": [
+        "San Francisco Fire Department post",
+        "manhole steam at New Montgomery and Market"
+      ],
+      "coverage": "One reported manhole release in the downtown core",
+      "limitations": "Reports a single event at one corner. It does not establish that this manhole vents regularly, and the page has no publication date, so the event date is unknown.",
+      "importMethod": "Read once by hand, quoted with the sentence it came from"
+    },
+    {
+      "id": "src:osm-vents",
+      "name": "OpenStreetMap mapped vents and ventilation shafts",
+      "url": "https://www.openstreetmap.org/copyright",
+      "provider": "OpenStreetMap contributors",
+      "sourceType": "open_map",
+      "license": "Open Data Commons Open Database License (ODbL) 1.0",
+      "licenseUrl": "https://opendatacommons.org/licenses/odbl/1-0/",
+      "retrievedAt": "2026-12-25",
+      "updateCadence": "Community-maintained continuously; this extract is a snapshot",
+      "fields": [
+        "man_made=sewer_vent",
+        "man_made=ventilation_shaft",
+        "tags, position, OSM element id"
+      ],
+      "coverage": "Vent features tagged in OpenStreetMap inside the Night Map footprint; two exist at the time of this extract",
+      "limitations": "Volunteer-mapped and very sparse: most street vents and subway grates are not tagged, and no tag records temperature or whether air comes out warm. An imported vent is recorded as a mapped vent and carries no warmth claim.",
+      "importMethod": "Overpass API query for man_made vent tags inside the footprint, tags and element ids kept unchanged"
+    }
+  ],
+  "records": [
+    {
+      "id": "place:warm-vent:civic-center-utility-vents",
+      "name": "Civic Center utility vents (steam reported)",
+      "kind": "utility_vent",
+      "warmth": "steam_reported",
+      "sourceId": "src:sfstandard-steam",
+      "asOf": "2026-12-25",
+      "quote": "It is the same steam that is in the pipes that go through the buildings to heat them, making it come up through the utility vents at Civic Center.",
+      "reportedBy": "A City spokesperson, quoted by The San Francisco Standard on 30 January 2024",
+      "markerPlacement": "Placed at the geocoded City Hall. The article names the vents at Civic Center and shows steam in front of City Hall, but publishes no vent coordinate, so the exact vent is unlocated.",
+      "placement": {
+        "method": "geocoded_address",
+        "query": "San Francisco City Hall, San Francisco, CA",
+        "coordinates": [
+          -122.4192601,
+          37.7792929
+        ],
+        "osmMatch": "relation/7261820",
+        "displayName": "San Francisco City Hall, 1 Dr. Carlton B. Goodlett Place, Civic Center, San Francisco, CA",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "id": "place:warm-vent:new-montgomery-market-manhole",
+      "name": "New Montgomery St & Market St manhole (steam reported)",
+      "kind": "steam_manhole",
+      "warmth": "steam_reported",
+      "sourceId": "src:underscoresf-steam",
+      "asOf": "2026-12-25",
+      "quote": "Large amounts of steam which [are] used to heat buildings in the downtown area is pouring out of a manhole at New Montgomery St. and Market St.",
+      "reportedBy": "San Francisco Fire Department, quoted by Underscore SF (no publication date on the page)",
+      "markerPlacement": "Placed at the geocoded intersection, which is what the source names.",
+      "placement": {
+        "method": "geocoded_address",
+        "query": "New Montgomery Street and Market Street, San Francisco, CA",
+        "coordinates": [
+          -122.4021789,
+          37.788642
+        ],
+        "osmMatch": "node/6315233979",
+        "displayName": "Market Street & New Montgomery Street, South of Market, San Francisco, CA",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "id": "place:warm-vent:osm-sewer-vent-powell",
+      "name": "Mapped sewer vent, Powell Street",
+      "kind": "sewer_vent",
+      "warmth": "not_assessed",
+      "sourceId": "src:osm-vents",
+      "asOf": "2026-12-25",
+      "quote": "man_made=sewer_vent, est_height=4 (OpenStreetMap node 13055681384)",
+      "reportedBy": "An OpenStreetMap contributor; the element carries no reporter or date in this extract",
+      "markerPlacement": "Placed at the coordinate of the mapped element itself.",
+      "placement": {
+        "method": "osm_element",
+        "element": "node/13055681384",
+        "coordinates": [
+          -122.4083183,
+          37.7844957
+        ],
+        "reverseQuery": "37.7844957, -122.4083183",
+        "displayName": "1 Powell Street, Union Square, San Francisco, CA (nearest addressed feature)",
+        "retrievedAt": "2026-12-25"
+      }
+    },
+    {
+      "id": "place:warm-vent:osm-ventilation-shaft-market",
+      "name": "Mapped ventilation shaft, Market Street at Civic Center",
+      "kind": "ventilation_shaft",
+      "warmth": "not_assessed",
+      "sourceId": "src:osm-vents",
+      "asOf": "2026-12-25",
+      "quote": "man_made=ventilation_shaft, barrier=wall, wall=concrete, height=1 (OpenStreetMap way 148545703)",
+      "reportedBy": "An OpenStreetMap contributor; the element carries no reporter or date in this extract",
+      "markerPlacement": "Placed at the centre of the mapped shaft outline.",
+      "placement": {
+        "method": "osm_element",
+        "element": "way/148545703",
+        "coordinates": [
+          -122.4166895,
+          37.7775177
+        ],
+        "reverseQuery": "37.7775177, -122.4166895",
+        "displayName": "Market Street, Civic Center, San Francisco, CA (nearest street)",
+        "retrievedAt": "2026-12-25"
+      }
+    }
+  ],
+  "places": [
+    {
+      "id": "place:warm-vent:civic-center-utility-vents",
+      "name": "Civic Center utility vents (steam reported)",
+      "category": "warm_vent",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.4192601,
+          37.7792929
+        ]
+      },
+      "address": "Civic Center, in front of City Hall",
+      "addressType": "point",
+      "description": "Steam from the City's district heating network escapes through ground vents around Civic Center, which the Standard reports as visible in front of City Hall. The record is the vent and the reported steam. It says nothing about who stands over it, and it is not a claim that a vent is venting tonight.",
+      "accessibility": {
+        "status": "not_documented",
+        "note": "Nothing published describes access at this vent, and Night Map does not claim any."
+      },
+      "sourceIds": [
+        "src:sfstandard-steam"
+      ],
+      "status": "unknown",
+      "locationPrecision": "geocoded_address",
+      "neighborhood": "Civic Center",
+      "createdAt": "2026-12-25",
+      "updatedAt": "2026-12-25"
+    },
+    {
+      "id": "place:warm-vent:new-montgomery-market-manhole",
+      "name": "New Montgomery St & Market St manhole (steam reported)",
+      "category": "warm_vent",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.4021789,
+          37.788642
+        ]
+      },
+      "address": "New Montgomery Street at Market Street",
+      "addressType": "intersection",
+      "description": "A manhole at this corner released a large amount of district steam, per a San Francisco Fire Department post quoted by Underscore SF. Steam at a manhole is an event, not a condition: a marker here does not mean steam is venting now, and the page carries no date for the event.",
+      "accessibility": {
+        "status": "not_documented",
+        "note": "Nothing published describes access at this vent, and Night Map does not claim any."
+      },
+      "sourceIds": [
+        "src:underscoresf-steam"
+      ],
+      "status": "unknown",
+      "locationPrecision": "geocoded_address",
+      "neighborhood": "South of Market",
+      "createdAt": "2026-12-25",
+      "updatedAt": "2026-12-25"
+    },
+    {
+      "id": "place:warm-vent:osm-sewer-vent-powell",
+      "name": "Mapped sewer vent, Powell Street",
+      "category": "warm_vent",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.4083183,
+          37.7844957
+        ]
+      },
+      "address": "Powell Street, Union Square",
+      "addressType": "point",
+      "description": "A vent mapped in OpenStreetMap as a sewer vent. OpenStreetMap tags the vent, not its temperature, so nothing in the record says this one is warm and Night Map does not present it as a warm spot. It is here because it is a vent at a known point.",
+      "accessibility": {
+        "status": "not_documented",
+        "note": "Nothing published describes access at this vent, and Night Map does not claim any."
+      },
+      "sourceIds": [
+        "src:osm-vents"
+      ],
+      "status": "unknown",
+      "locationPrecision": "osm_node",
+      "neighborhood": "Union Square",
+      "createdAt": "2026-12-25",
+      "updatedAt": "2026-12-25"
+    },
+    {
+      "id": "place:warm-vent:osm-ventilation-shaft-market",
+      "name": "Mapped ventilation shaft, Market Street at Civic Center",
+      "category": "warm_vent",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [
+          -122.4166895,
+          37.7775177
+        ]
+      },
+      "address": "Market Street, Civic Center",
+      "addressType": "point",
+      "description": "A concrete ventilation shaft mapped in OpenStreetMap on Market Street at Civic Center. The tags record a shaft and its wall material, and nothing about what it vents or whether the air is warm, so this record makes no warmth claim.",
+      "accessibility": {
+        "status": "not_documented",
+        "note": "Nothing published describes access at this vent, and Night Map does not claim any."
+      },
+      "sourceIds": [
+        "src:osm-vents"
+      ],
+      "status": "unknown",
+      "locationPrecision": "dataset_point",
+      "neighborhood": "Civic Center",
+      "createdAt": "2026-12-25",
+      "updatedAt": "2026-12-25"
+    }
+  ],
+  "resources": [
+    {
+      "id": "place:warm-vent:civic-center-utility-vents:resource",
+      "placeId": "place:warm-vent:civic-center-utility-vents",
+      "name": "Civic Center utility vents (steam reported)",
+      "category": "warm_vent",
+      "serviceTypes": [
+        "warm_air_vent"
+      ],
+      "cost": {
+        "kind": "unknown",
+        "note": "A street vent has no price; nothing is being sold here."
+      },
+      "eligibility": null,
+      "intake": null,
+      "hours": null,
+      "hoursNote": "No schedule is published for a street vent, so Night Map states none.",
+      "availability": {
+        "status": "unknown",
+        "note": "Steam was reported at this location, not monitored. Nothing tells the app whether it is venting tonight."
+      },
+      "officialContact": null,
+      "sourceIds": [
+        "src:sfstandard-steam"
+      ],
+      "sourceUpdatedAt": "2026-12-25",
+      "lastVerifiedAt": null,
+      "verification": {
+        "status": "community_reported",
+        "label": "Reported in a published account",
+        "note": "One published account names this vent. Night Map has not confirmed the steam, the position or the current condition in the field."
+      },
+      "details": {
+        "ventKind": "Utility vent in the ground",
+        "warmthReported": "Steam reported at this location",
+        "reportedIn": "A City spokesperson, quoted by The San Francisco Standard on 30 January 2024",
+        "reportedOn": "2026-12-25",
+        "markerPlacement": "Placed at the geocoded City Hall. The article names the vents at Civic Center and shows steam in front of City Hall, but publishes no vent coordinate, so the exact vent is unlocated.",
+        "sourceQuote": "It is the same steam that is in the pipes that go through the buildings to heat them, making it come up through the utility vents at Civic Center."
+      },
+      "license": "Article copyright held by the publisher; cited and quoted, not redistributed"
+    },
+    {
+      "id": "place:warm-vent:new-montgomery-market-manhole:resource",
+      "placeId": "place:warm-vent:new-montgomery-market-manhole",
+      "name": "New Montgomery St & Market St manhole (steam reported)",
+      "category": "warm_vent",
+      "serviceTypes": [
+        "warm_air_vent"
+      ],
+      "cost": {
+        "kind": "unknown",
+        "note": "A street vent has no price; nothing is being sold here."
+      },
+      "eligibility": null,
+      "intake": null,
+      "hours": null,
+      "hoursNote": "No schedule is published for a street vent, so Night Map states none.",
+      "availability": {
+        "status": "unknown",
+        "note": "Steam was reported at this location, not monitored. Nothing tells the app whether it is venting tonight."
+      },
+      "officialContact": null,
+      "sourceIds": [
+        "src:underscoresf-steam"
+      ],
+      "sourceUpdatedAt": "2026-12-25",
+      "lastVerifiedAt": null,
+      "verification": {
+        "status": "community_reported",
+        "label": "Reported in a published account",
+        "note": "One published account names this vent. Night Map has not confirmed the steam, the position or the current condition in the field."
+      },
+      "details": {
+        "ventKind": "Steam from a manhole",
+        "warmthReported": "Steam reported at this location",
+        "reportedIn": "San Francisco Fire Department, quoted by Underscore SF (no publication date on the page)",
+        "reportedOn": "2026-12-25",
+        "markerPlacement": "Placed at the geocoded intersection, which is what the source names.",
+        "sourceQuote": "Large amounts of steam which [are] used to heat buildings in the downtown area is pouring out of a manhole at New Montgomery St. and Market St."
+      },
+      "license": "Article copyright held by the publisher; cited and quoted, not redistributed"
+    },
+    {
+      "id": "place:warm-vent:osm-sewer-vent-powell:resource",
+      "placeId": "place:warm-vent:osm-sewer-vent-powell",
+      "name": "Mapped sewer vent, Powell Street",
+      "category": "warm_vent",
+      "serviceTypes": [
+        "warm_air_vent"
+      ],
+      "cost": {
+        "kind": "unknown",
+        "note": "A street vent has no price; nothing is being sold here."
+      },
+      "eligibility": null,
+      "intake": null,
+      "hours": null,
+      "hoursNote": "No schedule is published for a street vent, so Night Map states none.",
+      "availability": {
+        "status": "unknown",
+        "note": "Warmth is not monitored and the source makes no warmth claim for this vent."
+      },
+      "officialContact": null,
+      "sourceIds": [
+        "src:osm-vents"
+      ],
+      "sourceUpdatedAt": "2026-12-25",
+      "lastVerifiedAt": null,
+      "verification": {
+        "status": "community_mapped",
+        "label": "Mapped in OpenStreetMap",
+        "note": "A volunteer-mapped vent with no temperature recorded. Its position and tags are all this record supports."
+      },
+      "details": {
+        "ventKind": "Sewer vent (OSM tag)",
+        "warmthReported": "Warmth not assessed by the source",
+        "reportedIn": "An OpenStreetMap contributor; the element carries no reporter or date in this extract",
+        "reportedOn": "2026-12-25",
+        "markerPlacement": "Placed at the coordinate of the mapped element itself.",
+        "sourceQuote": "man_made=sewer_vent, est_height=4 (OpenStreetMap node 13055681384)"
+      },
+      "license": "Open Data Commons Open Database License (ODbL) 1.0"
+    },
+    {
+      "id": "place:warm-vent:osm-ventilation-shaft-market:resource",
+      "placeId": "place:warm-vent:osm-ventilation-shaft-market",
+      "name": "Mapped ventilation shaft, Market Street at Civic Center",
+      "category": "warm_vent",
+      "serviceTypes": [
+        "warm_air_vent"
+      ],
+      "cost": {
+        "kind": "unknown",
+        "note": "A street vent has no price; nothing is being sold here."
+      },
+      "eligibility": null,
+      "intake": null,
+      "hours": null,
+      "hoursNote": "No schedule is published for a street vent, so Night Map states none.",
+      "availability": {
+        "status": "unknown",
+        "note": "Warmth is not monitored and the source makes no warmth claim for this vent."
+      },
+      "officialContact": null,
+      "sourceIds": [
+        "src:osm-vents"
+      ],
+      "sourceUpdatedAt": "2026-12-25",
+      "lastVerifiedAt": null,
+      "verification": {
+        "status": "community_mapped",
+        "label": "Mapped in OpenStreetMap",
+        "note": "A volunteer-mapped vent with no temperature recorded. Its position and tags are all this record supports."
+      },
+      "details": {
+        "ventKind": "Ventilation shaft (OSM tag)",
+        "warmthReported": "Warmth not assessed by the source",
+        "reportedIn": "An OpenStreetMap contributor; the element carries no reporter or date in this extract",
+        "reportedOn": "2026-12-25",
+        "markerPlacement": "Placed at the centre of the mapped shaft outline.",
+        "sourceQuote": "man_made=ventilation_shaft, barrier=wall, wall=concrete, height=1 (OpenStreetMap way 148545703)"
+      },
+      "license": "Open Data Commons Open Database License (ODbL) 1.0"
+    }
+  ],
+  "geocodes": {
+    "place:warm-vent:civic-center-utility-vents": {
+      "method": "geocoded_address",
+      "query": "San Francisco City Hall, San Francisco, CA",
+      "element": null,
+      "coordinates": [
+        -122.4192601,
+        37.7792929
+      ],
+      "osmMatch": "relation/7261820",
+      "displayName": "San Francisco City Hall, 1 Dr. Carlton B. Goodlett Place, Civic Center, San Francisco, CA",
+      "retrievedAt": "2026-12-25"
+    },
+    "place:warm-vent:new-montgomery-market-manhole": {
+      "method": "geocoded_address",
+      "query": "New Montgomery Street and Market Street, San Francisco, CA",
+      "element": null,
+      "coordinates": [
+        -122.4021789,
+        37.788642
+      ],
+      "osmMatch": "node/6315233979",
+      "displayName": "Market Street & New Montgomery Street, South of Market, San Francisco, CA",
+      "retrievedAt": "2026-12-25"
+    },
+    "place:warm-vent:osm-sewer-vent-powell": {
+      "method": "osm_element",
+      "query": "37.7844957, -122.4083183",
+      "element": "node/13055681384",
+      "coordinates": [
+        -122.4083183,
+        37.7844957
+      ],
+      "osmMatch": "node/13055681384",
+      "displayName": "1 Powell Street, Union Square, San Francisco, CA (nearest addressed feature)",
+      "retrievedAt": "2026-12-25"
+    },
+    "place:warm-vent:osm-ventilation-shaft-market": {
+      "method": "osm_element",
+      "query": "37.7775177, -122.4166895",
+      "element": "way/148545703",
+      "coordinates": [
+        -122.4166895,
+        37.7775177
+      ],
+      "osmMatch": "way/148545703",
+      "displayName": "Market Street, Civic Center, San Francisco, CA (nearest street)",
+      "retrievedAt": "2026-12-25"
+    }
+  },
+  "unplaced": [
+    {
+      "name": "Grant Avenue, Downtown",
+      "sourceId": "src:sfstandard-steam",
+      "reason": "The Standard publishes a Fire Department photograph captioned with steam rising from beneath Grant Avenue in Downtown San Francisco. The caption names an avenue, not a point, and the avenue's geocoded match falls outside the release footprint. It is recorded here as a note instead of being placed as a marker."
+    },
+    {
+      "name": "460 Jessie Street boiler plant",
+      "sourceId": "src:sfstandard-steam",
+      "reason": "The Standard identifies this address as the plant where most of the network's steam is made. It is where the steam comes from, not a vent, so it is not marked as one."
+    },
+    {
+      "name": "City Hall street grid: Grove, Larkin, McAllister and Polk",
+      "sourceId": "src:sfstandard-steam",
+      "reason": "The article says crews maintain the network under these four streets. That is where pipes run, not where vents are, so no marker is placed for them."
+    }
+  ]
+}

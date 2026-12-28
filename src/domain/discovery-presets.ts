@@ -15,7 +15,7 @@ export const QUICK_VIEWS: Record<QuickViewId, { categories: CategoryId[]; afterD
   connections: { categories: ['transit', 'pedestrian_connection'] },
   scenes: {
     categories: [
-      'popos', 'hangout', 'abandoned', 'passage', 'mutual_aid', 'food',
+      'popos', 'hangout', 'abandoned', 'passage', 'mutual_aid', 'warm_vent', 'food',
       'bathroom', 'water', 'civic', 'nightlife', 'counterculture',
     ],
   },

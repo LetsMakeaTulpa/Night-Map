@@ -1,7 +1,8 @@
 import { z } from 'zod';
-import type { AccessFile, AppDataset, DisclosureFile, Place, Resource, Source, TransitStop } from '../domain/types';
+import type { AccessFile, AppDataset, DisclosureFile, Place, Resource, Source, TransitStop, WarmVentFile } from '../domain/types';
 import {
   accessFileSchema,
+  warmVentFileSchema,
   datasetMetaSchema,
   disclosureFileSchema,
   placeSchema,
@@ -17,6 +18,7 @@ import transitJson from './transit.json';
 import neighbourhoodsJson from './neighbourhoods.json';
 import metaJson from './meta.json';
 import accessJson from './access.json';
+import warmVentsJson from './warm-vents.json';
 import disclosuresJson from './disclosures.json';
 import buildingRegistryMeta from './building-registry-meta.json';
 
@@ -24,6 +26,8 @@ export interface DatasetIndex {
   data: AppDataset;
   /** The hand-checked access file, with the geocode match behind each marker. */
   access: AccessFile;
+  /** Researched warm-air vents, each with the sentence and placement behind it. */
+  warmVents: WarmVentFile;
   disclosureFile: DisclosureFile;
   placeById: Map<string, Place>;
   resourceById: Map<string, Resource>;
@@ -53,12 +57,23 @@ export function loadDataset(): DatasetIndex {
   const places = parseOrThrow('places.json', z.array(placeSchema), placesJson) as Place[];
   const resources = parseOrThrow('resources.json', z.array(resourceSchema), resourcesJson) as Resource[];
   const access = parseOrThrow('access.json', accessFileSchema, accessJson) as AccessFile;
+  const warmVents = parseOrThrow('warm-vents.json', warmVentFileSchema, warmVentsJson) as WarmVentFile;
   const disclosureFile = parseOrThrow('disclosures.json', disclosureFileSchema, disclosuresJson) as DisclosureFile;
   // Hand-checked records ride alongside the generated City files rather than
   // inside them, so a rebuild of the City extract cannot silently drop them.
   places.push(...access.places);
   resources.push(...access.resources);
+  // Researched vents ride alongside the City files for the same reason, and bring
+  // their own citations so a City rebuild cannot leave a marker without a source.
+  places.push(...warmVents.places);
+  resources.push(...warmVents.resources);
   const sources = parseOrThrow('sources.json', z.array(sourceSchema), sourcesJson) as Source[];
+  for (const source of warmVents.sources) {
+    if (sources.some((existing) => existing.id === source.id)) {
+      throw new Error(`warm-vents.json registers ${source.id}, which is already in sources.json — keep one of them`);
+    }
+    sources.push(source);
+  }
   const transit = parseOrThrow('transit.json', z.array(transitSchema), transitJson) as TransitStop[];
   const meta = parseOrThrow('meta.json', datasetMetaSchema, metaJson);
 
@@ -108,6 +123,7 @@ export function loadDataset(): DatasetIndex {
       meta: { ...meta, counts },
     },
     access,
+    warmVents,
     disclosureFile,
     placeById,
     resourceById,

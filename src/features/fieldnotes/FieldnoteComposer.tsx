@@ -31,6 +31,8 @@ export interface ComposeTarget {
   /** When set, the note is a condition check on a registry parcel. */
   buildingId?: string | null;
   buildingAddress?: string | null;
+  /** The type a discovery entry starts as, derived from the category being inspected. */
+  defaultType?: ObservationType;
 }
 
 interface Props {
@@ -61,7 +63,7 @@ export function FieldnoteComposer({ target, existing, onDone, onCancel }: Props)
   const { actions } = useStore();
   const buildingId = target.buildingId ?? existing?.buildingId ?? null;
   const [type, setType] = useState<ObservationType>(
-    existing?.type ?? (buildingId ? 'building_verification' : 'passage_discovery'),
+    existing?.type ?? target.defaultType ?? (buildingId ? 'building_verification' : 'passage_discovery'),
   );
   const [note, setNote] = useState(existing?.note ?? '');
   const [observedAt, setObservedAt] = useState(
