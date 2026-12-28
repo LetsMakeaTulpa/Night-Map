@@ -57,6 +57,12 @@ const DETAIL_LABELS: Record<string, string> = {
   restrooms: 'Restrooms (City listing)',
   indoor: 'Indoor space',
   yearRecorded: 'Record year',
+  ventKind: 'Vent type',
+  warmthReported: 'Warmth in the source',
+  reportedIn: 'Reported in',
+  reportedOn: 'Date read',
+  markerPlacement: 'How the marker was placed',
+  sourceQuote: 'What the source says',
   signage: 'Public access signage (City listing)',
   sourceParcelNumber: 'City parcel reference',
 };
@@ -547,7 +553,7 @@ export function PlaceInspector({ placeId, onClose, onComposeNote }: Props) {
                   </ul>
                 ) : null}
               </MetaRow>
-              {detailEntries.slice(0, place.category === 'popos' ? 10 : 4).map(([key, value]) => (
+              {detailEntries.slice(0, place.category === 'popos' ? 10 : place.category === 'warm_vent' ? 6 : 4).map(([key, value]) => (
                 <MetaRow key={key} label={DETAIL_LABELS[key] ?? key}>
                   {typeof value === 'boolean' ? (value ? 'Yes' : 'No') : String(value)}
                 </MetaRow>

@@ -61,6 +61,7 @@ npm run data:sfgov     # DataSF SODA rows → scripts/.cache/*
 npm run data:sfgov -- --refresh # bypass cached API responses and fetch fresh City data
 npm run data:build     # normalise, validate and write places/resources/sources
 npm run data:access    # geocode the hand-checked access records → src/data/access.json
+npm run data:warm-vents # validate the researched vent records → src/data/warm-vents.json
 npm run data:validate:incidents # validate the civic snapshot privacy/geometry boundary
 ```
 
@@ -80,6 +81,15 @@ a record that falls outside the footprint in `meta.json`, that cites a source id
 which is not in the registry, or whose friction lines are not individually
 attributed, and it will not place a marker by hand. Coordinates already in
 `access.json` are reused unless you pass `--refresh`.
+
+`data:warm-vents` is a third kind of file: research. It reads
+`scripts/inputs/warm-vents.json` — every vent, the sentence it came from, who reported
+it and how the point was placed — and writes `src/data/warm-vents.json`. Both the
+researched coordinates and the OpenStreetMap elements are already recorded in the input,
+so the build needs no network and fails, rather than guessing, on a missing quote or
+reporter, an unregistered source, a warmth value the app cannot render, or a coordinate
+outside the footprint. There is no City register of warm vents to import, so this file
+is short by design and says so on the map.
 
 `data:build` uses the cached City rows (including the official POPOS inventory)
 plus hand-checked provider facts in `scripts/build-dataset.mjs`. The POPOS import
@@ -115,6 +125,15 @@ simplification or the height rules needs no network.
   test, so a space cannot be open around the clock in one surface and partly open in
   another. "Record what you found here" opens a private field note already typed as a
   POPOS or passage observation, and it stays on the device.
+- **Warm-air and steam vents, researched rather than guessed.** Four records: two where a
+  published account reports district steam — the Civic Center ground vents quoted by the
+  Standard, and a manhole release at New Montgomery and Market quoted from a Fire Department
+  post — and two vents mapped in OpenStreetMap. Each record keeps the sentence it came from,
+  who reported it, the date it was read and how its marker was placed; the two OpenStreetMap
+  vents carry no warmth claim at all. No City register of warm vents exists, so the layer says
+  in the app that it is not an inventory, and three places the sources name but cannot place
+  as a point stay in the file's unplaced notes instead of becoming markers. **The layer
+  records vents, never people:** nothing in it says who stands or sleeps near one.
 - **Mail, phone and device access as first-class categories** (`Mail & phone`,
   `Devices`), each a sourced record: mail receiving for people without a secure
   address, laptop lending for in-library use, and the rates a library charges to print.
@@ -277,6 +296,9 @@ of this is per-device: nothing is uploaded, and no second reviewer can see it.
 | [DataSF: Law Enforcement Dispatched Calls for Service: Real-Time](https://data.sf.gov/d/gnap-fj3t) | Dispatched calls, 48-hour window (the City's `sensitive_call` redaction flag is honoured) | PDDL 1.0 |
 | [DataSF: 311 Cases](https://data.sf.gov/d/vw6y-z8j6) | 311 service requests, 7-day window, capped per service type | PDDL 1.0 |
 | [OpenStreetMap](https://www.openstreetmap.org/copyright) | Streets, parks, rail, coastline | ODbL 1.0 |
+| [OpenStreetMap vent features](https://www.openstreetmap.org/copyright) | Two mapped vents and ventilation shafts in the footprint (`man_made` tags) | ODbL 1.0 |
+| [The San Francisco Standard: why steam rises from city streets](https://sfstandard.com/2024/01/30/why-is-steam-often-seen-rising-from-san-francisco-streets/) | Civic Center utility vents, the district steam network | Article copyright held by the publisher; one sentence quoted, not redistributed |
+| [Underscore SF: downtown steam](https://underscoresf.com/san-francisco-street-erupts-with-steam-reveals-how-downtown-buildings-are-heated/) | The New Montgomery and Market manhole release, quoting the Fire Department | Article copyright held by the publisher; one sentence quoted, not redistributed |
 | [OpenStreetMap building footprints](https://www.openstreetmap.org/copyright) | 3D building geometry, `height`, `building:levels`, `min_height` | ODbL 1.0 |
 | [DataSF: DBI Complaints](https://data.sfgov.org/d/gm2e-bten) | Vacancy/dereliction complaints, joined on block/lot | PDDL 1.0 |
 | [DataSF: DBI Building Permits](https://data.sfgov.org/d/i98e-djp9) | Parcel points, permit history, demolition and construction records | PDDL 1.0 |
@@ -305,7 +327,7 @@ Every record stores `sourceIds`, a `lastVerifiedAt`/checked date, and a source
 type. Provider facts were read on **2026-10-24**, the access records on
 **2026-10-27**, and the building and elevation extracts were retrieved on
 **2026-10-27** — and they are paraphrased, not copied. `src/data/sources.json`
-holds **31 registered sources**; where a fact comes from a third-party directory
+holds **34 registered sources**; where a fact comes from a third-party directory
 rather than the provider itself, the friction line says so, so a directory claim is
 never mistaken for the provider's own words. Attribution is displayed on the map
 and in the inspector.
@@ -318,6 +340,9 @@ and in the inspector.
 - Photos are re-encoded through a canvas before storage, which removes EXIF, GPS,
   device, and timestamp metadata. The UI states that publication/sharing is not
   implemented.
+- The warm-vent layer records a vent and its reported condition. It never records who
+  stands, sits or sleeps near one: matches where people sleep over warm air are exactly
+  the kind of record this app refuses.
 - Field notes are private by default and excluded from map layers unless the user
   enables "My field notes". Private messages show only a locked/nearby marker on
   the map unless the private-messages layer is enabled. Nothing is published.
@@ -418,7 +443,8 @@ public/buildings/registry.json  parcel dossiers (cached on first use, never prec
 
 The `src/data` split mirrors what is generated and what was checked by hand:
 `places/resources/sources/transit.json` come out of `data:build`, `access.json` out
-of `data:access` (coordinates included, with the geocode match recorded), while
+of `data:access` (coordinates included, with the geocode match recorded), `warm-vents.json`
+out of `data:warm-vents` (research, with the quote and placement note beside every record), while
 `guides.json`, `disclosures.json` and `scripts/inputs/` are written by hand and
 reviewed as prose.
 

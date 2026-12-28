@@ -194,6 +194,12 @@ export const CATEGORIES: CategoryDef[] = [
     layerGroup: 'resources', defaultVisible: false, serviceNote: 'No verified micromapped connections are installed yet.',
   },
   {
+    id: 'warm_vent', label: 'Warm-air & steam vents', short: 'Warm vent', color: '#D08A5E',
+    icon: 'M4 8h16M4 12h16M4 16h16M8 4v16M12 4v16M16 4v16',
+    description: 'Researched vent and steam points. A record names a vent a source describes; it never records who uses one, and a mapped vent carries no warmth claim.',
+    layerGroup: 'resources', defaultVisible: false, serviceNote: 'Four researched vents: two where a published account reports steam, two mapped in OpenStreetMap with no warmth claim. This is not an inventory — no City register of warm vents exists.',
+  },
+  {
     id: 'urban_clue', label: 'Architectural & urban clues', short: 'Clues', color: '#B69ACB',
     icon: 'M4 20V8l8-5 8 5v12M8 20v-6h8v6',
     description: 'Visible architectural details and historical clues. A clue or lead is not proof of an underground feature.',
@@ -301,5 +307,6 @@ export const SERVICE_TYPE_LABELS: Record<string, string> = {
   scanning: 'Scanning',
   faxing: 'Faxing',
   community_program: 'Community program',
+  warm_air_vent: 'Vent (warmth unconfirmed)',
   leadership_training: 'Leadership training',
 };

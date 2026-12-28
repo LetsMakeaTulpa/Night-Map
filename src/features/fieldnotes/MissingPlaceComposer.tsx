@@ -15,6 +15,7 @@ const PRESETS: CategoryId[] = [
   'laundry',
   'charging',
   'civic',
+  'warm_vent',
 ];
 
 export function MissingPlaceComposer({

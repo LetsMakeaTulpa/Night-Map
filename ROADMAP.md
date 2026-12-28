@@ -70,7 +70,12 @@ Sources: the project requirements, the working tree, and
   that is only partly open around the clock instead of calling it all-hours. The
   after-dark view shares that same test. "Record what you found here" starts a private
   field note already typed as a POPOS or passage observation.
-- [x] **Verification.** Typecheck, 181 unit tests across 27 files, and the
+- [x] **Warm-air and steam vent layer.** Four researched records — two published steam
+  reports and two OpenStreetMap vents that carry no warmth claim — each keeping its quote,
+  reporter, read date and placement note, with three further named places held as unplaced
+  notes rather than markers. The layer states in the app that it is not an inventory and
+  records vents, never people.
+- [x] **Verification.** Typecheck, 190 unit tests across 28 files, and the
   production build pass in the working tree. The Playwright suite contains 47
   tests across 7 specs (desktop, mobile, coverage, 3D, incidents, offline and
   verification).
@@ -91,6 +96,11 @@ Sources: the project requirements, the working tree, and
   travel with a dossier. The full sets remain in the City datasets.
 - [ ] **Reported activity is delayed.** Dispatched calls are closed-only and about
   ten minutes behind; 311 is a nightly snapshot. Neither is a live incident feed.
+- [ ] **The vent layer is four records, not an inventory.** No City register of warm vents
+  or steam release points exists, so the layer holds only what a source names inside the
+  footprint: two reported steam sites and two OpenStreetMap vents. Subway and building grates
+  are not tagged in OpenStreetMap, and district steam is intermittent, so a marker is a place
+  a vent was reported, never a promise of warmth tonight.
 - [ ] **Coverage is a central slice.** Downtown, SoMa, Tenderloin, Civic Center,
   Chinatown and the Financial District only; some categories intentionally show
   zero rather than filler.

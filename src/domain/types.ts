@@ -42,7 +42,8 @@ export type CategoryId =
   | 'counterculture'
   | 'hangout'
   | 'abandoned'
-  | 'mutual_aid';
+  | 'mutual_aid'
+  | 'warm_vent';
 
 export type PointGeometry = { type: 'Point'; coordinates: [number, number] };
 export type LineGeometry = { type: 'LineString'; coordinates: [number, number][] };
@@ -521,6 +522,77 @@ export interface AccessFile {
   places: Place[];
   resources: Resource[];
   geocodes: Record<string, GeocodeRecord>;
+}
+
+/** What kind of vent a researched record describes. Never a claim about warmth. */
+export type WarmVentKind = 'steam_manhole' | 'utility_vent' | 'sewer_vent' | 'ventilation_shaft' | 'unclassified';
+
+/** Whether a source reported steam at the vent, or said nothing about temperature. */
+export type WarmVentWarmth = 'steam_reported' | 'not_assessed';
+
+export interface WarmVentPlacement {
+  method: 'geocoded_address' | 'osm_element';
+  query?: string;
+  reverseQuery?: string;
+  /** The OSM element the coordinate came from, e.g. "node/13055681384". */
+  element?: string;
+  coordinates: [number, number];
+  osmMatch?: string;
+  displayName?: string;
+  retrievedAt?: string;
+}
+
+/**
+ * One researched vent. `quote` is the sentence the record came from and
+ * `markerPlacement` says how the point was placed, because most published
+ * accounts name an area rather than a vent.
+ */
+export interface WarmVentRecord {
+  id: string;
+  name: string;
+  kind: WarmVentKind;
+  warmth: WarmVentWarmth;
+  sourceId: string;
+  asOf: string;
+  quote: string;
+  reportedBy: string;
+  markerPlacement: string;
+  placement: WarmVentPlacement;
+}
+
+/** A place a source names but that cannot honestly be placed as a marker. */
+export interface UnplacedWarmVent {
+  name: string;
+  sourceId: string;
+  reason: string;
+}
+
+export interface WarmVentGeocode {
+  method: string;
+  query: string | null;
+  element: string | null;
+  coordinates: [number, number];
+  osmMatch: string | null;
+  displayName: string | null;
+  retrievedAt: string;
+}
+
+/**
+ * Researched warm-air and steam vents, kept in their own file so a reviewer can
+ * see every record, the sentence behind it and the geocoder match that placed it.
+ */
+export interface WarmVentFile {
+  generatedAt: string;
+  note: string;
+  limitations: string;
+  readOn: string;
+  geocoder: { name: string; url: string; method: string; note: string };
+  sources: Source[];
+  records: WarmVentRecord[];
+  places: Place[];
+  resources: Resource[];
+  geocodes: Record<string, WarmVentGeocode>;
+  unplaced: UnplacedWarmVent[];
 }
 
 export interface AppDataset {
