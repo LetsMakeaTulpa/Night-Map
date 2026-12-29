@@ -78,4 +78,66 @@ test.describe('mobile field use', () => {
     await expect(page.getByRole('heading', { name: 'Your observations' })).toBeVisible();
     await expect(page.getByText('No public audio')).toHaveCount(0);
   });
+
+  // The roadmap left the sheet states unverified after the layout change. These
+  // numbers are the contract: collapsed is the handle only, peek is the content
+  // half, expanded is nearly the screen, and none of them scroll the page.
+  for (const viewport of [
+    { width: 390, height: 844, name: 'phone' },
+    { width: 768, height: 1024, name: 'tablet' },
+  ]) {
+    test(`sheet states and contained scrolling hold at ${viewport.width}px`, async ({ page }) => {
+      test.skip(test.info().project.name !== 'mobile', 'mobile-only interaction spec');
+      await page.setViewportSize({ width: viewport.width, height: viewport.height });
+      await page.goto('/');
+      const sheet = page.locator('.sheet');
+      await expect(sheet).toHaveClass(/sheet-collapsed/);
+
+      const measure = async () =>
+        page.evaluate(() => {
+          const el = document.querySelector<HTMLElement>('.sheet')!;
+          const scroller = document.querySelector<HTMLElement>('.sheet-scroll')!;
+          return {
+            height: el.getBoundingClientRect().height,
+            top: el.getBoundingClientRect().top,
+            pageHeight: document.documentElement.scrollHeight,
+            viewportHeight: document.documentElement.clientHeight,
+            handleVisible: document.querySelector<HTMLElement>('.sheet-handle')!.getBoundingClientRect().height > 0,
+            scrollable: getComputedStyle(scroller).overflowY,
+            overflow: scroller.scrollHeight - scroller.clientHeight,
+          };
+        });
+
+      const collapsed = await measure();
+      expect(collapsed.height).toBeLessThan(viewport.height * 0.2);
+      expect(collapsed.handleVisible).toBe(true);
+      expect(collapsed.pageHeight).toBe(collapsed.viewportHeight);
+
+      await page.getByRole('navigation', { name: 'Workspaces' }).getByRole('button', { name: 'Nearby' }).click();
+      await expect(sheet).toHaveClass(/sheet-peek/);
+      await sheet.evaluate(async (el) => {
+        await Promise.all(el.getAnimations().map((animation) => animation.finished.catch(() => {})));
+      });
+      const peek = await measure();
+      expect(peek.height).toBeGreaterThan(collapsed.height);
+      expect(peek.overflow).toBeGreaterThan(0);
+      expect(peek.scrollable).toBe('auto');
+      expect(peek.pageHeight).toBe(peek.viewportHeight);
+
+      await page.locator('.sheet-handle').press('Enter');
+      await expect(sheet).toHaveClass(/sheet-expanded/);
+      await sheet.evaluate(async (el) => {
+        await Promise.all(el.getAnimations().map((animation) => animation.finished.catch(() => {})));
+      });
+      const expanded = await measure();
+      expect(expanded.height).toBeGreaterThan(peek.height);
+      expect(expanded.height).toBeLessThan(viewport.height);
+      expect(expanded.top).toBeGreaterThan(0);
+      expect(expanded.pageHeight).toBe(expanded.viewportHeight);
+      expect(expanded.handleVisible).toBe(true);
+
+      await page.locator('.sheet-handle').press('Enter');
+      await expect(sheet).toHaveClass(/sheet-collapsed/);
+    });
+  }
 });
