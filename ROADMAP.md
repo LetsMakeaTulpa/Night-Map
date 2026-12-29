@@ -2,7 +2,7 @@
 
 Status of the central-San Francisco vertical slice, grouped by outcome. **Done**
 means implemented and verified in this working tree; it does not mean the current
-build has been deployed. Last reviewed **2026-11-17**.
+build has been deployed. Last reviewed **2026-12-29**.
 
 Sources: the project requirements, the working tree, and
 [the README](README.md#known-limitations).
@@ -62,11 +62,24 @@ Sources: the project requirements, the working tree, and
   registry, on Sundays.
 - [x] **Service-worker freshness.** Versioned shell cache, network-first incident
   snapshots, stale-while-revalidate registry, and a stable tile cache.
+- [x] **Snapshot freshness guard.** `data:validate:incidents` reports the age of
+  the committed snapshot and of each feed against a stated limit (24 hours for the
+  311 snapshot, 36 for the snapshot itself), warns without failing on the City's
+  published lag, and fails on request with `--strict`. Both data workflows print
+  the ages, and the nightly one adds the registry build time and whether the
+  registry came from the weekly cache, a cold rebuild or the full refresh.
+- [x] **Minimap on the app's own geometry.** The overview is drawn from the
+  bundled extract and the pre-tiled streets instead of a third-party dark basemap.
+  It works with no network — the previous version rendered blank whenever that
+  host was unreachable — and it shows the street grid, parks, water and the
+  current extent. Its camera follows the main map so the extent box stays inside
+  the frame, and the extent box now draws on first load rather than after the
+  first camera move.
 - [x] **Responsive corrections.** The 992 px viewport now gets the desktop shell,
-  the minimap fills its frame and shows the whole city, and the mobile sheet has
-  contained scrolling instead of covering the map.
-- [x] **Verification.** Typecheck, 165 unit tests across 26 files, and the
-  production build pass in the working tree. The Playwright suite contains 47
+  the minimap fills its frame, and the mobile sheet has contained scrolling
+  instead of covering the map.
+- [x] **Verification.** Typecheck, 184 unit tests across 29 files, and the
+  production build pass in the working tree. The Playwright suite contains 52
   tests across 7 specs (desktop, mobile, coverage, 3D, incidents, offline and
   verification).
 
@@ -94,12 +107,10 @@ Sources: the project requirements, the working tree, and
   by anyone else.
 - [ ] **Initial bundle is large.** MapLibre and the dataset ship as one ~3.6 MB
   chunk for offline use, cached after first load.
-- [ ] **Mobile sheet interaction needs a pass.** The collapsed sheet and scrolling
-  are now contained, but drag/peek/full-height transitions have not been
-  re-verified after the layout change.
-- [ ] **Minimap detail is sparse.** It shows land, green space, water, coastline
-  and the viewport, but no road network, which makes orientation harder at a
-  glance.
+- [ ] **Mobile sheet gestures are verified at two widths only.** Collapsed, peek
+  and expanded heights, contained scrolling, the drag-to-snap gesture and the
+  keyboard toggle are pinned by the mobile spec at 390 px and 768 px. Landscape
+  phones and a software keyboard over the sheet are still unchecked.
 
 ## Refused
 
@@ -143,15 +154,8 @@ These are deliberate exclusions, not backlog items.
 - [ ] **Exercise the weekly-to-nightly registry cache.** Run a full refresh, then a
   light one, and verify the nightly deployment still serves `registry.json`
   without rebuilding it.
-- [ ] **Add a data freshness guard.** Fail or warn when the 311 snapshot is more
-  than 24 hours old, and put the registry build time and cache result in the
-  workflow summary.
 - [ ] **Configure and verify Mapillary.** Add the client token, confirm the 50 m
   query and panorama embed against real coverage, and document the key setup.
-- [ ] **Add roads and water detail to the minimap.** Use the existing basemap
-  geometry so the overview reads as a city, not just parks and a viewport box.
-- [ ] **Verify the mobile sheet states.** Check collapsed, peek and expanded
-  heights, drag gestures, and keyboard behavior at 390 px and 768 px.
 - [ ] **Reduce the initial bundle.** Evaluate deferring MapLibre or splitting the
   dataset while preserving the offline shell and measured first-load behavior.
 - [ ] **Decide the backend question.** Shared reports, reviewer accounts and
