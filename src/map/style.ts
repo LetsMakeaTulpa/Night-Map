@@ -879,4 +879,122 @@ export function buildStyle(): StyleSpecification {
   return style;
 }
 
+/**
+ * The orientation minimap's own style.
+ *
+ * The minimap used to load a third-party dark basemap. That made a piece of the
+ * app depend on someone else's server, blank when the device was offline, and it
+ * drew a city this release deliberately does not claim to cover. This style
+ * instead reuses the bundled extract and the pre-tiled street grid, so the
+ * minimap describes exactly the installed slice and works with no network.
+ *
+ * It carries no labels and no glyphs on purpose: the overview only has to answer
+ * "where am I" and "what direction is the rest of it", and a font request on a
+ * phone-sized minimap is not worth the bytes.
+ */
+export function buildOverviewStyle(): StyleSpecification {
+  const overview: StyleSpecification = {
+    version: 8,
+    name: 'Night Map — overview',
+    sources: {
+      roads: {
+        type: 'vector',
+        tiles: [ROAD_TILES],
+        minzoom: 10,
+        maxzoom: 15,
+      },
+      green: { type: 'geojson', data: green as GeoJSON.FeatureCollection },
+      water: { type: 'geojson', data: water as GeoJSON.FeatureCollection },
+      coastline: { type: 'geojson', data: coastline as GeoJSON.FeatureCollection },
+      rail: { type: 'geojson', data: rail as GeoJSON.FeatureCollection },
+    },
+    layers: [
+      { id: 'overview-bg', type: 'background', paint: { 'background-color': THEME.land } },
+      {
+        id: 'overview-green',
+        type: 'fill',
+        source: 'green',
+        paint: { 'fill-color': THEME.green, 'fill-opacity': 1 },
+      },
+      {
+        id: 'overview-water',
+        type: 'fill',
+        source: 'water',
+        paint: { 'fill-color': THEME.water, 'fill-opacity': 1 },
+      },
+      {
+        id: 'overview-rail',
+        type: 'line',
+        source: 'rail',
+        paint: { 'line-color': THEME.rail, 'line-width': 0.8, 'line-dasharray': [3, 2] },
+      },
+      {
+        id: 'overview-coastline',
+        type: 'line',
+        source: 'coastline',
+        paint: { 'line-color': THEME.coast, 'line-width': 1 },
+      },
+      {
+        id: 'overview-roads-casing',
+        type: 'line',
+        source: 'roads',
+        'source-layer': 'roads',
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: {
+          'line-color': THEME.casing,
+          'line-width': [
+            'interpolate',
+            ['linear'],
+            ['zoom'],
+            9,
+            ['match', ['get', 'class'], 'arterial', 2.6, 'major', 2.2, 'secondary', 1.8, 1.1],
+            12,
+            ['match', ['get', 'class'], 'arterial', 4.4, 'major', 3.8, 'secondary', 3, 1.8],
+          ],
+        },
+      },
+      {
+        id: 'overview-roads',
+        type: 'line',
+        source: 'roads',
+        'source-layer': 'roads',
+        filter: ['!=', ['get', 'class'], 'path'],
+        layout: { 'line-cap': 'round', 'line-join': 'round' },
+        paint: {
+          'line-color': [
+            'match',
+            ['get', 'class'],
+            'arterial',
+            THEME.arterial,
+            'major',
+            THEME.major,
+            'secondary',
+            THEME.secondary,
+            THEME.local,
+          ],
+          'line-width': [
+            'interpolate',
+            ['linear'],
+            ['zoom'],
+            9,
+            ['match', ['get', 'class'], 'arterial', 1.4, 'major', 1.1, 'secondary', 0.8, 0.4],
+            12,
+            ['match', ['get', 'class'], 'arterial', 2.6, 'major', 2.2, 'secondary', 1.6, 0.8],
+          ],
+        },
+      },
+      {
+        id: 'overview-steps',
+        type: 'line',
+        source: 'roads',
+        'source-layer': 'roads',
+        filter: ['==', ['get', 'class'], 'steps'],
+        layout: { 'line-cap': 'butt', 'line-join': 'round' },
+        paint: { 'line-color': THEME.path, 'line-width': 0.5, 'line-dasharray': [2, 2] },
+      },
+    ],
+  };
+  return overview;
+}
+
 export const EMPTY_FC = empty;

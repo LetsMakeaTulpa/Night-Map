@@ -33,9 +33,9 @@ exercise offline behavior.
 ### Tests
 
 ```bash
-npm test             # 165 unit tests across 26 files (hours, status, verification, cost/friction and disclosure rules, terrain/building and incident rules, building-registry rules, routing, selectors, presence/messages, data)
+npm test             # 184 unit tests across 29 files (hours, status, verification, cost/friction and disclosure rules, terrain/building and incident rules, building-registry rules, routing, selectors, presence/messages, snapshot freshness, minimap style and camera, data)
 npx playwright install chromium
-npx playwright test  # 47 tests across 7 specs (desktop + mobile)
+npx playwright test  # 52 tests across 7 specs (desktop + mobile, including the bottom-sheet states at 390 px and 768 px)
 ```
 
 The offline scenario runs against a real service worker and is skipped unless a
@@ -61,7 +61,8 @@ npm run data:sfgov     # DataSF SODA rows → scripts/.cache/*
 npm run data:sfgov -- --refresh # bypass cached API responses and fetch fresh City data
 npm run data:build     # normalise, validate and write places/resources/sources
 npm run data:access    # geocode the hand-checked access records → src/data/access.json
-npm run data:validate:incidents # validate the civic snapshot privacy/geometry boundary
+npm run data:validate:incidents # validate the civic snapshot privacy/geometry boundary, and warn when a feed is past its age limit
+npm run data:report:freshness  # print the freshness block the workflows put in their run summary
 ```
 
 The published dispatched-call and 311 snapshots are refreshed by GitHub Actions
@@ -342,6 +343,10 @@ and in the inspector.
   public contribution remain unbuilt.
 - Basemap and records are a snapshot (`meta.json`); offline use shows that build,
   not live changes.
+- The minimap is drawn from this release's own extract, not a third-party basemap,
+  so it works offline and stops where the installed slice stops. It follows the
+  main camera a few zoom levels behind, which keeps the current extent inside its
+  frame; it is an orientation aid, not a citywide street index.
 - **Reported activity is a published snapshot, not a feed.** The calls layer holds only calls
   that have already closed, omits every call the City flags sensitive, and places each record
   at an intersection or block; the 311 layer is published nightly and a case is often already

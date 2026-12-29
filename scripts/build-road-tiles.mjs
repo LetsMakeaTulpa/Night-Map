@@ -3,10 +3,11 @@
  * Pre-tiles the bundled street extract so the browser does not have to parse
  * and index a 671 KB GeoJSON source before the first street frame.
  *
- * The extract covers central San Francisco only. Tiles are emitted for z13–z15;
- * MapLibre overzooms z15 above that range and uses z13 below it. Run from
- * predev/prebuild so both the dev server and the production build see the same
- * tile set.
+ * The extract covers central San Francisco only. Tiles are emitted for z10–z15,
+ * so the orientation minimap can draw the grid at its own zoom instead of asking
+ * a third-party basemap for a city this release does not cover. MapLibre uses
+ * z15 above the range for the main map. Run from predev/prebuild so both the dev
+ * server and the production build see the same tile set.
  */
 import { mkdir, readFile, rm, writeFile } from 'node:fs/promises';
 import path from 'node:path';
@@ -16,7 +17,7 @@ import vtpbf from 'vt-pbf';
 const ROOT = path.resolve(import.meta.dirname, '..');
 const INPUT = path.join(ROOT, 'src', 'data', 'basemap', 'roads.json');
 const OUTPUT = path.join(ROOT, 'public', 'basemap', 'roads');
-const MIN_ZOOM = 13;
+const MIN_ZOOM = 10;
 const MAX_ZOOM = 15;
 
 const source = JSON.parse(await readFile(INPUT, 'utf8'));

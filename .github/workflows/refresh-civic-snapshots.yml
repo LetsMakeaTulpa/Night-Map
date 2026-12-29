@@ -30,6 +30,13 @@ jobs:
         run: node scripts/fetch-incidents.mjs --refresh
       - name: Validate privacy and geometry constraints
         run: node scripts/validate-incidents.mjs
+
+      - name: Summarize freshness
+        if: always()
+        run: |
+          echo "### Civic snapshot refresh" >> "$GITHUB_STEP_SUMMARY"
+          echo "" >> "$GITHUB_STEP_SUMMARY"
+          node scripts/report-freshness.mjs >> "$GITHUB_STEP_SUMMARY"
       - name: Commit changed snapshots
         run: |
           git add public/incidents/calls.json public/incidents/cases311.json src/data/incidents-meta.json

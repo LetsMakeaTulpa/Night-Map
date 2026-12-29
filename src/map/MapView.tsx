@@ -1,7 +1,8 @@
 import { useEffect, useRef, useState } from 'react';
 import maplibregl, { type Map as MapLibreMap, type MapGeoJSONFeature } from 'maplibre-gl';
 import 'maplibre-gl/dist/maplibre-gl.css';
-import { buildStyle, COVERAGE_BBOX, EMPTY_FC } from './style';
+import { buildOverviewStyle, buildStyle, COVERAGE_BBOX, EMPTY_FC } from './style';
+import { OVERVIEW_MAX_ZOOM, OVERVIEW_MIN_ZOOM, overviewZoomFor } from './overview';
 import { coverageInAperture, visibleAperture, type ApertureOverlay, type CoverageView } from './aperture';
 import { buildMarkerImages, buildLocationDot } from './icons';
 import { useStore } from '../state/store';
@@ -443,11 +444,13 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
     let active = true;
     const overview = new maplibregl.Map({
       container,
-      style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
+      style: buildOverviewStyle(),
       center: main.getCenter(),
-      zoom: 10.7,
-      minZoom: 9,
-      maxZoom: 12.5,
+      // The overview sits behind the main camera inside the range the bundled
+      // extract can draw, so the current extent stays inside its frame.
+      zoom: overviewZoomFor(main.getZoom()),
+      minZoom: OVERVIEW_MIN_ZOOM,
+      maxZoom: OVERVIEW_MAX_ZOOM,
       attributionControl: false,
       interactive: true,
       scrollZoom: false,
@@ -460,8 +463,10 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
     });
     overviewMapRef.current = overview;
 
+    // The source is the real precondition: `isStyleLoaded()` is still false inside
+    // the load handler, which left the extent box empty until the first camera move.
     const syncExtent = () => {
-      if (!active || !overview.isStyleLoaded()) return;
+      if (!active) return;
       const source = overview.getSource('main-map-extent') as maplibregl.GeoJSONSource | undefined;
       if (!source) return;
       const bounds = main.getBounds();
@@ -483,6 +488,7 @@ export function MapView({ views, onOpenLayers }: MapViewProps) {
         }],
       });
       overview.setCenter(main.getCenter());
+      overview.setZoom(overviewZoomFor(main.getZoom()));
     };
 
     overview.once('load', () => {

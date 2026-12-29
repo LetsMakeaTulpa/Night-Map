@@ -133,10 +133,11 @@ jobs:
         env:
           PAGES_URL: ${{ steps.deploy.outputs.deployment-url }}
           PAGES_ALIAS_URL: ${{ steps.deploy.outputs.pages-deployment-alias-url }}
+          REGISTRY_CACHE: ${{ env.FULL_REFRESH == 'true' && 'full-refresh' || steps.registry_bootstrap.outputs.built == 'true' && 'cold-cache' || 'weekly-cache' }}
         run: |
           echo "### Nightly data refresh" >> "$GITHUB_STEP_SUMMARY"
           echo "" >> "$GITHUB_STEP_SUMMARY"
-          node -e "const m=require('./src/data/meta.json'); console.log('- Freshness: ' + m.generatedAt);" >> "$GITHUB_STEP_SUMMARY"
+          node scripts/report-freshness.mjs >> "$GITHUB_STEP_SUMMARY"
           if [ -n "$PAGES_URL" ]; then
             echo "- Deployed: [$PAGES_URL]($PAGES_URL)" >> "$GITHUB_STEP_SUMMARY"
             if [ -n "$PAGES_ALIAS_URL" ] && [ "$PAGES_ALIAS_URL" != "$PAGES_URL" ]; then
@@ -145,5 +146,3 @@ jobs:
           else
             echo "- Deployed: not published (Cloudflare credentials missing or deploy did not run)" >> "$GITHUB_STEP_SUMMARY"
           fi
-          node -e "const m=require('./src/data/incidents-meta.json'); m.feeds.forEach(f=>console.log('- ' + f.id + ': ' + f.rows + ' rows, newest ' + (f.newest||'unknown')));" >> "$GITHUB_STEP_SUMMARY"
-          node -e "const m=require('./src/data/building-registry-meta.json'); console.log('- Building dossiers: ' + m.counts.dossiers + ', newest record ' + m.newestRecordAt);" >> "$GITHUB_STEP_SUMMARY"
