@@ -6,6 +6,7 @@
 import { readFile } from 'node:fs/promises';
 import path from 'node:path';
 import { isExcludedType, snapPoint } from './lib/incidents.mjs';
+import { snapshotFreshness } from './lib/snapshot-freshness.mjs';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const BBOX = { south: 37.7585, west: -122.4275, north: 37.7975, east: -122.3905 };
@@ -61,6 +62,20 @@ for (const [feed, spec] of Object.entries(SPECS)) {
   }
 
   console.log(`${feed}: ${collection.features.length.toLocaleString()} records checked`);
+}
+
+// Age is a warning by default: the City publishes nightly and the committed
+// snapshot ages between refreshes. `--strict` turns it into a failure for a
+// scheduled run that is meant to have just refreshed.
+const strict = process.argv.includes('--strict');
+const { checks, warnings } = snapshotFreshness(meta);
+for (const check of checks) {
+  const label = check.level === 'ok' ? 'ok' : check.level === 'warn' ? 'stale' : 'unreadable';
+  console.log(`freshness ${check.id}: ${label} — ${check.detail} (limit ${check.limitHours}h)`);
+}
+if (warnings.length) {
+  for (const warning of warnings) console.warn(`::warning title=Snapshot freshness::${warning}`);
+  if (strict) errors.push(...warnings.map((warning) => `freshness: ${warning}`));
 }
 
 if (errors.length) {
